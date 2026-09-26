@@ -13,3 +13,4 @@ checkpoints/
 *.npy
 *.faiss
 *.safetensors
+dist/

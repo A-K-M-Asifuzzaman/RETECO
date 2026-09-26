@@ -1,0 +1,4 @@
+# pinned for Kaggle GPU notebooks (torch comes from the Kaggle image; version is logged at runtime)
+sentence-transformers==6.1.0
+pytrec_eval==0.5
+psutil

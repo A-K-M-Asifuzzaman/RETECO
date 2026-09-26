@@ -1,0 +1,201 @@
+area	candidate_title	status	venue	year	doi_or_url	key
+A	BRIGHT: A Realistic and Challenging Benchmark for Reasoning-Intensive Retrieval	VERIFIED-ARXIV	arXiv	2024	arXiv:2407.12883	su2024bright
+A	ReasonIR: Training Retrievers for Reasoning Tasks	VERIFIED-ARXIV	arXiv	2025	arXiv:2504.20595	shao2025reasonir
+A	DIVER: A Multi-Stage Approach for Reasoning-intensive Information Retrieval	VERIFIED-ARXIV	arXiv	2025	arXiv:2508.07995	sun2025diver
+A	RaDeR: Reasoning-aware Dense Retrieval Models	VERIFIED-CROSSREF	Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing	2025	10.18653/v1/2025.emnlp-main.1011	das2025rader
+A	Rank1: Test-Time Compute for Reranking in Information Retrieval	VERIFIED-ARXIV	arXiv	2025	arXiv:2502.18418	weller2025rank1
+A	ReasonRank: Empowering Passage Ranking with Strong Reasoning Ability	VERIFIED-CROSSREF	Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)	2026	10.18653/v1/2026.acl-long.1005	liu2026reasonrank
+A	RAR-b: Reasoning as Retrieval Benchmark	VERIFIED-ARXIV	arXiv	2024	arXiv:2404.06347	xiao2024rarb
+A	Rank-R1: Enhancing Reasoning in LLM-based Document Rerankers via Reinforcement Learning	VERIFIED-CROSSREF	Proceedings of the 49th International ACM SIGIR Conference on Research and Development in Information Retrieval	2026	10.1145/3805712.3809961	zhuang2026rankr1
+A	TEMPO: A Realistic Multi-Domain Benchmark for Temporal Reasoning-Intensive Retrieval	VERIFIED-ARXIV	arXiv	2026	arXiv:2601.09523	abdallah2026tempo
+A	RECOR: Reasoning-focused Multi-turn Conversational Retrieval Benchmark	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics: ACL 2026	2026	10.18653/v1/2026.findings-acl.129	ali2026recor
+A	MM-BRIGHT: A Multi-Task Multimodal Benchmark for Reasoning-Intensive Retrieval	VERIFIED-CROSSREF	Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2	2026	10.1145/3770855.3817457	abdallah2026mmbright
+A	Are LLM-Based Retrievers Worth Their Cost? An Empirical Study of Efficiency, Robustness, and Reasoning Overhead	VERIFIED-CROSSREF	Proceedings of the 49th International ACM SIGIR Conference on Research and Development in Information Retrieval	2026	10.1145/3805712.3808566	abdallah2026are
+A	Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning	VERIFIED-ARXIV	arXiv	2025	arXiv:2503.09516	jin2025searchr1
+A	Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions	VERIFIED-CROSSREF	Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)	2023	10.18653/v1/2023.acl-long.557	trivedi2023interleaving
+A	Measuring and Narrowing the Compositionality Gap in Language Models	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics: EMNLP 2023	2023	10.18653/v1/2023.findings-emnlp.378	press2023measuring
+A	ReAct: Synergizing Reasoning and Acting in Language Models	VERIFIED-ARXIV	arXiv	2022	arXiv:2210.03629	yao2022react
+A	Baleen: Robust Multi-Hop Reasoning at Scale via Condensed Retrieval	VERIFIED-ARXIV	arXiv	2021	arXiv:2101.00436	khattab2021baleen
+A	Answering Complex Open-Domain Questions with Multi-Hop Dense Retrieval	VERIFIED-ARXIV	arXiv	2020	arXiv:2009.12756	xiong2020answering
+A	Active Retrieval Augmented Generation	VERIFIED-ARXIV	arXiv	2023	arXiv:2305.06983	jiang2023active
+A	Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection	VERIFIED-ARXIV	arXiv	2023	arXiv:2310.11511	asai2023selfrag
+A	Search-o1: Agentic Search-Enhanced Large Reasoning Models	VERIFIED-CROSSREF	Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing	2025	10.18653/v1/2025.emnlp-main.276	li2025searcho1
+A	Demonstrate-Search-Predict: Composing retrieval and language models for knowledge-intensive NLP	VERIFIED-ARXIV	arXiv	2022	arXiv:2212.14024	khattab2022demonstratesearchpredict
+A	Promptriever: Instruction-Trained Retrievers Can Be Prompted Like Language Models	VERIFIED-ARXIV	arXiv	2024	arXiv:2409.11136	weller2024promptriever
+A	FollowIR: Evaluating and Teaching Information Retrieval Models to Follow Instructions	VERIFIED-CROSSREF	Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)	2025	10.18653/v1/2025.naacl-long.597	weller2025followir
+A	ReasonEmbed: Enhanced Text Embeddings for Reasoning-Intensive Document Retrieval	VERIFIED-CROSSREF	Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)	2026	10.18653/v1/2026.acl-long.54	chen2026reasonembed
+A	TongSearch-QR: Reinforced Query Reasoning for Retrieval	VERIFIED-ARXIV	arXiv	2025	arXiv:2506.11603	qin2025tongsearchqr
+A	A Survey of Reasoning-Intensive Retrieval: Progress and Challenges	VERIFIED-CROSSREF	Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)	2026	10.18653/v1/2026.acl-long.1949	wei2026a
+A	Rethinking Reasoning-Intensive Retrieval: Evaluating and Advancing Retrievers in Agentic Search Systems	VERIFIED-CROSSREF	Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)	2026	10.18653/v1/2026.acl-long.1705	zhao2026rethinking
+A	Reproducing Adaptive Reranking for Reasoning-Intensive IR	VERIFIED-CROSSREF	Proceedings of the 49th International ACM SIGIR Conference on Research and Development in Information Retrieval	2026	10.1145/3805712.3808568	rathee2026reproducing
+A	JudgeRank: Leveraging Large Language Models for Reasoning-Intensive Reranking	VERIFIED-ARXIV	arXiv	2024	arXiv:2411.00142	niu2024judgerank
+A	Compute Allocation for Reasoning-Intensive Retrieval Agents	VERIFIED-ARXIV	arXiv	2026	arXiv:2603.14635	apparaju2026compute
+A	Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks	VERIFIED-ARXIV	arXiv	2020	arXiv:2005.11401	lewis2020retrievalaugmented
+B	Survey of Temporal Information Retrieval and Related Applications	VERIFIED-CROSSREF	ACM Computing Surveys	2014	10.1145/2619088	campos2014survey
+B	Time-based language models	VERIFIED-CROSSREF	Proceedings of the twelfth international conference on Information and knowledge management  - CIKM '03	2003	10.1145/956950.956951	li2003timebased
+B	Determining time of queries for re-ranking search results	VERIFIED-CROSSREF	Lecture Notes in Computer Science	2010	10.1007/978-3-642-15464-5_27	kanhabua2010determining
+B	Improving search relevance for implicitly temporal queries	VERIFIED-CROSSREF	Proceedings of the 32nd international ACM SIGIR conference on Research and development in information retrieval	2009	10.1145/1571941.1572085	metzler2009improving
+B	Towards recency ranking in web search	VERIFIED-CROSSREF	Proceedings of the third ACM international conference on Web search and data mining	2010	10.1145/1718487.1718490	dong2010towards
+B	NTCIR Temporalia: a test collection for temporal information access research	UNVERIFIED				
+B	TempRetriever: Fusion-based Temporal Dense Passage Retrieval for Time-Sensitive Questions	VERIFIED-CROSSREF	Proceedings of the Nineteenth ACM International Conference on Web Search and Data Mining	2026	10.1145/3773966.3777938	abdallah2026tempretriever
+B	It's High Time: A Survey of Temporal Question Answering	VERIFIED-CROSSREF	Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)	2026	10.18653/v1/2026.acl-long.1332	piryani2026its
+B	A Dataset for Answering Time-Sensitive Questions	VERIFIED-ARXIV	arXiv	2021	arXiv:2108.06314	chen2021a
+B	SituatedQA: Incorporating Extra-Linguistic Contexts into QA	VERIFIED-CROSSREF	Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing	2021	10.18653/v1/2021.emnlp-main.586	zhang2021situatedqa
+B	Time-Aware Language Models as Temporal Knowledge Bases	VERIFIED-CROSSREF	Transactions of the Association for Computational Linguistics	2022	10.1162/tacl_a_00459	dhingra2022timeaware
+B	Towards Benchmarking and Improving the Temporal Reasoning Capability of Large Language Models	VERIFIED-CROSSREF	Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)	2023	10.18653/v1/2023.acl-long.828	tan2023towards
+B	HeidelTime: High Quality Rule-Based Extraction and Normalization of Temporal Expressions	VERIFIED-ACL			S10-1071	
+B	SUTime: A library for recognizing and normalizing time expressions	VERIFIED-CROSSREF	Proceedings of the Language Resources and Evaluation Conference	2012	10.63317/5pi53hxdrsdt	chang2012sutime
+B	SemEval-2013 Task 1: TempEval-3: Evaluating Time Expressions, Events, and Temporal Relations	VERIFIED-ACL			S13-2001	
+B	ComplexTempQA: A 100m Dataset for Complex Temporal Question Answering	VERIFIED-CROSSREF	Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing	2025	10.18653/v1/2025.emnlp-main.463	gruber2025complextempqa
+B	Temporal Blind Spots in Large Language Models	VERIFIED-CROSSREF	Proceedings of the 17th ACM International Conference on Web Search and Data Mining	2024	10.1145/3616855.3635818	wallat2024temporal
+B	BiTimeBERT: Extending Pre-Trained Language Representations with Bi-Temporal Information	VERIFIED-CROSSREF	Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval	2023	10.1145/3539618.3591686	wang2023bitimebert
+B	MRAG: A Modular Retrieval Framework for Time-Sensitive Question Answering	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics: EMNLP 2025	2025	10.18653/v1/2025.findings-emnlp.167	zhang2025mrag
+B	Temporal Information Retrieval via Time-Specifier Model Merging	VERIFIED-CROSSREF	Proceedings of the 3rd Workshop on Towards Knowledgeable Foundation Models (KnowFM)	2025	10.18653/v1/2025.knowllm-1.1	han2025temporal
+B	Efficient Temporal-aware Matryoshka Adaptation for Temporal Information Retrieval	VERIFIED-ARXIV	arXiv	2026	arXiv:2601.05549	huynh2026efficient
+B	Temporal Preference Optimization for Unsupervised Retrieval	VERIFIED-ARXIV	arXiv	2026	arXiv:2606.17664	kim2026temporal
+B	TEMPS: Temporal Sentence Embeddings for Temporal Information Retrieval	VERIFIED-ARXIV	arXiv	2026	arXiv:2609.28048	hassani2026temps
+B	Difficulty-Gated Fusion of Reasoning Views for Temporal Retrieval	VERIFIED-ARXIV	arXiv	2026	arXiv:2608.08940	holdcroft2026difficultygated
+B	The Magnitude Mirage: Rethinking Confidence for Reasoning-Intensive Retrieval	VERIFIED-ARXIV	arXiv	2026	arXiv:2609.15578	holdcroft2026the
+B	Temporal diversification of search results	UNVERIFIED				
+B	TimelyRAG: Semantic-Temporal Hybrid Retrieval for Time-Critical Question Answering in Overlapping-Evolving Documents	VERIFIED-ARXIV	arXiv	2026	arXiv:2609.11572	nam2026timelyrag
+B	Time Masking for Temporal Language Models	VERIFIED-CROSSREF	Proceedings of the Fifteenth ACM International Conference on Web Search and Data Mining	2022	10.1145/3488560.3498529	rosin2022time
+C	Open-Domain Question Answering Goes Conversational via Question Rewriting	VERIFIED-CROSSREF	Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies	2021	10.18653/v1/2021.naacl-main.44	anantha2021opendomain
+C	CAsT 2019: The Conversational Assistance Track Overview	VERIFIED-CROSSREF		2020	10.6028/nist.sp.1266.cast-overview	dalton2020cast
+C	TREC iKAT 2023: A Test Collection for Evaluating Conversational and Interactive Knowledge Assistants	VERIFIED-CROSSREF	Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval	2024	10.1145/3626772.3657860	aliannejadi2024trec
+C	MTRAG: A Multi-Turn Conversational Benchmark for Evaluating Retrieval-Augmented Generation Systems	VERIFIED-CROSSREF		2026	10.32388/3z16qk	arsentev2026review
+C	Few-Shot Conversational Dense Retrieval	VERIFIED-CROSSREF	Proceedings of the 44th International ACM SIGIR Conference on Research and Development in Information Retrieval	2021	10.1145/3404835.3462856	yu2021fewshot
+C	Contextualized Query Embeddings for Conversational Search	VERIFIED-CROSSREF	Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing	2021	10.18653/v1/2021.emnlp-main.77	lin2021contextualized
+C	Multi-Stage Conversational Passage Retrieval: An Approach to Fusing Term Importance Estimation and Neural Query Rewriting	VERIFIED-CROSSREF	ACM Transactions on Information Systems	2021	10.1145/3446426	lin2021multistage
+C	Question Rewriting for Conversational Question Answering	VERIFIED-CROSSREF	Proceedings of the 14th ACM International Conference on Web Search and Data Mining	2021	10.1145/3437963.3441748	vakulenko2021question
+C	Can You Unpack That? Learning to Rewrite Questions-in-Context	VERIFIED-CROSSREF	Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)	2019	10.18653/v1/d19-1605	elgohary2019can
+C	Large Language Models Know Your Contextual Search Intent: A Prompting Framework for Conversational Search	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics: EMNLP 2023	2023	10.18653/v1/2023.findings-emnlp.86	mao2023large
+C	ConvGQR: Generative Query Reformulation for Conversational Search	VERIFIED-CROSSREF	Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)	2023	10.18653/v1/2023.acl-long.274	mo2023convgqr
+C	Curriculum Contrastive Context Denoising for Few-shot Conversational Dense Retrieval	VERIFIED-CROSSREF	Proceedings of the 45th International ACM SIGIR Conference on Research and Development in Information Retrieval	2022	10.1145/3477495.3531961	mao2022curriculum
+C	History-Aware Conversational Dense Retrieval	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics ACL 2024	2024	10.18653/v1/2024.findings-acl.792	mo2024historyaware
+C	ChatRetriever: Adapting Large Language Models for Generalized and Robust Conversational Dense Retrieval	VERIFIED-CROSSREF	Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing	2024	10.18653/v1/2024.emnlp-main.71	mao2024chatretriever
+C	A Survey of Conversational Search	VERIFIED-ARXIV	arXiv	2024	arXiv:2410.15576	mo2024a
+C	TopiOCQA: Open-domain Conversational Question Answering with Topic Switching	VERIFIED-CROSSREF	Transactions of the Association for Computational Linguistics	2022	10.1162/tacl_a_00471	adlakha2022topiocqa
+C	CONVERSER: Few-Shot Conversational Dense Retrieval with Synthetic Data Generation	VERIFIED-CROSSREF	Proceedings of the 24th Meeting of the Special Interest Group on Discourse and Dialogue	2023	10.18653/v1/2023.sigdial-1.34	huang2023converser
+C	Zero-shot Query Contextualization for Conversational Search	VERIFIED-CROSSREF	Proceedings of the 45th International ACM SIGIR Conference on Research and Development in Information Retrieval	2022	10.1145/3477495.3531769	krasakis2022zeroshot
+C	InstructoR: Instructing Unsupervised Conversational Dense Retrieval with Large Language Models	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics: EMNLP 2023	2023	10.18653/v1/2023.findings-emnlp.443	jin2023instructor
+C	Learning to Relate to Previous Turns in Conversational Search	VERIFIED-CROSSREF	Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining	2023	10.1145/3580305.3599411	mo2023learning
+C	Ask Optimal Questions: Aligning Large Language Models with Retriever's Preference in Conversational Search	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics: NAACL 2025	2025	10.18653/v1/2025.findings-naacl.328	yoon2025ask
+C	CORAL: Benchmarking Multi-turn Conversational Retrieval-Augmentation Generation	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics: NAACL 2025	2025	10.18653/v1/2025.findings-naacl.72	cheng2025coral
+C	ChatR1: Reinforcement Learning for Conversational Reasoning and Retrieval Augmented Question Answering	VERIFIED-CROSSREF	Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)	2026	10.18653/v1/2026.acl-long.103	lupart2026chatr1
+C	ConvMix: A Mixed-Criteria Data Augmentation Framework for Conversational Dense Retrieval	VERIFIED-CROSSREF	Proceedings of the AAAI Conference on Artificial Intelligence	2026	10.1609/aaai.v40i18.38584	mo2026convmix
+C	Generalizing Conversational Dense Retrieval via LLM-Cognition Data Augmentation	VERIFIED-CROSSREF	Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)	2024	10.18653/v1/2024.acl-long.149	chen2024generalizing
+C	Query Performance Prediction: From Ad-hoc to Conversational Search	VERIFIED-CROSSREF	Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval	2023	10.1145/3539618.3591919	meng2023query
+D	The Probabilistic Relevance Framework: BM25 and Beyond	VERIFIED-CROSSREF	Foundations and Trends® in Information Retrieval	2009	10.1561/1500000019	robertson2009the
+D	Dense Passage Retrieval for Open-Domain Question Answering	VERIFIED-CROSSREF	Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)	2020	10.18653/v1/2020.emnlp-main.550	karpukhin2020dense
+D	Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval	VERIFIED-ARXIV	arXiv	2020	arXiv:2007.00808	xiong2020approximate
+D	ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT	VERIFIED-ARXIV	arXiv	2020	arXiv:2004.12832	khattab2020colbert
+D	ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction	VERIFIED-CROSSREF	Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies	2022	10.18653/v1/2022.naacl-main.272	santhanam2022colbertv2
+D	SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking	VERIFIED-CROSSREF	Proceedings of the 44th International ACM SIGIR Conference on Research and Development in Information Retrieval	2021	10.1145/3404835.3463098	formal2021splade
+D	From Distillation to Hard Negative Sampling: Making Sparse Neural IR Models More Effective	VERIFIED-ARXIV	arXiv	2022	arXiv:2205.04733	formal2022from
+D	Unsupervised Dense Information Retrieval with Contrastive Learning	VERIFIED-ARXIV	arXiv	2021	arXiv:2112.09118	izacard2021unsupervised
+D	Text Embeddings by Weakly-Supervised Contrastive Pre-training	VERIFIED-ARXIV	arXiv	2022	arXiv:2212.03533	wang2022text
+D	Improving Text Embeddings with Large Language Models	VERIFIED-CROSSREF	Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)	2024	10.18653/v1/2024.acl-long.642	wang2024improving
+D	M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics ACL 2024	2024	10.18653/v1/2024.findings-acl.137	chen2024m3embedding
+D	C-Pack: Packed Resources For General Chinese Embeddings	VERIFIED-CROSSREF	Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval	2024	10.1145/3626772.3657878	xiao2024cpack
+D	Generative Representational Instruction Tuning	VERIFIED-ARXIV	arXiv	2024	arXiv:2402.09906	muennighoff2024generative
+D	Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models	VERIFIED-ARXIV	arXiv	2025	arXiv:2506.05176	zhang2025qwen3
+D	NV-Embed: Improved Techniques for Training LLMs as Generalist Embedding Models	VERIFIED-ARXIV	arXiv	2024	arXiv:2405.17428	lee2024nvembed
+D	MTEB: Massive Text Embedding Benchmark	VERIFIED-CROSSREF	Proceedings of the 17th Conference of the European Chapter of the Association for Computational Linguistics	2023	10.18653/v1/2023.eacl-main.148	muennighoff2023mteb
+D	BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models	VERIFIED-ARXIV	arXiv	2021	arXiv:2104.08663	thakur2021beir
+D	Fine-Tuning LLaMA for Multi-Stage Text Retrieval	VERIFIED-CROSSREF	Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval	2024	10.1145/3626772.3657951	ma2024finetuning
+D	Promptagator: Few-shot Dense Retrieval From 8 Examples	VERIFIED-ARXIV	arXiv	2022	arXiv:2209.11755	dai2022promptagator
+D	One Embedder, Any Task: Instruction-Finetuned Text Embeddings	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics: ACL 2023	2023	10.18653/v1/2023.findings-acl.71	su2023one
+D	Reciprocal rank fusion outperforms condorcet and individual rank learning methods	VERIFIED-CROSSREF	Proceedings of the 32nd international ACM SIGIR conference on Research and development in information retrieval	2009	10.1145/1571941.1572114	cormack2009reciprocal
+D	An Analysis of Fusion Functions for Hybrid Retrieval	VERIFIED-CROSSREF	ACM Transactions on Information Systems	2023	10.1145/3596512	bruch2023an
+D	Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks	VERIFIED-CROSSREF	Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)	2019	10.18653/v1/d19-1410	reimers2019sentencebert
+D	Pyserini: A Python Toolkit for Reproducible Information Retrieval Research with Sparse and Dense Representations	VERIFIED-CROSSREF	Proceedings of the 44th International ACM SIGIR Conference on Research and Development in Information Retrieval	2021	10.1145/3404835.3463238	lin2021pyserini
+E	Passage Re-ranking with BERT	VERIFIED-ARXIV	arXiv	2019	arXiv:1901.04085	nogueira2019passage
+E	Document Ranking with a Pretrained Sequence-to-Sequence Model	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics: EMNLP 2020	2020	10.18653/v1/2020.findings-emnlp.63	nogueira2020document
+E	Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents	VERIFIED-CROSSREF	Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing	2023	10.18653/v1/2023.emnlp-main.923	sun2023is
+E	RankVicuna: Zero-Shot Listwise Document Reranking with Open-Source Large Language Models	VERIFIED-ARXIV	arXiv	2023	arXiv:2309.15088	pradeep2023rankvicuna
+E	RankZephyr: Effective and Robust Zero-Shot Listwise Reranking is a Breeze!	VERIFIED-ARXIV	arXiv	2023	arXiv:2312.02724	pradeep2023rankzephyr
+E	Large Language Models are Effective Text Rankers with Pairwise Ranking Prompting	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics: NAACL 2024	2024	10.18653/v1/2024.findings-naacl.97	qin2024large
+E	A Setwise Approach for Effective and Highly Efficient Zero-shot Ranking with Large Language Models	VERIFIED-CROSSREF	Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval	2024	10.1145/3626772.3657813	zhuang2024a
+E	FIRST: Faster Improved Listwise Reranking with Single Token Decoding	VERIFIED-CROSSREF	Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing	2024	10.18653/v1/2024.emnlp-main.491	gangireddy2024first
+E	RankT5: Fine-Tuning T5 for Text Ranking with Ranking Losses	VERIFIED-CROSSREF	Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval	2023	10.1145/3539618.3592047	zhuang2023rankt5
+E	Beyond Yes and No: Improving Zero-Shot LLM Rankers via Scoring Fine-Grained Relevance Labels	VERIFIED-CROSSREF	Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 2: Short Papers)	2024	10.18653/v1/2024.naacl-short.31	zhuang2024beyond
+E	Rankify: A Comprehensive Python Toolkit for Retrieval, Re-Ranking, and Retrieval-Augmented Generation	VERIFIED-CROSSREF	Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 3: System Demonstrations)	2026	10.18653/v1/2026.acl-demo.21	abdallah2026rankify
+E	DeAR: Dual-Stage Document Reranking with Reasoning Agents via LLM Distillation	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics: EMNLP 2025	2025	10.18653/v1/2025.findings-emnlp.306	abdallah2025dear
+E	Rank-K: Test-Time Reasoning for Listwise Reranking	VERIFIED-ARXIV	arXiv	2025	arXiv:2505.14432	yang2025rankk
+E	"Don't ""Overthink"" Passage Reranking: Is Reasoning Truly Necessary?"	VERIFIED-ARXIV	arXiv	2025	arXiv:2505.16886	jedidi2025dont
+E	LimRank: Less is More for Reasoning-Intensive Information Reranking	VERIFIED-CROSSREF	Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing	2025	10.18653/v1/2025.emnlp-main.1041	song2025limrank
+E	Beyond Sequential Reranking: Reranker-Guided Search Improves Reasoning Intensive Retrieval	VERIFIED-ARXIV	arXiv	2025	arXiv:2509.07163	xu2025beyond
+E	Rethink Training of BERT Rerankers in Multi-Stage Retrieval Pipeline	VERIFIED-CROSSREF	Lecture Notes in Computer Science	2021	10.1007/978-3-030-72240-1_26	gao2021rethink
+E	Squeezing Water from a Stone: A Bag of Tricks for Further Improving Cross-Encoder Effectiveness for Reranking	VERIFIED-CROSSREF	Lecture Notes in Computer Science	2022	10.1007/978-3-030-99736-6_44	pradeep2022squeezing
+F	Precise Zero-Shot Dense Retrieval without Relevance Labels	VERIFIED-CROSSREF	Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)	2023	10.18653/v1/2023.acl-long.99	gao2023precise
+F	Query2doc: Query Expansion with Large Language Models	VERIFIED-CROSSREF	Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing	2023	10.18653/v1/2023.emnlp-main.585	wang2023query2doc
+F	Query Expansion by Prompting Large Language Models	VERIFIED-ARXIV	arXiv	2023	arXiv:2305.03653	jagerman2023query
+F	Take a Step Back: Evoking Reasoning via Abstraction in Large Language Models	VERIFIED-ARXIV	arXiv	2023	arXiv:2310.06117	zheng2023take
+F	Least-to-Most Prompting Enables Complex Reasoning in Large Language Models	VERIFIED-ARXIV	arXiv	2022	arXiv:2205.10625	zhou2022leasttomost
+F	Query Rewriting for Retrieval-Augmented Large Language Models	VERIFIED-CROSSREF	Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing	2023	10.18653/v1/2023.emnlp-main.322	ma2023query
+F	Generative Relevance Feedback with Large Language Models	VERIFIED-CROSSREF	Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval	2023	10.1145/3539618.3591992	mackie2023generative
+F	Corpus-Steered Query Expansion with Large Language Models	VERIFIED-CROSSREF	Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics (Volume 2: Short Papers)	2024	10.18653/v1/2024.eacl-short.34	lei2024corpussteered
+F	Hypothetical Documents or Knowledge Leakage? Rethinking LLM-based Query Expansion	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics: ACL 2025	2025	10.18653/v1/2025.findings-acl.980	yoon2025hypothetical
+F	LLM-based Query Expansion Fails for Unfamiliar and Ambiguous Queries	VERIFIED-CROSSREF	Proceedings of the 48th International ACM SIGIR Conference on Research and Development in Information Retrieval	2025	10.1145/3726302.3730222	abe2025llmbased
+F	When Should Queries Be Decomposed? A Stage-Aware Study of Query Decomposition for Multi-Condition Retrieval	VERIFIED-ARXIV	arXiv	2026	arXiv:2606.08577	yin2026when
+F	Exploring the Best Practices of Query Expansion with Large Language Models	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics: EMNLP 2024	2024	10.18653/v1/2024.findings-emnlp.103	zhang2024exploring
+F	Chain-of-Thought Prompting Elicits Reasoning in Large Language Models	VERIFIED-CROSSREF	Advances in Neural Information Processing Systems 35	2022	10.52202/068431-1800	wei2022chainofthought
+G	Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity	VERIFIED-CROSSREF	Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)	2024	10.18653/v1/2024.naacl-long.389	jeong2024adaptiverag
+G	DRAGIN: Dynamic Retrieval Augmented Generation based on the Real-time Information Needs of Large Language Models	VERIFIED-CROSSREF	Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)	2024	10.18653/v1/2024.acl-long.702	su2024dragin
+G	When Not to Trust Language Models: Investigating Effectiveness of Parametric and Non-Parametric Memories	VERIFIED-CROSSREF	Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)	2023	10.18653/v1/2023.acl-long.546	mallen2023when
+G	Corrective Retrieval Augmented Generation	VERIFIED-ARXIV	arXiv	2024	arXiv:2401.15884	yan2024corrective
+G	Self-Knowledge Guided Retrieval Augmentation for Large Language Models	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics: EMNLP 2023	2023	10.18653/v1/2023.findings-emnlp.691	wang2023selfknowledge
+G	SeaKR: Self-aware Knowledge Retrieval for Adaptive Retrieval Augmented Generation	VERIFIED-CROSSREF	Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)	2025	10.18653/v1/2025.acl-long.1312	yao2025seakr
+G	FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance	VERIFIED-ARXIV	arXiv	2023	arXiv:2305.05176	chen2023frugalgpt
+G	RouteLLM: Learning to Route LLMs with Preference Data	VERIFIED-ARXIV	arXiv	2024	arXiv:2406.18665	ong2024routellm
+G	A Cascade Ranking Model for Efficient Ranked Retrieval	VERIFIED-CROSSREF	Proceedings of the 34th international ACM SIGIR conference on Research and development in Information Retrieval	2011	10.1145/2009916.2009934	wang2011a
+G	Early Exiting BERT for Efficient Document Ranking	VERIFIED-CROSSREF	Proceedings of SustaiNLP: Workshop on Simple and Efficient Natural Language Processing	2020	10.18653/v1/2020.sustainlp-1.11	xin2020early
+G	Predicting Query Performance	VERIFIED-DOI			10.1145/564376.564429	
+G	Predicting Query Performance by Query-Drift Estimation	VERIFIED-CROSSREF	Lecture Notes in Computer Science	2009	10.1007/978-3-642-04417-5_30	shtok2009predicting
+G	Neural Query Performance Prediction using Weak Supervision from Multiple Signals	VERIFIED-CROSSREF	The 41st International ACM SIGIR Conference on Research &amp; Development in Information Retrieval	2018	10.1145/3209978.3210041	zamani2018neural
+G	qppBERT-PL: Query Performance Prediction for Neural IR: Are We There Yet?	DROPPED-MALFORMED-CANDIDATE				
+G	Query Performance Prediction for Neural IR: Are We There Yet?	VERIFIED-CROSSREF	Lecture Notes in Computer Science	2023	10.1007/978-3-031-28244-7_15	faggioli2023query
+G	AcuRank: Uncertainty-Aware Adaptive Computation for Listwise Reranking	VERIFIED-CROSSREF	Advances in Neural Information Processing Systems 38	2025	10.52202/085713-0890	yoon2025acurank
+G	Adaptive Re-Ranking with a Corpus Graph	VERIFIED-CROSSREF	Proceedings of the 31st ACM International Conference on Information &amp; Knowledge Management	2022	10.1145/3511808.3557231	macavaney2022adaptive
+G	Uncovering the Limitations of Query Performance Prediction: Failures, Insights, and Implications for Selective Query Processing	VERIFIED-CROSSREF	ACM Transactions on Information Systems	2026	10.1145/3774427	chifu2026uncovering
+G	MBA-RAG: a Bandit Approach for Adaptive Retrieval-Augmented Generation through Question Complexity	VERIFIED-ARXIV	arXiv	2024	arXiv:2412.01572	tang2024mbarag
+H	RocketQA: An Optimized Training Approach to Dense Passage Retrieval for Open-Domain Question Answering	VERIFIED-CROSSREF	Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies	2021	10.18653/v1/2021.naacl-main.466	qu2021rocketqa
+H	Optimizing Dense Retrieval Model Training with Hard Negatives	VERIFIED-CROSSREF	Proceedings of the 44th International ACM SIGIR Conference on Research and Development in Information Retrieval	2021	10.1145/3404835.3462880	zhan2021optimizing
+H	Efficiently Teaching an Effective Dense Retriever with Balanced Topic Aware Sampling	VERIFIED-CROSSREF	Proceedings of the 44th International ACM SIGIR Conference on Research and Development in Information Retrieval	2021	10.1145/3404835.3462891	hofstätter2021efficiently
+H	Improving Efficient Neural Ranking Models with Cross-Architecture Knowledge Distillation	VERIFIED-ARXIV	arXiv	2020	arXiv:2010.02666	hofstätter2020improving
+H	NV-Retriever: Improving text embedding models with effective hard-negative mining	VERIFIED-ARXIV	arXiv	2024	arXiv:2407.15831	moreira2024nvretriever
+H	Hard Negatives or False Negatives: Correcting Pooling Bias in Training Neural Ranking Models	VERIFIED-ARXIV	arXiv	2022	arXiv:2209.05072	cai2022hard
+H	Hard Negatives, Hard Lessons: Revisiting Training Data Quality for Robust Information Retrieval with LLMs	VERIFIED-CROSSREF	Findings of the Association for Computational Linguistics: EMNLP 2025	2025	10.18653/v1/2025.findings-emnlp.481	thakur2025hard
+H	When Hard Negatives Hurt: Bridging the Generative-Discriminative Gap in Hard Negative Synthesis for Retrieval	VERIFIED-CROSSREF	Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2	2026	10.1145/3770855.3818118	zhang2026iwhen
+H	SyNeg: LLM-Driven Synthetic Hard-Negatives for Dense Retrieval	VERIFIED-ARXIV	arXiv	2024	arXiv:2412.17250	li2024syneg
+H	Mitigating the Impact of False Negatives in Dense Retrieval with Contrastive Confidence Regularization	VERIFIED-CROSSREF	Proceedings of the AAAI Conference on Artificial Intelligence	2024	10.1609/aaai.v38i17.29885	wang2024mitigating
+I	The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries	VERIFIED-CROSSREF	ACM SIGIR Forum	2017	10.1145/3130348.3130369	carbonell2017the
+I	Exploiting Query Reformulations for Web Search Result Diversification	VERIFIED-CROSSREF	Proceedings of the 19th international conference on World wide web	2010	10.1145/1772690.1772780	santos2010exploiting
+I	Diversity by Proportionality: An Election-based Approach to Search Result Diversification	VERIFIED-DOI			10.1145/2348283.2348296	
+I	Diversifying Search Results	VERIFIED-CROSSREF	Proceedings of the Second ACM International Conference on Web Search and Data Mining	2009	10.1145/1498759.1498766	agrawal2009diversifying
+I	Novelty and Diversity in Information Retrieval Evaluation	VERIFIED-CROSSREF	Proceedings of the 31st annual international ACM SIGIR conference on Research and development in information retrieval	2008	10.1145/1390334.1390446	clarke2008novelty
+I	Determinantal Point Processes for Machine Learning	VERIFIED-CROSSREF		2012	10.1561/9781601986290	kulesza2012determinantal
+I	Search Result Diversification	VERIFIED-CROSSREF		2015	10.1561/9781680830330	kanhabua2015search
+I	SetRank: Learning a Permutation-Invariant Ranking Model for Information Retrieval	VERIFIED-ARXIV	arXiv	2019	arXiv:1912.05891	pang2019setrank
+I	Set-Encoder: Permutation-Invariant Inter-Passage Attention for Listwise Passage Re-Ranking	VERIFIED-ARXIV			arXiv:2404.06912	
+I	LANCER: LLM Reranking for Nugget Coverage	VERIFIED-CROSSREF	Lecture Notes in Computer Science	2026	10.1007/978-3-032-21300-6_12	ju2026lancer
+I	Covering the Unseen: Information Demand Coverage Optimization for Retrieval-Augmented Generation	VERIFIED-ARXIV	arXiv	2026	arXiv:2606.29328	zhang2026covering
+I	A Class of Submodular Functions for Document Summarization	VERIFIED-ACL			P11-1052	
+I	An Analysis of Approximations for Maximizing Submodular Set Functions	VERIFIED-CROSSREF	Mathematical Programming Studies	1978	10.1007/bfb0121195	fisher1978an
+J	Representation Learning with Contrastive Predictive Coding	VERIFIED-ARXIV	arXiv	2018	arXiv:1807.03748	oord2018representation
+J	From RankNet to LambdaRank to LambdaMART: An Overview	UNVERIFIED				
+J	Learning to Rank: From Pairwise Approach to Listwise Approach	VERIFIED-DOI			10.1145/1273496.1273513	
+J	Curriculum Learning	VERIFIED-DOI			10.1145/1553374.1553380	
+J	LoRA: Low-Rank Adaptation of Large Language Models	VERIFIED-ARXIV	arXiv	2021	arXiv:2106.09685	hu2021lora
+J	Distilling the Knowledge in a Neural Network	VERIFIED-ARXIV	arXiv	2015	arXiv:1503.02531	hinton2015distilling
+J	A New Learning Paradigm: Learning Using Privileged Information	VERIFIED-CROSSREF	Neural Networks	2009	10.1016/j.neunet.2009.06.042	vapnik2009a
+J	Unifying Distillation and Privileged Information	VERIFIED-ARXIV	arXiv	2015	arXiv:1511.03643	lopezpaz2015unifying
+K	A Comparison of Statistical Significance Tests for Information Retrieval Evaluation	VERIFIED-CROSSREF	Proceedings of the sixteenth ACM conference on Conference on information and knowledge management	2007	10.1145/1321440.1321528	smucker2007a
+K	Statistical Significance Testing in Information Retrieval: An Empirical Analysis of Type I, Type II and Type III Errors	VERIFIED-ARXIV	arXiv	2019	arXiv:1905.11096	urbano2019statistical
+K	Some Common Mistakes In IR Evaluation, And How They Can Be Avoided	VERIFIED-CROSSREF	ACM SIGIR Forum	2018	10.1145/3190580.3190586	fuhr2018some
+K	Statistical reform in information retrieval?	VERIFIED-CROSSREF	ACM SIGIR Forum	2014	10.1145/2641383.2641385	sakai2014statistical
+K	pytrec_eval: An Extremely Fast Python Interface to trec_eval	VERIFIED-ARXIV	arXiv	2018	arXiv:1805.01597	gysel2018pytreceval
+K	Lost in the Middle: How Language Models Use Long Contexts	VERIFIED-CROSSREF	Transactions of the Association for Computational Linguistics	2024	10.1162/tacl_a_00638	liu2024lost
+K	Enabling Large Language Models to Generate Text with Citations	VERIFIED-CROSSREF	Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing	2023	10.18653/v1/2023.emnlp-main.398	gao2023enabling
+K	FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation	VERIFIED-CROSSREF	Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing	2023	10.18653/v1/2023.emnlp-main.741	min2023factscore
+K	Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena	VERIFIED-CROSSREF	Advances in Neural Information Processing Systems 36	2023	10.52202/075280-2020	zheng2023judging

@@ -1,0 +1,14 @@
+# Official RETECO BM25 baseline (starter_kit/official_baseline.py, unmodified)
+dataset: DataScience-UIBK/RETECO-SemEval2027
+dataset_revision: c21e10ba8aa60eaa201f60fc4604364469c5ec17   # v1.1 (main head, 2026-09-24)
+starter_kit_commit: 5616900
+retriever: gensim LuceneBM25Model over pyserini Lucene analyzer
+bm25: {k1: 0.9, b: 0.4}
+depth: 1000        # run files keep top-100
+queries:
+  1a: examples['query']
+  1b: "query + '\n\nStep: ' + step_instruction"
+  2a: current turn only
+  2a_hist: "turn + '\n\nConversation History:\n' + conversation_history"
+java: openjdk 25 (Homebrew)
+hardware: Apple M3 Pro, 18 GB RAM, CPU only

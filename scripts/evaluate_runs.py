@@ -8,21 +8,24 @@ ap.add_argument("--data", required=True); ap.add_argument("--runs", required=Tru
 ap.add_argument("--split", required=True); ap.add_argument("--out", required=True)
 a = ap.parse_args()
 
+import glob, re
 res = {}
-for track, subs in [("track1_tempo", ["1a", "1b"]), ("track2_recor", ["2a", "2a_hist"])]:
-    for sub in subs:
+for track in ("track1_tempo", "track2_recor"):
+    found = {re.match(rf"run_(.+)_{a.split}\.trec$", os.path.basename(p)).group(1)
+             for p in glob.glob(f"{a.runs}/{track}/*/run_*_{a.split}.trec")}
+    for sub in sorted(found):
         per_dom, step_parent, tdiag = {}, {}, collections.defaultdict(list)
         for dom in sorted(os.listdir(f"{a.data}/{track}")):
             rp = f"{a.runs}/{track}/{dom}/run_{sub}_{a.split}.trec"
             if not os.path.exists(rp): continue
-            qf = {"1a": "qrels_{}.txt", "1b": "qrels_steps_{}.txt"}.get(sub, "qrels_{}.txt").format(a.split)
+            qf = ("qrels_steps_{}.txt" if sub.startswith("1b") else "qrels_{}.txt").format(a.split)
             qrels, run = read_qrels(f"{a.data}/{track}/{dom}/{qf}"), read_run(rp)
             per_dom[dom] = per_topic(qrels, run)
-            if sub == "1b":
+            if sub.startswith("1b"):
                 for l in open(f"{a.data}/{track}/{dom}/steps_{a.split}.jsonl"):
                     r = json.loads(l)
                     for s in r["steps"]: step_parent[s["step_id"]] = r["id"]
-            if sub == "1a":
+            if sub.startswith("1a"):
                 periods = collections.defaultdict(list)
                 for l in open(f"{a.data}/{track}/{dom}/steps_{a.split}.jsonl"):
                     r = json.loads(l); periods[r["id"]] = [set(s["gold_ids"]) for s in r["steps"]]

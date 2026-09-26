@@ -1,0 +1,5 @@
+experiment_id,date,git_commit,track,model,retriever,reranker,training,seed,nDCG@10,MRR,Recall@10,Recall@100,latency,GPU_hours,notes
+T1A-BM25-001,2026-09-26,5d68fee,1a,bm25,bm25,,none,,0.11469,0.15403,0.15357,0.40427,,0,official starter-kit BM25; exact match to published macro nDCG@10; wall 1583s for all 24 domains x train+dev; peak RAM 11.8GB; split=dev
+T1B-BM25-001,2026-09-26,5d68fee,1b,bm25,bm25,,none,,0.11769,0.11666,0.1727,0.44253,,0,official starter-kit BM25; exact match to published macro nDCG@10; wall 1583s for all 24 domains x train+dev; peak RAM 11.8GB; split=dev
+T2A-BM25-001,2026-09-26,5d68fee,2a,bm25,bm25,,none,,0.18267,0.18537,0.27943,0.55607,,0,official starter-kit BM25; exact match to published macro nDCG@10; wall 1583s for all 24 domains x train+dev; peak RAM 11.8GB; split=dev; current turn only
+T2A-BM25HIST-001,2026-09-26,5d68fee,2a,bm25,bm25,,none,,0.43787,0.46196,0.56306,0.82171,,0,official starter-kit BM25; exact match to published macro nDCG@10; wall 1583s for all 24 domains x train+dev; peak RAM 11.8GB; split=dev; turn + history

@@ -1,0 +1,78 @@
+% TRACE journal manuscript skeleton. NO numbers may be typed here by hand:
+% every [RESULT_*] placeholder is filled from experiments/registry.csv / metrics.json once the experiment exists.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xcolor}
+\newcommand{\result}[1]{\textcolor{red}{[#1]}}
+\title{Typed-Constraint Reranking Against Confounder Evidence for\\Temporal and Conversational Reasoning-Oriented Retrieval}
+\author{[AUTHORS]}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% Problem -> gap -> method -> data -> quantitative result -> analysis -> conclusion. Fill only from measured results.
+Reasoning-oriented retrieval requires evidence that is topically relevant \emph{and} satisfies a latent constraint:
+the right time period, or the current turn of a conversation.
+[GAP: near-miss discrimination under explicit constraints, untested across constraint types.]
+We propose TRACE, which conditions a reranker on a deployable constraint state and trains it against real,
+constraint-typed near-miss documents.
+On the RETECO benchmark (TEMPO and RECOR; 24 domains), TRACE improves nDCG@10 by \result{RESULT\_T1A\_DELTA} (1a),
+\result{RESULT\_T1B\_DELTA} (1b) and \result{RESULT\_T2A\_DELTA} (2a) over [STRONGEST\_BASELINE].
+[ANALYSIS SENTENCE]. [CONCLUSION SENTENCE].
+\end{abstract}
+
+\section{Introduction}
+% Motivation: constraint-conditioned relevance; the near-miss problem; the pool-oracle finding (train split, measured).
+% Contributions (retain only those supported by results):
+% (1) diagnostic decomposition; (2) constraint-typed real near-miss training; (3) explicit constraint-state conditioning
+% and its interaction with (2); (4) cross-constraint / cross-domain transfer and the quality--cost frontier.
+
+\section{Related Work}
+% Follows docs/related_work_taxonomy.md; cite only keys in references/papers.bib.
+
+\section{Task Formulation}
+% Needs, requirements, constraints; G(x) \supseteq \cup_r G(x,r); near-miss definition (positive-proximal).
+
+\section{Method}
+\subsection{Constraint state}
+\subsection{Constraint-typed near-miss mining and false-negative guard}
+\subsection{Reranker and training objective}
+% L = L_rank + \lambda L_type
+\subsection{Requirement aggregation for whole-need retrieval}
+
+\section{Experimental Setup}
+% RETECO v1.1 (HF revision c21e10b); grouped 5-fold CV on train; dev evaluated once per frozen configuration;
+% baselines re-run under identical scoring; significance: clustered stratified bootstrap + randomization, Holm.
+
+\section{Results}
+\begin{table}[t]\centering\small
+\begin{tabular}{lrrrrrrr}\toprule
+Method & 1a nDCG@10 & 1b nDCG@10 & 2a nDCG@10 & R@10 & MRR & TC@10 & Latency \\\midrule
+BM25 (official, reproduced) & \result{T1A-BM25-001} & \result{T1B-BM25-001} & \result{T2A-BM25HIST-001} & & & & \\
+Dense & & & & & & & \\
+Hybrid & & & & & & & \\
+Hybrid + reranker & & & & & & & \\
+Query rewrite / expansion & & & & & & & \\
+Difficulty-gated fusion & & & & & & & \\
+TRACE & & & & & & & \\\bottomrule
+\end{tabular}
+\caption{Dev results (domain-macro). Filled from \texttt{experiments/registry.csv} only.}
+\end{table}
+
+\section{Ablation Studies}
+\section{Analysis}
+% by domain, temporal intent/class, #anchors, #steps, turn depth, difficulty; LODO; cross-track.
+\section{Efficiency Analysis}
+% Pareto: nDCG@10 vs latency, vs cost, vs tokens.
+\section{Error Analysis}
+\section{Discussion}
+\section{Limitations}
+% LLM-judge proxies; privileged annotations; ID artefacts of the benchmark; new-source hidden test.
+\section{Ethical Considerations}
+% Stack Exchange CC BY-SA text; no PII targeting; medical-domain disclaimer (RECOR); disclosure of LLM use.
+\section{Conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{../references/papers}
+\end{document}
