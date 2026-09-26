@@ -147,6 +147,11 @@ input x ──► [S] constraint-state constructor (deployable; from x only)
 
 where P_k(x) is the first-stage pool and e(·) is a frozen encoder. The definition is **positive-proximal** (anchored on the evidence), as opposed to the usual **query-proximal** hard negative (anchored on sim(x, d)). It uses no document IDs.
 
+**Calibration of ρ (added 2026-09-27 after a pilot).** Raw cosines are not comparable across encoders: with bge-base on iota, the near-miss share of false positives moved from 100% (ρ=0.6) to 12% (ρ=0.8). ρ is therefore set **per domain** as the p-th percentile (p ∈ {99, 99.9}) of the null distribution max_g cos(e(d_rand), e(g)) over random corpus documents d_rand. A near-miss is "closer to the need's evidence than 99% of random documents *of the same domain corpus*".
+- **Pilot:** iota only, 7 train queries, bge-base (`scripts/diag_nearmiss.py`).
+- **Result:** NMI@10(p99) = 0.17 (1a) and 0.16 (1b).
+- **Interpretation:** far below H1's threshold. The corpus-level evidence (70% of false positives from the need's *own mined negative pool*, Track 2) and evidence-proximity are **different notions**: mined negatives are query-related without necessarily being close to the gold passages. DG-1 must measure both. If NMI(p99) stays low for strong retrievers while own-pool intrusion stays high, H1 is re-stated in terms of **query-conditioned near-misses** (non-gold documents ranked above gold by strong retrievers), and TEMP/SIB/CTX typing is applied to that set instead.
+
 **Typed negatives.** The type t(d) ∈ 𝒯 is assigned to near-misses (first match wins):
 - **TEMP:** year/interval constraints are extracted from d, K_T(x) ≠ ∅, and the intervals are disjoint (tolerance ±δ years).
 - **SIB:** d ∈ G(x, r′) \ G(x, r) for a sibling r′ (1b, 2a).
