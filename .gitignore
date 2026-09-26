@@ -1,0 +1,15 @@
+.venv/
+data/
+external/
+__pycache__/
+*.pyc
+.DS_Store
+# large artefacts live outside git (runs, indexes, embeddings, checkpoints)
+results/**/*.trec
+results/**/index/
+indexes/
+embeddings/
+checkpoints/
+*.npy
+*.faiss
+*.safetensors

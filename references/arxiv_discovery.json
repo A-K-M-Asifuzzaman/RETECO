@@ -1,0 +1,1949 @@
+{
+ "abs:\"temporal\" AND abs:\"retrieval\" AND abs:\"reasoning\"": [
+  {
+   "id": "2601.09523v1",
+   "date": "2026-01-14",
+   "title": "TEMPO: A Realistic Multi-Domain Benchmark for Temporal Reasoning-Intensive Retrieval"
+  },
+  {
+   "id": "2606.00029v1",
+   "date": "2026-04-15",
+   "title": "TCAR-Gen: Temporal Graph Retrieval with Evidence Fusion for Knowledge-Grounded Generation"
+  },
+  {
+   "id": "2602.19040v1",
+   "date": "2025-12-02",
+   "title": "Adaptive Multi-Agent Reasoning for Text-to-Video Retrieval"
+  },
+  {
+   "id": "2510.13614v3",
+   "date": "2025-10-15",
+   "title": "MemoTime: Memory-Augmented Temporal Knowledge Graph Enhanced Large Language Model Reasoning"
+  },
+  {
+   "id": "2512.15940v1",
+   "date": "2025-12-17",
+   "title": "R4: Retrieval-Augmented Reasoning for Vision-Language Models in 4D Spatio-Temporal Space"
+  },
+  {
+   "id": "2601.18204v1",
+   "date": "2026-01-26",
+   "title": "MemWeaver: Weaving Hybrid Memories for Traceable Long-Horizon Agentic Reasoning"
+  },
+  {
+   "id": "2412.15540v2",
+   "date": "2024-12-20",
+   "title": "MRAG: A Modular Retrieval Framework for Time-Sensitive Question Answering"
+  },
+  {
+   "id": "2511.04072v1",
+   "date": "2025-11-06",
+   "title": "Plan of Knowledge: Retrieval-Augmented Large Language Models for Temporal Knowledge Graph Question Answering"
+  },
+  {
+   "id": "2601.03236v2",
+   "date": "2026-01-06",
+   "title": "MAGMA: A Multi-Graph based Agentic Memory Architecture for AI Agents"
+  },
+  {
+   "id": "2601.05549v2",
+   "date": "2026-01-09",
+   "title": "Efficient Temporal-aware Matryoshka Adaptation for Temporal Information Retrieval"
+  },
+  {
+   "id": "2607.00867v3",
+   "date": "2026-07-01",
+   "title": "EFlow: Learning Evidence Flow for Long-Video Reasoning with Adaptive Reflection"
+  },
+  {
+   "id": "2606.06044v1",
+   "date": "2026-06-04",
+   "title": "IA-RAG: Interval-Algebra-Driven Temporal Reasoning for Dynamic Knowledge Retrieval"
+  },
+  {
+   "id": "2602.14200v6",
+   "date": "2026-02-15",
+   "title": "TS-Haystack: A Multi-Task Retrieval Benchmark for Long-Context Time-Series Reasoning"
+  },
+  {
+   "id": "2507.13396v1",
+   "date": "2025-07-16",
+   "title": "DyG-RAG: Dynamic Graph Retrieval-Augmented Generation with Event-Centric Reasoning"
+  },
+  {
+   "id": "2507.06782v1",
+   "date": "2025-07-09",
+   "title": "Temporal Information Retrieval via Time-Specifier Model Merging"
+  },
+  {
+   "id": "2602.13313v1",
+   "date": "2026-02-10",
+   "title": "Agentic Spatio-Temporal Grounding via Collaborative Reasoning"
+  },
+  {
+   "id": "2503.14234v4",
+   "date": "2025-03-18",
+   "title": "Beyond Single Pass, Looping Through Time: KG-IRAG with Iterative Knowledge Retrieval"
+  },
+  {
+   "id": "2607.20560v1",
+   "date": "2026-07-17",
+   "title": "Chronofy: A Temporal-Logical Decay Architecture for Information Validity in Time-Aware Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2601.02968v1",
+   "date": "2026-01-06",
+   "title": "Rationale-Grounded In-Context Learning for Time Series Reasoning with Multimodal Large Language Models"
+  },
+  {
+   "id": "2407.15291v2",
+   "date": "2024-07-21",
+   "title": "Evidence-Based Temporal Fact Verification"
+  },
+  {
+   "id": "2407.11638v2",
+   "date": "2024-07-16",
+   "title": "A Comprehensive Evaluation of Large Language Models on Temporal Event Forecasting"
+  },
+  {
+   "id": "2606.28566v1",
+   "date": "2026-06-26",
+   "title": "R$^2$-Searcher: Calibrating Retrieval and Reasoning Boundaries for Agentic Search"
+  },
+  {
+   "id": "2606.17183v1",
+   "date": "2026-06-15",
+   "title": "VL-MemKnG: Hybrid Memory with a Spatio-Temporal Knowledge Graph for Question Answering over Long Egocentric Navigation Trajectories"
+  },
+  {
+   "id": "2608.08940v1",
+   "date": "2026-08-09",
+   "title": "Difficulty-Gated Fusion of Reasoning Views for Temporal Retrieval"
+  },
+  {
+   "id": "2305.15014v2",
+   "date": "2023-05-24",
+   "title": "Unlocking Temporal Question Answering for Large Language Models with Tailor-Made Reasoning Logic"
+  }
+ ],
+ "ti:\"temporal\" AND ti:\"retrieval\"": [
+  {
+   "id": "2609.28048v1",
+   "date": "2026-09-23",
+   "title": "TEMPS: Temporal Sentence Embeddings for Temporal Information Retrieval"
+  },
+  {
+   "id": "2601.05549v2",
+   "date": "2026-01-09",
+   "title": "Efficient Temporal-aware Matryoshka Adaptation for Temporal Information Retrieval"
+  },
+  {
+   "id": "2606.17664v1",
+   "date": "2026-06-16",
+   "title": "Temporal Preference Optimization for Unsupervised Retrieval"
+  },
+  {
+   "id": "2507.06782v1",
+   "date": "2025-07-09",
+   "title": "Temporal Information Retrieval via Time-Specifier Model Merging"
+  },
+  {
+   "id": "2409.00851v1",
+   "date": "2024-09-01",
+   "title": "Dissecting Temporal Understanding in Text-to-Audio Retrieval"
+  },
+  {
+   "id": "2410.06314v1",
+   "date": "2024-10-08",
+   "title": "Temporal Image Caption Retrieval Competition -- Description and Results"
+  },
+  {
+   "id": "2410.14043v2",
+   "date": "2024-10-17",
+   "title": "Retrieval of Temporal Event Sequences from Textual Descriptions"
+  },
+  {
+   "id": "2603.04532v1",
+   "date": "2026-03-04",
+   "title": "Still Fresh? Evaluating Temporal Drift in Retrieval Benchmarks"
+  },
+  {
+   "id": "2607.21625v1",
+   "date": "2026-07-07",
+   "title": "Trajectory-Aware Retrieval Agents for Temporal Decision- Making"
+  },
+  {
+   "id": "2608.18694v1",
+   "date": "2026-08-19",
+   "title": "Composed Historical Image Retrieval by Modeling Temporal Representations"
+  },
+  {
+   "id": "2604.22098v1",
+   "date": "2026-04-23",
+   "title": "Knowledge-driven Augmentation and Retrieval for Integrative Temporal Adaptation"
+  },
+  {
+   "id": "2512.06334v1",
+   "date": "2025-12-06",
+   "title": "Enhanced Multimodal Video Retrieval System: Integrating Query Expansion and Cross-modal Temporal Event Retrieval"
+  },
+  {
+   "id": "2404.04933v2",
+   "date": "2024-04-07",
+   "title": "UniMD: Towards Unifying Moment Retrieval and Temporal Action Detection"
+  },
+  {
+   "id": "2607.04559v1",
+   "date": "2026-07-06",
+   "title": "QSVideo: Query-Conditioned Semantic Temporal Retrieval for Video Understanding"
+  },
+  {
+   "id": "2512.13169v1",
+   "date": "2025-12-15",
+   "title": "Integrated Semantic and Temporal Alignment for Interactive Video Retrieval"
+  },
+  {
+   "id": "2602.10847v1",
+   "date": "2026-02-11",
+   "title": "Enhancing Multivariate Time Series Forecasting with Global Temporal Retrieval"
+  },
+  {
+   "id": "2406.16111v1",
+   "date": "2024-06-23",
+   "title": "Multi-Scale Temporal Difference Transformer for Video-Text Retrieval"
+  },
+  {
+   "id": "2604.06997v1",
+   "date": "2026-04-08",
+   "title": "ChunQiuTR: Time-Keyed Temporal Retrieval in Classical Chinese Annals"
+  }
+ ],
+ "ti:\"time-sensitive\" AND abs:\"retrieval\"": [
+  {
+   "id": "2412.15540v2",
+   "date": "2024-12-20",
+   "title": "MRAG: A Modular Retrieval Framework for Time-Sensitive Question Answering"
+  },
+  {
+   "id": "2605.31377v1",
+   "date": "2026-05-29",
+   "title": "DynaTree: Dynamic Agentic Retrieval Tree for Time-Sensitive News Retrieval"
+  },
+  {
+   "id": "2502.21024v2",
+   "date": "2025-02-28",
+   "title": "TempRetriever: Fusion-based Temporal Dense Passage Retrieval for Time-Sensitive Questions"
+  },
+  {
+   "id": "2406.00057v2",
+   "date": "2024-05-29",
+   "title": "Toward Conversational Agents with Context and Time Sensitive Long-term Memory"
+  },
+  {
+   "id": "2503.04972v1",
+   "date": "2025-03-06",
+   "title": "Evaluating Answer Reranking Strategies in Time-sensitive Question Answering"
+  },
+  {
+   "id": "2510.13590v1",
+   "date": "2025-10-15",
+   "title": "RAG Meets Temporal Graphs: Time-Sensitive Modeling and Retrieval for Evolving Knowledge"
+  },
+  {
+   "id": "2412.08090v2",
+   "date": "2024-12-11",
+   "title": "Multilingual LLMs Inherently Reward In-Language Time-Sensitive Semantic Alignment for Low-Resource Languages"
+  }
+ ],
+ "abs:\"TEMPO\" AND abs:\"temporal reasoning-intensive retrieval\"": [],
+ "ti:\"conversational\" AND ti:\"retrieval\" AND abs:\"reasoning\"": [
+  {
+   "id": "2601.05461v1",
+   "date": "2026-01-09",
+   "title": "RECOR: Reasoning-focused Multi-turn Conversational Retrieval Benchmark"
+  },
+  {
+   "id": "2503.06430v1",
+   "date": "2025-03-09",
+   "title": "Graph Retrieval-Augmented LLM for Conversational Recommendation Systems"
+  },
+  {
+   "id": "2510.13312v2",
+   "date": "2025-10-15",
+   "title": "ChatR1: Reinforcement Learning for Conversational Reasoning and Retrieval Augmented Question Answering"
+  },
+  {
+   "id": "2410.18715v1",
+   "date": "2024-10-24",
+   "title": "ChatSearch: a Dataset and a Generative Retrieval Model for General Conversational Image Retrieval"
+  },
+  {
+   "id": "2604.21229v1",
+   "date": "2026-04-23",
+   "title": "EngramaBench: Evaluating Long-Term Conversational Memory with Structured Graph Retrieval"
+  },
+  {
+   "id": "2503.22005v1",
+   "date": "2025-03-27",
+   "title": "Empowering Retrieval-based Conversational Recommendation with Contrasting User Preferences"
+  },
+  {
+   "id": "2604.17301v2",
+   "date": "2026-04-19",
+   "title": "RoTRAG: Rule of Thumb Reasoning for Conversation Harm Detection with Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2601.09036v1",
+   "date": "2026-01-14",
+   "title": "SpectraQuery: A Hybrid Retrieval-Augmented Conversational Assistant for Battery Science"
+  },
+  {
+   "id": "2410.16780v2",
+   "date": "2024-10-22",
+   "title": "Beyond Retrieval: Generating Narratives in Conversational Recommender Systems"
+  },
+  {
+   "id": "2502.14137v1",
+   "date": "2025-02-19",
+   "title": "Collaborative Retrieval for Large Language Model-based Conversational Recommender Systems"
+  },
+  {
+   "id": "2603.09297v1",
+   "date": "2026-03-10",
+   "title": "TA-Mem: Tool-Augmented Autonomous Memory Retrieval for LLM in Long-Term Conversational QA"
+  },
+  {
+   "id": "2608.21925v1",
+   "date": "2026-08-22",
+   "title": "ESCRAG-R1: Retrieval-Augmented Reinforcement Learning for Emotional Support Conversation"
+  },
+  {
+   "id": "2604.02431v1",
+   "date": "2026-04-02",
+   "title": "SelRoute: Query-Type-Aware Routing for Long-Term Conversational Memory Retrieval"
+  },
+  {
+   "id": "2508.18132v1",
+   "date": "2025-08-25",
+   "title": "Test-Time Scaling Strategies for Generative Retrieval in Multimodal Conversational Recommendations"
+  },
+  {
+   "id": "2609.03467v2",
+   "date": "2026-09-03",
+   "title": "When Users Don't Ask: Benchmarking Context-Driven Memory Retrieval in Conversational Agents"
+  },
+  {
+   "id": "2603.16862v1",
+   "date": "2026-03-17",
+   "title": "Chronos: Temporal-Aware Conversational Agents with Structured Event Retrieval for Long-Term Memory"
+  },
+  {
+   "id": "2312.13264v1",
+   "date": "2023-12-20",
+   "title": "dIR -- Discrete Information Retrieval: Conversational Search over Unstructured (and Structured) Data with Large Language Models"
+  },
+  {
+   "id": "2508.01166v3",
+   "date": "2025-08-02",
+   "title": "Hearing More with Less: Multi-Modal Retrieval-and-Selection Augmented Conversational LLM-Based ASR"
+  },
+  {
+   "id": "2604.01671v1",
+   "date": "2026-04-02",
+   "title": "PRCCF: A Persona-guided Retrieval and Causal-aware Cognitive Filtering Framework for Emotional Support Conversation"
+  },
+  {
+   "id": "2609.07093v2",
+   "date": "2026-09-07",
+   "title": "Where to Look and What to Use: Retrieve-Localize-Generate for Long-Term Conversational Memory Question Answering"
+  },
+  {
+   "id": "2608.20390v1",
+   "date": "2026-06-30",
+   "title": "Ansari: A Retrieval-Grounded Islamic AI Assistant -- Architecture, Deployment, and Lessons from 140,000 Conversations"
+  }
+ ],
+ "ti:\"conversational dense retrieval\"": [
+  {
+   "id": "2401.16659v3",
+   "date": "2024-01-30",
+   "title": "History-Aware Conversational Dense Retrieval"
+  },
+  {
+   "id": "2402.07092v3",
+   "date": "2024-02-11",
+   "title": "Generalizing Conversational Dense Retrieval via LLM-Cognition Data Augmentation"
+  },
+  {
+   "id": "2309.06748v1",
+   "date": "2023-09-13",
+   "title": "CONVERSER: Few-Shot Conversational Dense Retrieval with Synthetic Data Generation"
+  },
+  {
+   "id": "2508.04001v2",
+   "date": "2025-08-06",
+   "title": "ConvMix: A Mixed-Criteria Data Augmentation Framework for Conversational Dense Retrieval"
+  },
+  {
+   "id": "2402.12774v2",
+   "date": "2024-02-20",
+   "title": "Interpreting Conversational Dense Retrieval by Rewriting-Enhanced Inversion of Session Embedding"
+  },
+  {
+   "id": "2404.13556v1",
+   "date": "2024-04-21",
+   "title": "ChatRetriever: Adapting Large Language Models for Generalized and Robust Conversational Dense Retrieval"
+  },
+  {
+   "id": "2403.08970v1",
+   "date": "2024-03-13",
+   "title": "Domain Adaptation for Dense Retrieval and Conversational Dense Retrieval through Self-Supervision by Meticulous Pseudo-Relevance Labeling"
+  }
+ ],
+ "ti:\"conversational query rewriting\"": [
+  {
+   "id": "2603.26669v1",
+   "date": "2026-01-19",
+   "title": "ReCQR: Incorporating conversational query rewriting to improve Multimodal Image Retrieval"
+  },
+  {
+   "id": "2403.11873v1",
+   "date": "2024-03-18",
+   "title": "CO3: Low-resource Contrastive Co-training for Generative Conversational Query Rewrite"
+  }
+ ],
+ "ti:\"multi-turn\" AND ti:\"retrieval\"": [
+  {
+   "id": "2605.01409v1",
+   "date": "2026-05-02",
+   "title": "Interactive Multi-Turn Retrieval for Health Videos"
+  },
+  {
+   "id": "2607.20291v1",
+   "date": "2026-07-22",
+   "title": "Diverse-Intent Multi-Turn Fashion Image Retrieval"
+  },
+  {
+   "id": "2601.05461v1",
+   "date": "2026-01-09",
+   "title": "RECOR: Reasoning-focused Multi-turn Conversational Retrieval Benchmark"
+  },
+  {
+   "id": "2410.23090v1",
+   "date": "2024-10-30",
+   "title": "CORAL: Benchmarking Multi-turn Conversational Retrieval-Augmentation Generation"
+  },
+  {
+   "id": "2308.10170v1",
+   "date": "2023-08-20",
+   "title": "FashionNTM: Multi-turn Fashion Image Retrieval via Cascaded Memory"
+  },
+  {
+   "id": "2403.16504v3",
+   "date": "2024-03-25",
+   "title": "LARA: Linguistic-Adaptive Retrieval-Augmentation for Multi-Turn Intent Classification"
+  },
+  {
+   "id": "2510.17940v1",
+   "date": "2025-10-20",
+   "title": "Beyond More Context: Retrieval Diversity Boosts Multi-Turn Intent Understanding"
+  },
+  {
+   "id": "2508.03719v1",
+   "date": "2025-07-28",
+   "title": "Intent Aware Context Retrieval for Multi-Turn Agricultural Question Answering"
+  },
+  {
+   "id": "2502.20640v1",
+   "date": "2025-02-28",
+   "title": "LexRAG: Benchmarking Retrieval-Augmented Generation in Multi-Turn Legal Consultation Conversation"
+  },
+  {
+   "id": "2605.01486v2",
+   "date": "2026-05-02",
+   "title": "MAP-Law: Coverage-Driven Retrieval Control for Multi-Turn Legal Consultation"
+  },
+  {
+   "id": "2501.03468v1",
+   "date": "2025-01-07",
+   "title": "MTRAG: A Multi-Turn Conversational Benchmark for Evaluating Retrieval-Augmented Generation Systems"
+  },
+  {
+   "id": "2608.24024v2",
+   "date": "2026-08-25",
+   "title": "Beyond Confidence: Test-Time Scaling for Multi-Turn Search Agents via Retrieval Grounding"
+  },
+  {
+   "id": "2506.11092v2",
+   "date": "2025-06-05",
+   "title": "Dynamic Context Tuning for Retrieval-Augmented Generation: Enhancing Multi-Turn Planning and Tool Adaptation"
+  },
+  {
+   "id": "2608.22479v2",
+   "date": "2026-08-23",
+   "title": "GTA-RAG: Graph-Trajectory-Augmented Reinforcement Learning for Multi-Turn Retrieval-Augmented Reasoning"
+  },
+  {
+   "id": "2604.16310v1",
+   "date": "2026-01-30",
+   "title": "RAG-DIVE: A Dynamic Approach for Multi-Turn Dialogue Evaluation in Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2507.00891v1",
+   "date": "2025-07-01",
+   "title": "MemeCMD: An Automatically Generated Chinese Multi-turn Dialogue Dataset with Contextually Retrieved Memes"
+  },
+  {
+   "id": "2605.27039v1",
+   "date": "2026-05-26",
+   "title": "Why Can't They Remember? Uncovering Representation and Retrieval Bottlenecks in Multi-Turn Acoustic Memory"
+  },
+  {
+   "id": "2509.00629v1",
+   "date": "2025-08-30",
+   "title": "Can Multi-turn Self-refined Single Agent LMs with Retrieval Solve Hard Coding Problems?"
+  }
+ ],
+ "abs:\"BRIGHT\" AND abs:\"reasoning-intensive retrieval\"": [
+  {
+   "id": "2506.11603v2",
+   "date": "2025-06-13",
+   "title": "TongSearch-QR: Reinforced Query Reasoning for Retrieval"
+  },
+  {
+   "id": "2603.14635v2",
+   "date": "2026-03-15",
+   "title": "Compute Allocation for Reasoning-Intensive Retrieval Agents"
+  },
+  {
+   "id": "2604.27577v1",
+   "date": "2026-04-30",
+   "title": "Reproducing Adaptive Reranking for Reasoning-Intensive IR"
+  },
+  {
+   "id": "2601.09562v3",
+   "date": "2026-01-14",
+   "title": "MM-BRIGHT: A Multi-Task Multimodal Benchmark for Reasoning-Intensive Retrieval"
+  },
+  {
+   "id": "2605.04018v1",
+   "date": "2026-05-05",
+   "title": "Rethinking Reasoning-Intensive Retrieval: Evaluating and Advancing Retrievers in Agentic Search Systems"
+  },
+  {
+   "id": "2609.29652v1",
+   "date": "2026-08-29",
+   "title": "SmallReason-ColBERT: An Ultra-Small Late-Interaction Retriever for Reasoning Intensive Retrieval"
+  },
+  {
+   "id": "2604.07201v1",
+   "date": "2026-04-08",
+   "title": "BRIDGE: Multimodal-to-Text Retrieval via Reinforcement-Learned Query Alignment"
+  },
+  {
+   "id": "2510.23544v1",
+   "date": "2025-10-27",
+   "title": "LimRank: Less is More for Reasoning-Intensive Information Reranking"
+  },
+  {
+   "id": "2509.00276v1",
+   "date": "2025-08-29",
+   "title": "Exploring Reasoning-Infused Text Embedding with Large Language Models for Zero-Shot Dense Retrieval"
+  },
+  {
+   "id": "2510.08252v2",
+   "date": "2025-10-09",
+   "title": "ReasonEmbed: Enhanced Text Embeddings for Reasoning-Intensive Document Retrieval"
+  },
+  {
+   "id": "2604.08834v1",
+   "date": "2026-04-10",
+   "title": "BracketRank: Large Language Model Document Ranking via Reasoning-based Competitive Elimination"
+  },
+  {
+   "id": "2604.03676v1",
+   "date": "2026-04-04",
+   "title": "Are LLM-Based Retrievers Worth Their Cost? An Empirical Study of Efficiency, Robustness, and Reasoning Overhead"
+  },
+  {
+   "id": "2609.02188v1",
+   "date": "2026-09-02",
+   "title": "Group-Aware Adaptive Retrieval for Evidence Navigation"
+  },
+  {
+   "id": "2603.17387v1",
+   "date": "2026-03-18",
+   "title": "CRE-T1 Preview Technical Report: Beyond Contrastive Learning for Reasoning-Intensive Retrieval"
+  }
+ ],
+ "ti:\"reasoning-intensive retrieval\"": [
+  {
+   "id": "2601.04618v2",
+   "date": "2026-01-08",
+   "title": "Adaptive Retrieval for Reasoning-Intensive Retrieval"
+  },
+  {
+   "id": "2603.14635v2",
+   "date": "2026-03-15",
+   "title": "Compute Allocation for Reasoning-Intensive Retrieval Agents"
+  },
+  {
+   "id": "2605.00063v1",
+   "date": "2026-04-30",
+   "title": "A Survey of Reasoning-Intensive Retrieval: Progress and Challenges"
+  },
+  {
+   "id": "2609.15578v1",
+   "date": "2026-09-14",
+   "title": "The Magnitude Mirage: Rethinking Confidence for Reasoning-Intensive Retrieval"
+  },
+  {
+   "id": "2407.12883v4",
+   "date": "2024-07-16",
+   "title": "BRIGHT: A Realistic and Challenging Benchmark for Reasoning-Intensive Retrieval"
+  },
+  {
+   "id": "2509.07163v1",
+   "date": "2025-09-08",
+   "title": "Beyond Sequential Reranking: Reranker-Guided Search Improves Reasoning Intensive Retrieval"
+  },
+  {
+   "id": "2601.09562v3",
+   "date": "2026-01-14",
+   "title": "MM-BRIGHT: A Multi-Task Multimodal Benchmark for Reasoning-Intensive Retrieval"
+  },
+  {
+   "id": "2601.09523v1",
+   "date": "2026-01-14",
+   "title": "TEMPO: A Realistic Multi-Domain Benchmark for Temporal Reasoning-Intensive Retrieval"
+  },
+  {
+   "id": "2510.13217v2",
+   "date": "2025-10-15",
+   "title": "LLM-guided Hierarchical Search for End-to-end Reasoning Intensive Retrieval"
+  },
+  {
+   "id": "2609.29652v1",
+   "date": "2026-08-29",
+   "title": "SmallReason-ColBERT: An Ultra-Small Late-Interaction Retriever for Reasoning Intensive Retrieval"
+  },
+  {
+   "id": "2604.07220v1",
+   "date": "2026-04-08",
+   "title": "HIVE: Query, Hypothesize, Verify An LLM Framework for Multimodal Reasoning-Intensive Retrieval"
+  },
+  {
+   "id": "2603.17387v1",
+   "date": "2026-03-18",
+   "title": "CRE-T1 Preview Technical Report: Beyond Contrastive Learning for Reasoning-Intensive Retrieval"
+  },
+  {
+   "id": "2605.04018v1",
+   "date": "2026-05-05",
+   "title": "Rethinking Reasoning-Intensive Retrieval: Evaluating and Advancing Retrievers in Agentic Search Systems"
+  },
+  {
+   "id": "2506.04583v1",
+   "date": "2025-06-05",
+   "title": "SUCEA: Reasoning-Intensive Retrieval for Adversarial Fact-checking through Claim Decomposition and Editing"
+  }
+ ],
+ "ti:\"reasoning\" AND ti:\"reranking\"": [
+  {
+   "id": "2604.27577v1",
+   "date": "2026-04-30",
+   "title": "Reproducing Adaptive Reranking for Reasoning-Intensive IR"
+  },
+  {
+   "id": "2609.20131v1",
+   "date": "2026-09-17",
+   "title": "Think Thrice Before Reranking: Multi-perspective Evidence and Reasoning Integration for Text Reranking"
+  },
+  {
+   "id": "2509.07163v1",
+   "date": "2025-09-08",
+   "title": "Beyond Sequential Reranking: Reranker-Guided Search Improves Reasoning Intensive Retrieval"
+  },
+  {
+   "id": "2605.06132v2",
+   "date": "2026-05-07",
+   "title": "MemReranker: Reasoning-Aware Reranking for Agent Memory Retrieval"
+  },
+  {
+   "id": "2505.16886v1",
+   "date": "2025-05-22",
+   "title": "Don't \"Overthink\" Passage Reranking: Is Reasoning Truly Necessary?"
+  },
+  {
+   "id": "2411.00142v1",
+   "date": "2024-10-31",
+   "title": "JudgeRank: Leveraging Large Language Models for Reasoning-Intensive Reranking"
+  },
+  {
+   "id": "2605.14450v1",
+   "date": "2026-05-14",
+   "title": "Stop Overthinking: Unlocking Efficient Listwise Reranking with Minimal Reasoning"
+  },
+  {
+   "id": "2602.02444v2",
+   "date": "2026-02-02",
+   "title": "RANKVIDEO: Reasoning Reranking for Text-to-Video Retrieval"
+  },
+  {
+   "id": "2505.14432v1",
+   "date": "2025-05-20",
+   "title": "Rank-K: Test-Time Reasoning for Listwise Reranking"
+  },
+  {
+   "id": "2510.23544v1",
+   "date": "2025-10-27",
+   "title": "LimRank: Less is More for Reasoning-Intensive Information Reranking"
+  },
+  {
+   "id": "2603.10332v1",
+   "date": "2026-03-11",
+   "title": "Does Reasoning Make Search More Fair? Comparing Fairness in Reasoning and Non-Reasoning Rerankers"
+  },
+  {
+   "id": "2602.00104v4",
+   "date": "2026-01-25",
+   "title": "R3G: A Reasoning-Retrieval-Reranking Framework for Vision-Centric Answer Generation"
+  },
+  {
+   "id": "2604.07079v1",
+   "date": "2026-04-08",
+   "title": "MARVEL: Multimodal Adaptive Reasoning-intensiVe Expand-rerank and retrievaL"
+  },
+  {
+   "id": "2609.04083v1",
+   "date": "2026-09-03",
+   "title": "CORE: Improving Compositional Reasoning in MLLM Embedding via Reranker Distillation"
+  },
+  {
+   "id": "2601.14224v2",
+   "date": "2026-01-20",
+   "title": "Rerank Before You Reason: Analyzing Reranking Tradeoffs through Effective Token Cost in Deep Search Agents"
+  },
+  {
+   "id": "2508.16998v1",
+   "date": "2025-08-23",
+   "title": "DeAR: Dual-Stage Document Reranking with Reasoning Agents via LLM Distillation"
+  },
+  {
+   "id": "2605.01399v1",
+   "date": "2026-05-02",
+   "title": "Verbal-R3: Verbal Reranker as the Missing Bridge between Retrieval and Reasoning"
+  },
+  {
+   "id": "2506.14086v1",
+   "date": "2025-06-17",
+   "title": "InsertRank: LLMs can reason over BM25 scores to Improve Listwise Reranking"
+  },
+  {
+   "id": "2506.12364v2",
+   "date": "2025-06-14",
+   "title": "MM-R5: MultiModal Reasoning-Enhanced ReRanker via Reinforcement Learning for Document Retrieval"
+  },
+  {
+   "id": "2607.21993v1",
+   "date": "2026-07-24",
+   "title": "Three-Body Alignment: Aligning Chess Agent with Human Reasoning through Reranked Rationale"
+  },
+  {
+   "id": "2512.18329v2",
+   "date": "2025-12-20",
+   "title": "LIR$^3$AG: A Lightweight Rerank Reasoning Strategy Framework for Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2503.06034v1",
+   "date": "2025-03-08",
+   "title": "Rank-R1: Enhancing Reasoning in LLM-based Document Rerankers via Reinforcement Learning"
+  }
+ ],
+ "ti:\"reasoning\" AND ti:\"reranker\"": [
+  {
+   "id": "2609.04083v1",
+   "date": "2026-09-03",
+   "title": "CORE: Improving Compositional Reasoning in MLLM Embedding via Reranker Distillation"
+  },
+  {
+   "id": "2509.07163v1",
+   "date": "2025-09-08",
+   "title": "Beyond Sequential Reranking: Reranker-Guided Search Improves Reasoning Intensive Retrieval"
+  },
+  {
+   "id": "2604.27577v1",
+   "date": "2026-04-30",
+   "title": "Reproducing Adaptive Reranking for Reasoning-Intensive IR"
+  },
+  {
+   "id": "2609.20131v1",
+   "date": "2026-09-17",
+   "title": "Think Thrice Before Reranking: Multi-perspective Evidence and Reasoning Integration for Text Reranking"
+  },
+  {
+   "id": "2605.06132v2",
+   "date": "2026-05-07",
+   "title": "MemReranker: Reasoning-Aware Reranking for Agent Memory Retrieval"
+  },
+  {
+   "id": "2602.02444v2",
+   "date": "2026-02-02",
+   "title": "RANKVIDEO: Reasoning Reranking for Text-to-Video Retrieval"
+  },
+  {
+   "id": "2506.12364v2",
+   "date": "2025-06-14",
+   "title": "MM-R5: MultiModal Reasoning-Enhanced ReRanker via Reinforcement Learning for Document Retrieval"
+  },
+  {
+   "id": "2505.16886v1",
+   "date": "2025-05-22",
+   "title": "Don't \"Overthink\" Passage Reranking: Is Reasoning Truly Necessary?"
+  },
+  {
+   "id": "2411.00142v1",
+   "date": "2024-10-31",
+   "title": "JudgeRank: Leveraging Large Language Models for Reasoning-Intensive Reranking"
+  },
+  {
+   "id": "2605.14450v1",
+   "date": "2026-05-14",
+   "title": "Stop Overthinking: Unlocking Efficient Listwise Reranking with Minimal Reasoning"
+  },
+  {
+   "id": "2605.01399v1",
+   "date": "2026-05-02",
+   "title": "Verbal-R3: Verbal Reranker as the Missing Bridge between Retrieval and Reasoning"
+  },
+  {
+   "id": "2505.14432v1",
+   "date": "2025-05-20",
+   "title": "Rank-K: Test-Time Reasoning for Listwise Reranking"
+  },
+  {
+   "id": "2603.10332v1",
+   "date": "2026-03-11",
+   "title": "Does Reasoning Make Search More Fair? Comparing Fairness in Reasoning and Non-Reasoning Rerankers"
+  },
+  {
+   "id": "2510.23544v1",
+   "date": "2025-10-27",
+   "title": "LimRank: Less is More for Reasoning-Intensive Information Reranking"
+  },
+  {
+   "id": "2604.07079v1",
+   "date": "2026-04-08",
+   "title": "MARVEL: Multimodal Adaptive Reasoning-intensiVe Expand-rerank and retrievaL"
+  },
+  {
+   "id": "2601.14224v2",
+   "date": "2026-01-20",
+   "title": "Rerank Before You Reason: Analyzing Reranking Tradeoffs through Effective Token Cost in Deep Search Agents"
+  },
+  {
+   "id": "2602.00104v4",
+   "date": "2026-01-25",
+   "title": "R3G: A Reasoning-Retrieval-Reranking Framework for Vision-Centric Answer Generation"
+  },
+  {
+   "id": "2508.16998v1",
+   "date": "2025-08-23",
+   "title": "DeAR: Dual-Stage Document Reranking with Reasoning Agents via LLM Distillation"
+  },
+  {
+   "id": "2607.21993v1",
+   "date": "2026-07-24",
+   "title": "Three-Body Alignment: Aligning Chess Agent with Human Reasoning through Reranked Rationale"
+  },
+  {
+   "id": "2512.18329v2",
+   "date": "2025-12-20",
+   "title": "LIR$^3$AG: A Lightweight Rerank Reasoning Strategy Framework for Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2506.14086v1",
+   "date": "2025-06-17",
+   "title": "InsertRank: LLMs can reason over BM25 scores to Improve Listwise Reranking"
+  },
+  {
+   "id": "2503.06034v1",
+   "date": "2025-03-08",
+   "title": "Rank-R1: Enhancing Reasoning in LLM-based Document Rerankers via Reinforcement Learning"
+  }
+ ],
+ "ti:\"query expansion\" AND abs:\"large language model\"": [
+  {
+   "id": "2507.11042v1",
+   "date": "2025-07-15",
+   "title": "Aligned Query Expansion: Efficient Query Expansion for Information Retrieval through LLM Alignment"
+  },
+  {
+   "id": "2303.07678v2",
+   "date": "2023-03-14",
+   "title": "Query2doc: Query Expansion with Large Language Models"
+  },
+  {
+   "id": "2305.03653v1",
+   "date": "2023-05-05",
+   "title": "Query Expansion by Prompting Large Language Models"
+  },
+  {
+   "id": "2402.18031v1",
+   "date": "2024-02-28",
+   "title": "Corpus-Steered Query Expansion with Large Language Models"
+  },
+  {
+   "id": "2608.15851v2",
+   "date": "2026-08-16",
+   "title": "Query Expansion Should Be Coordinated: Dense Expands, Sparse Anchors"
+  },
+  {
+   "id": "2504.14175v2",
+   "date": "2025-04-19",
+   "title": "Hypothetical Documents or Knowledge Leakage? Rethinking LLM-based Query Expansion"
+  },
+  {
+   "id": "2509.02377v1",
+   "date": "2025-09-02",
+   "title": "Upcycling Candidate Tokens of Large Language Models for Query Expansion"
+  },
+  {
+   "id": "2505.12694v1",
+   "date": "2025-05-19",
+   "title": "LLM-based Query Expansion Fails for Unfamiliar and Ambiguous Queries"
+  },
+  {
+   "id": "2502.08557v3",
+   "date": "2025-02-12",
+   "title": "A New Query Expansion Approach via Agent-Mediated Dialogic Inquiry"
+  },
+  {
+   "id": "2406.07136v1",
+   "date": "2024-06-11",
+   "title": "Progressive Query Expansion for Retrieval Over Cost-constrained Data Sources"
+  },
+  {
+   "id": "2601.03258v1",
+   "date": "2025-10-17",
+   "title": "Enhancing Retrieval-Augmented Generation with Two-Stage Retrieval: FlashRank Reranking and Query Expansion"
+  },
+  {
+   "id": "2511.19325v1",
+   "date": "2025-11-24",
+   "title": "Generative Query Expansion with Multilingual LLMs for Cross-Lingual Information Retrieval"
+  },
+  {
+   "id": "2401.06311v3",
+   "date": "2024-01-12",
+   "title": "Exploring the Best Practices of Query Expansion with Large Language Models"
+  },
+  {
+   "id": "2603.21024v1",
+   "date": "2026-01-14",
+   "title": "Query, Decompose, Compress: Structured Query Expansion for Efficient Multi-Hop Retrieval"
+  },
+  {
+   "id": "2512.06334v1",
+   "date": "2025-12-06",
+   "title": "Enhanced Multimodal Video Retrieval System: Integrating Query Expansion and Cross-modal Temporal Event Retrieval"
+  },
+  {
+   "id": "2310.19056v3",
+   "date": "2023-10-29",
+   "title": "MILL: Mutual Verification with Large Language Models for Zero-Shot Query Expansion"
+  },
+  {
+   "id": "2608.17632v1",
+   "date": "2026-08-18",
+   "title": "DEPT: Document Embedding Preservation Tuning for Unified Query Expansion and Retrieval"
+  },
+  {
+   "id": "2508.11784v1",
+   "date": "2025-08-15",
+   "title": "Ontology-Guided Query Expansion for Biomedical Document Retrieval using Large Language Models"
+  },
+  {
+   "id": "2608.25521v1",
+   "date": "2026-08-26",
+   "title": "Query Expansion Is More Than Generation: Improving Dense Retrieval through Better Integration"
+  },
+  {
+   "id": "2603.13776v1",
+   "date": "2026-03-14",
+   "title": "Retrieval-Feedback-Driven Distillation and Preference Alignment for Efficient LLM-based Query Expansion"
+  },
+  {
+   "id": "2410.13765v2",
+   "date": "2024-10-17",
+   "title": "Knowledge-Aware Query Expansion with Large Language Models for Textual and Relational Retrieval"
+  },
+  {
+   "id": "2411.08724v1",
+   "date": "2024-11-04",
+   "title": "QCG-Rerank: Chunks Graph Rerank with Query Expansion in Retrieval-Augmented LLMs for Tourism Domain"
+  },
+  {
+   "id": "2506.04762v1",
+   "date": "2025-06-05",
+   "title": "GOLFer: Smaller LM-Generated Documents Hallucination Filter & Combiner for Query Expansion in Information Retrieval"
+  },
+  {
+   "id": "2509.07794v3",
+   "date": "2025-09-09",
+   "title": "Query Expansion in the Age of Pre-trained and Large Language Models: A Comprehensive Survey"
+  },
+  {
+   "id": "2412.12358v1",
+   "date": "2024-12-16",
+   "title": "BioRAGent: A Retrieval-Augmented Generation System for Showcasing Generative Query Expansion and Domain-Specific Search for Scientific Q&A"
+  }
+ ],
+ "ti:\"query decomposition\" AND abs:\"retrieval\"": [
+  {
+   "id": "2510.18633v1",
+   "date": "2025-10-21",
+   "title": "Query Decomposition for RAG: Balancing Exploration-Exploitation"
+  },
+  {
+   "id": "2601.11024v1",
+   "date": "2026-01-16",
+   "title": "PruneRAG: Confidence-Guided Query Decomposition Trees for Efficient Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2606.08577v2",
+   "date": "2026-06-07",
+   "title": "When Should Queries Be Decomposed? A Stage-Aware Study of Query Decomposition for Multi-Condition Retrieval"
+  },
+  {
+   "id": "2511.13994v1",
+   "date": "2025-11-17",
+   "title": "Hint-Augmented Re-ranking: Efficient Product Search using LLM-Based Query Decomposition"
+  },
+  {
+   "id": "2408.00878v1",
+   "date": "2024-08-01",
+   "title": "Multi-Aspect Reviewed-Item Retrieval via LLM Query Decomposition and Aspect Fusion"
+  },
+  {
+   "id": "2510.24390v1",
+   "date": "2025-10-28",
+   "title": "Improving LLM Reasoning via Dependency-Aware Query Decomposition and Logic-Parallel Content Expansion"
+  }
+ ],
+ "ti:\"adaptive retrieval\" AND abs:\"query complexity\"": [
+  {
+   "id": "2506.13589v3",
+   "date": "2025-06-16",
+   "title": "AdaVideoRAG: Omni-Contextual Adaptive Retrieval-Augmented Efficient Long Video Understanding"
+  },
+  {
+   "id": "2511.14769v1",
+   "date": "2025-10-02",
+   "title": "Cluster-based Adaptive Retrieval: Dynamic Context Selection for RAG Applications"
+  },
+  {
+   "id": "2412.01572v4",
+   "date": "2024-12-02",
+   "title": "MBA-RAG: a Bandit Approach for Adaptive Retrieval-Augmented Generation through Question Complexity"
+  },
+  {
+   "id": "2403.14403v2",
+   "date": "2024-03-21",
+   "title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity"
+  },
+  {
+   "id": "2409.09046v2",
+   "date": "2024-08-29",
+   "title": "HyPA-RAG: A Hybrid Parameter Adaptive Retrieval-Augmented Generation System for AI Legal and Policy Applications"
+  }
+ ],
+ "ti:\"adaptive\" AND ti:\"retrieval-augmented generation\"": [
+  {
+   "id": "2410.11321v1",
+   "date": "2024-10-15",
+   "title": "Self-adaptive Multimodal Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2604.06647v2",
+   "date": "2026-04-08",
+   "title": "Feedback Adaptation for Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2407.21712v1",
+   "date": "2024-07-31",
+   "title": "Adaptive Retrieval-Augmented Generation for Conversational Systems"
+  },
+  {
+   "id": "2405.18727v2",
+   "date": "2024-05-29",
+   "title": "CtrlA: Adaptive Retrieval-Augmented Generation via Inherent Control"
+  },
+  {
+   "id": "2510.22694v1",
+   "date": "2025-10-26",
+   "title": "Windsock is Dancing: Adaptive Multimodal Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2602.05235v2",
+   "date": "2026-02-05",
+   "title": "FedMosaic: Federated Retrieval-Augmented Generation via Parametric Adapters"
+  },
+  {
+   "id": "2603.00511v1",
+   "date": "2026-02-28",
+   "title": "Multimodal Adaptive Retrieval Augmented Generation through Internal Representation Learning"
+  },
+  {
+   "id": "2606.11907v1",
+   "date": "2026-06-10",
+   "title": "Tail-Aware Adaptive-k: Query-Adaptive Context Selection for Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2505.08690v1",
+   "date": "2025-05-13",
+   "title": "Adaptive Schema-aware Event Extraction with Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2509.17486v1",
+   "date": "2025-09-22",
+   "title": "AttnComp: Attention-Guided Adaptive Context Compression for Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2402.10612v3",
+   "date": "2024-02-16",
+   "title": "Rowen: Adaptive Retrieval-Augmented Generation for Hallucination Mitigation in LLMs"
+  },
+  {
+   "id": "2406.19215v1",
+   "date": "2024-06-27",
+   "title": "SeaKR: Self-aware Knowledge Retrieval for Adaptive Retrieval Augmented Generation"
+  },
+  {
+   "id": "2508.01005v1",
+   "date": "2025-08-01",
+   "title": "MAO-ARAG: Multi-Agent Orchestration for Adaptive Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2510.11541v2",
+   "date": "2025-10-13",
+   "title": "Question-Adaptive Graph Learning for Multi-hop Retrieval Augmented Generation"
+  },
+  {
+   "id": "2601.11443v3",
+   "date": "2026-01-16",
+   "title": "Predict the Retrieval! Test time adaptation for Retrieval Augmented Generation"
+  },
+  {
+   "id": "2504.12560v1",
+   "date": "2025-04-17",
+   "title": "CDF-RAG: Causal Dynamic Feedback for Adaptive Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2404.03514v2",
+   "date": "2024-04-04",
+   "title": "Embedding-Informed Adaptive Retrieval-Augmented Generation of Large Language Models"
+  },
+  {
+   "id": "2507.05633v1",
+   "date": "2025-07-08",
+   "title": "SARA: Selective and Adaptive Retrieval-augmented Generation with Context Compression"
+  },
+  {
+   "id": "2510.22344v1",
+   "date": "2025-10-25",
+   "title": "FAIR-RAG: Faithful Adaptive Iterative Refinement for Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2504.05312v4",
+   "date": "2025-02-19",
+   "title": "Towards Adaptive Memory-Based Optimization for Enhanced Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2607.00052v1",
+   "date": "2026-06-30",
+   "title": "AGE: Adaptive-masking for Graph Embedding in Graph Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2504.02411v1",
+   "date": "2025-04-03",
+   "title": "Adapting Large Language Models for Multi-Domain Retrieval-Augmented-Generation"
+  },
+  {
+   "id": "2511.17044v2",
+   "date": "2025-11-21",
+   "title": "Parametric Retrieval-Augmented Generation using Latent Routing of LoRA Adapters"
+  },
+  {
+   "id": "2408.01084v2",
+   "date": "2024-08-02",
+   "title": "Adaptive Contrastive Decoding in Retrieval-Augmented Generation for Handling Noisy Contexts"
+  },
+  {
+   "id": "2504.08761v1",
+   "date": "2025-03-31",
+   "title": "UltraRAG: A Modular and Automated Toolkit for Adaptive Retrieval-Augmented Generation"
+  }
+ ],
+ "ti:\"query performance prediction\" AND abs:\"dense\"": [
+  {
+   "id": "2310.11405v1",
+   "date": "2023-10-17",
+   "title": "On Coherence-based Predictors for Dense Query Performance Prediction"
+  },
+  {
+   "id": "2305.10923v1",
+   "date": "2023-05-18",
+   "title": "Query Performance Prediction: From Ad-hoc to Conversational Search"
+  },
+  {
+   "id": "2504.01101v1",
+   "date": "2025-04-01",
+   "title": "Uncovering the Limitations of Query Performance Prediction: Failures, Insights, and Implications for Selective Query Processing"
+  }
+ ],
+ "ti:\"routing\" AND abs:\"retrieval\" AND abs:\"cost\"": [
+  {
+   "id": "2606.02581v1",
+   "date": "2026-03-26",
+   "title": "Cost-Aware Query Routing in RAG: Empirical Analysis of Retrieval Depth Tradeoffs"
+  },
+  {
+   "id": "2607.18098v2",
+   "date": "2026-07-20",
+   "title": "VDAR-Router: Adaptive LLMs Routing via Verbalized Query Difficulty Analysis Retrieval"
+  },
+  {
+   "id": "2603.15658v1",
+   "date": "2026-03-08",
+   "title": "Did You Check the Right Pocket? Cost-Sensitive Store Routing for Memory-Augmented Agents"
+  },
+  {
+   "id": "2601.06389v2",
+   "date": "2026-01-10",
+   "title": "FastLane: Efficient Routed Systems for Late-Interaction Retrieval"
+  },
+  {
+   "id": "2601.00841v1",
+   "date": "2025-12-27",
+   "title": "SLO-Conditioned Action Routing for Retrieval-Augmented Generation: Objective Ablation and Failure Modes"
+  },
+  {
+   "id": "2605.10235v2",
+   "date": "2026-05-11",
+   "title": "Route Before Retrieve: Activating Latent Routing Abilities of LLMs for RAG vs. Long-Context Selection"
+  },
+  {
+   "id": "2608.22695v1",
+   "date": "2026-08-24",
+   "title": "Enrich-Retrieve-Rank: Scaling Capability Discovery Beyond In-Context Routing"
+  },
+  {
+   "id": "2501.07793v1",
+   "date": "2025-01-14",
+   "title": "Unsupervised Query Routing for Retrieval Augmented Generation"
+  },
+  {
+   "id": "2603.23013v1",
+   "date": "2026-03-24",
+   "title": "Knowledge Access Beats Model Size: Memory Augmented Routing for Persistent AI Agents"
+  },
+  {
+   "id": "2604.16401v1",
+   "date": "2026-03-31",
+   "title": "GraphRAG-Router: Learning Cost-Efficient Routing over GraphRAGs and LLMs with Reinforcement Learning"
+  },
+  {
+   "id": "2608.20316v2",
+   "date": "2026-08-20",
+   "title": "Pandora's AI Model Routing Box: Efficient Allocation with Costly Value Estimation"
+  },
+  {
+   "id": "2507.13374v1",
+   "date": "2025-07-12",
+   "title": "Smart Routing for Multimodal Video Retrieval: When to Search What"
+  },
+  {
+   "id": "2505.23841v2",
+   "date": "2025-05-28",
+   "title": "SkewRoute: Training-Free LLM Routing for Knowledge Graph Retrieval-Augmented Generation via Score Skewness of Retrieved Context"
+  },
+  {
+   "id": "2605.07180v1",
+   "date": "2026-05-08",
+   "title": "Learning Agent Routing From Early Experience"
+  },
+  {
+   "id": "2603.20017v1",
+   "date": "2026-03-20",
+   "title": "RouterKGQA: Specialized--General Model Routing for Constraint-Aware Knowledge Graph Question Answering"
+  },
+  {
+   "id": "2608.22215v2",
+   "date": "2026-08-23",
+   "title": "Dual-Layer Agentic Memory with Fast Write Routing and Slow Consolidation"
+  },
+  {
+   "id": "2502.20576v6",
+   "date": "2025-02-27",
+   "title": "OmniRouter: Budget and Performance Controllable Multi-LLM Routing"
+  },
+  {
+   "id": "2609.06940v1",
+   "date": "2026-09-07",
+   "title": "Unified AI Gateway: A Framework for Joint Model Routing and KV Cache Management"
+  },
+  {
+   "id": "2608.00106v1",
+   "date": "2026-07-31",
+   "title": "Learning Compositional Meta-Routing for Agentic Workflows: An Executable Benchmark"
+  },
+  {
+   "id": "2601.22323v2",
+   "date": "2026-01-29",
+   "title": "Models Under SCOPE: Scalable and Controllable Routing via Pre-hoc Reasoning"
+  },
+  {
+   "id": "2605.27220v1",
+   "date": "2026-05-26",
+   "title": "The Coverage Illusion: From Pre-retrieval Routing Failure to Post-retrieval Cascades in a Production RAG System"
+  },
+  {
+   "id": "2608.29058v1",
+   "date": "2026-08-29",
+   "title": "RouteSparse: Input-Conditional Pattern Routing for Budgeted Long-Context Prefilling"
+  },
+  {
+   "id": "2510.02388v2",
+   "date": "2025-09-30",
+   "title": "Learning to Route: A Rule-Driven Agent Framework for Hybrid-Source Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2605.27494v1",
+   "date": "2026-05-26",
+   "title": "Grounded Cache Routing for Retrieval-Augmented Generation: When Is It Safe to Reuse an Answer?"
+  }
+ ],
+ "ti:\"hard negative\" AND abs:\"retrieval\"": [
+  {
+   "id": "2606.01304v2",
+   "date": "2026-05-31",
+   "title": "When Hard Negatives Hurt: Bridging the Generative-Discriminative Gap in Hard Negative Synthesis for Retrieval"
+  },
+  {
+   "id": "2507.14619v1",
+   "date": "2025-07-19",
+   "title": "Optimizing Legal Document Retrieval in Vietnamese with Semi-Hard Negative Mining"
+  },
+  {
+   "id": "2407.15831v2",
+   "date": "2024-07-22",
+   "title": "NV-Retriever: Improving text embedding models with effective hard-negative mining"
+  },
+  {
+   "id": "2411.02404v1",
+   "date": "2024-10-18",
+   "title": "Enhancing Retrieval Performance: An Ensemble Approach For Hard Negative Mining"
+  },
+  {
+   "id": "2401.02594v1",
+   "date": "2024-01-05",
+   "title": "Unsupervised hard Negative Augmentation for contrastive learning"
+  },
+  {
+   "id": "2608.06060v1",
+   "date": "2026-08-06",
+   "title": "Learning from Failures: Retrieval-Centric CoT via Hard Negatives for Unified Multimodal Retrieval"
+  },
+  {
+   "id": "2507.12416v1",
+   "date": "2025-07-16",
+   "title": "QuRe: Query-Relevant Retrieval through Hard Negative Sampling in Composed Image Retrieval"
+  },
+  {
+   "id": "2501.14434v1",
+   "date": "2025-01-24",
+   "title": "Remining Hard Negatives for Generative Pseudo Labeled Domain Adaptation"
+  },
+  {
+   "id": "2605.24236v2",
+   "date": "2026-05-22",
+   "title": "MeVer at CheckThat! 2026: Cluster-Aware Hard-Negative Mining for Multilingual Scientific Source Retrieval"
+  },
+  {
+   "id": "2412.17250v1",
+   "date": "2024-12-23",
+   "title": "SyNeg: LLM-Driven Synthetic Hard-Negatives for Dense Retrieval"
+  },
+  {
+   "id": "2411.13145v1",
+   "date": "2024-11-20",
+   "title": "Globally Correlation-Aware Hard Negative Generation"
+  },
+  {
+   "id": "2511.08029v2",
+   "date": "2025-11-11",
+   "title": "BiCA: Effective Biomedical Dense Retrieval with Citation-Aware Hard Negatives"
+  },
+  {
+   "id": "2505.18366v1",
+   "date": "2025-05-23",
+   "title": "Hard Negative Mining for Domain-Specific Retrieval in Enterprise Systems"
+  },
+  {
+   "id": "2505.22584v1",
+   "date": "2025-05-28",
+   "title": "DocReRank: Single-Page Hard Negative Query Generation for Training Multi-Modal RAG Rerankers"
+  },
+  {
+   "id": "2607.09263v1",
+   "date": "2026-07-10",
+   "title": "Semantic Hardness Is Not Visual Hardness: Sign-Aware Hard Negative Mining for Sign Language Retrieval"
+  },
+  {
+   "id": "2406.02202v2",
+   "date": "2024-06-04",
+   "title": "No Captions, No Problem: Captionless 3D-CLIP Alignment with Hard Negatives via CLIP Knowledge and LLMs"
+  },
+  {
+   "id": "2602.17327v1",
+   "date": "2026-02-19",
+   "title": "WebFAQ 2.0: A Multilingual QA Dataset with Mined Hard Negatives for Dense Retrieval"
+  },
+  {
+   "id": "2405.16301v1",
+   "date": "2024-05-25",
+   "title": "Active Learning for Finely-Categorized Image-Text Retrieval by Selecting Hard Negative Unpaired Samples"
+  },
+  {
+   "id": "2505.16967v2",
+   "date": "2025-05-22",
+   "title": "Hard Negatives, Hard Lessons: Revisiting Training Data Quality for Robust Information Retrieval with LLMs"
+  }
+ ],
+ "ti:\"false negatives\" AND abs:\"dense retrieval\"": [
+  {
+   "id": "2401.00165v2",
+   "date": "2023-12-30",
+   "title": "Mitigating the Impact of False Negatives in Dense Retrieval with Contrastive Confidence Regularization"
+  }
+ ],
+ "ti:\"coverage\" AND abs:\"retrieval\" AND abs:\"set\"": [
+  {
+   "id": "2604.20763v1",
+   "date": "2026-04-22",
+   "title": "Coverage, Not Averages: Semantic Stratification for Trustworthy Retrieval Evaluation"
+  },
+  {
+   "id": "2601.22008v1",
+   "date": "2026-01-29",
+   "title": "LANCER: LLM Reranking for Nugget Coverage"
+  },
+  {
+   "id": "2607.18155v1",
+   "date": "2026-07-20",
+   "title": "Testing Retrieval-Augmented Generation Systems with Chunk Coverage"
+  },
+  {
+   "id": "2609.22977v1",
+   "date": "2026-09-19",
+   "title": "Beyond Similarity: Coverage-Aware Prompt Selection for Time Series Forecasting with LLMs"
+  },
+  {
+   "id": "2607.12257v1",
+   "date": "2026-07-14",
+   "title": "On-Device Deep Research at 4B: Exposure Bounds Faithfulness, Retrieval Bounds Coverage"
+  },
+  {
+   "id": "2510.09557v2",
+   "date": "2025-10-10",
+   "title": "Doc2Query++: Topic-Coverage based Document Expansion and its Application to Dense Retrieval via Dual-Index Fusion"
+  },
+  {
+   "id": "2608.16043v1",
+   "date": "2026-08-17",
+   "title": "Coverage Is Not Redundancy: Maintenance Cost and Exposure of Query-Aware Admission Indexes in Vector Databases Under Workload Drift"
+  },
+  {
+   "id": "2502.11181v1",
+   "date": "2025-02-16",
+   "title": "Improving Scientific Document Retrieval with Concept Coverage-based Query Set Generation"
+  },
+  {
+   "id": "2606.29328v1",
+   "date": "2026-06-28",
+   "title": "Covering the Unseen: Information Demand Coverage Optimization for Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2407.01158v2",
+   "date": "2024-07-01",
+   "title": "Learning to Explore and Select for Coverage-Conditioned Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2605.09986v2",
+   "date": "2026-05-11",
+   "title": "Federated Language Models Under Bandwidth Budgets: Distillation Rates and Conformal Coverage"
+  },
+  {
+   "id": "2606.29403v2",
+   "date": "2026-06-28",
+   "title": "Self-Organized Conformal Prediction: Reducing Regional Coverage Gaps with Unsupervised Group Discovery"
+  },
+  {
+   "id": "2604.17621v2",
+   "date": "2026-04-19",
+   "title": "KnowledgeBerg: Evaluating Systematic Knowledge Coverage and Compositional Reasoning in Large Language Models"
+  },
+  {
+   "id": "2604.05204v2",
+   "date": "2026-04-06",
+   "title": "Entities as Retrieval Signals: A Systematic Study of Coverage, Supervision, and Evaluation in Entity-Oriented Ranking"
+  },
+  {
+   "id": "2510.00001v1",
+   "date": "2025-08-13",
+   "title": "Methodological Framework for Quantifying Semantic Test Coverage in RAG Systems"
+  },
+  {
+   "id": "2606.18992v1",
+   "date": "2026-06-17",
+   "title": "Show, Don't Ask: Generative Visual Disambiguation for Composed Image Retrieval with Turn-Valid Coverage"
+  },
+  {
+   "id": "2409.20135v6",
+   "date": "2024-09-30",
+   "title": "Optimizing Cross-Client Domain Coverage for Federated Instruction Tuning of Large Language Models"
+  },
+  {
+   "id": "2605.18812v1",
+   "date": "2026-05-12",
+   "title": "PASC: Pipeline-Aware Conformal Prediction with Joint Coverage Guarantees for Multi-Stage NLP and LLM Pipelines"
+  },
+  {
+   "id": "2608.20810v2",
+   "date": "2026-08-21",
+   "title": "When Images Look Right and Retrieve Wrong: Coverage-Guided Cross-Scale Re-Indexing for Knowledge-Faithful Generative Perception"
+  },
+  {
+   "id": "2609.20842v1",
+   "date": "2026-08-04",
+   "title": "COAL-SQL: Coverage-Guided Augmentation and Failure-Driven Learning for Text-to-SQL Post-Training"
+  },
+  {
+   "id": "2608.02508v3",
+   "date": "2026-08-03",
+   "title": "RoMeRL: Balancing Feedback Coverage and the Memory-Reward Trap in Self-Evolving Agent Memory via Reduced-Order Utility States"
+  }
+ ],
+ "ti:\"diversity\" AND ti:\"retrieval-augmented\"": [
+  {
+   "id": "2503.09249v1",
+   "date": "2025-03-12",
+   "title": "Considering Length Diversity in Retrieval-Augmented Summarization"
+  },
+  {
+   "id": "2601.17212v1",
+   "date": "2026-01-23",
+   "title": "DF-RAG: Query-Aware Diversity for Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2405.10040v3",
+   "date": "2024-05-16",
+   "title": "SynthesizRR: Generating Diverse Datasets with Retrieval Augmentation"
+  },
+  {
+   "id": "2504.07794v1",
+   "date": "2025-04-10",
+   "title": "Plan-and-Refine: Diverse and Comprehensive Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2501.00353v1",
+   "date": "2024-12-31",
+   "title": "RAG-Instruct: Boosting LLMs with Diverse Retrieval-Augmented Instructions"
+  },
+  {
+   "id": "2307.01453v1",
+   "date": "2023-07-04",
+   "title": "Diverse Retrieval-Augmented In-Context Learning for Dialogue State Tracking"
+  },
+  {
+   "id": "2609.27090v1",
+   "date": "2026-09-22",
+   "title": "Divide and Doubt: Diverse Distributed Poisoning for Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2601.10681v1",
+   "date": "2026-01-15",
+   "title": "Structure and Diversity Aware Context Bubble Construction for Enterprise Retrieval Augmented Systems"
+  },
+  {
+   "id": "2510.13975v2",
+   "date": "2025-10-15",
+   "title": "Classifying and Addressing the Diversity of Errors in Retrieval-Augmented Generation Systems"
+  },
+  {
+   "id": "2504.20734v5",
+   "date": "2025-04-29",
+   "title": "UniversalRAG: Retrieval-Augmented Generation over Corpora of Diverse Modalities and Granularities"
+  },
+  {
+   "id": "2412.05838v1",
+   "date": "2024-12-08",
+   "title": "A Collaborative Multi-Agent Approach to Retrieval-Augmented Generation Across Diverse Data"
+  },
+  {
+   "id": "2604.12138v3",
+   "date": "2026-04-13",
+   "title": "Retrieval-Augmented Generation Must Move Beyond Factual Grounding to Represent Diverse Opinions"
+  },
+  {
+   "id": "2404.12560v1",
+   "date": "2024-04-19",
+   "title": "Dubo-SQL: Diverse Retrieval-Augmented Generation and Fine Tuning for Text-to-SQL"
+  },
+  {
+   "id": "2512.05430v2",
+   "date": "2025-12-05",
+   "title": "ArtistMus: A Globally Diverse, Artist-Centric Benchmark for Retrieval-Augmented Music Question Answering"
+  },
+  {
+   "id": "2502.11228v2",
+   "date": "2025-02-16",
+   "title": "Vendi-RAG: Adaptively Trading-Off Diversity And Quality Significantly Improves Retrieval Augmented Generation With LLMs"
+  },
+  {
+   "id": "2410.12248v1",
+   "date": "2024-10-16",
+   "title": "CoFE-RAG: A Comprehensive Full-chain Evaluation Framework for Retrieval-Augmented Generation with Enhanced Data Diversity"
+  }
+ ],
+ "ti:\"listwise\" AND ti:\"reranking\"": [
+  {
+   "id": "2510.00887v2",
+   "date": "2025-10-01",
+   "title": "On Listwise Reranking for Corpus Feedback"
+  },
+  {
+   "id": "2601.20623v1",
+   "date": "2026-01-28",
+   "title": "When Vision Meets Texts in Listwise Reranking"
+  },
+  {
+   "id": "2604.26483v1",
+   "date": "2026-04-29",
+   "title": "Efficient Listwise Reranking with Compressed Document Representations"
+  },
+  {
+   "id": "2509.25085v4",
+   "date": "2025-09-29",
+   "title": "jina-reranker-v3: Last but Not Late Interaction for Listwise Document Reranking"
+  },
+  {
+   "id": "2411.04602v1",
+   "date": "2024-11-07",
+   "title": "Self-Calibrated Listwise Reranking with Large Language Models"
+  },
+  {
+   "id": "2605.14450v1",
+   "date": "2026-05-14",
+   "title": "Stop Overthinking: Unlocking Efficient Listwise Reranking with Minimal Reasoning"
+  },
+  {
+   "id": "2501.07111v1",
+   "date": "2025-01-13",
+   "title": "ListConRanker: A Contrastive Text Reranker with Listwise Encoding"
+  },
+  {
+   "id": "2505.14432v1",
+   "date": "2025-05-20",
+   "title": "Rank-K: Test-Time Reasoning for Listwise Reranking"
+  },
+  {
+   "id": "2505.18512v2",
+   "date": "2025-05-24",
+   "title": "AcuRank: Uncertainty-Aware Adaptive Computation for Listwise Reranking"
+  },
+  {
+   "id": "2605.11864v1",
+   "date": "2026-05-12",
+   "title": "Very Efficient Listwise Multimodal Reranking for Long Documents"
+  },
+  {
+   "id": "2607.18152v1",
+   "date": "2026-07-20",
+   "title": "jina-reranker-v3.5: An Efficient Listwise Reranker with Hybrid Attention and Self-Distillation"
+  },
+  {
+   "id": "2603.24204v2",
+   "date": "2026-03-25",
+   "title": "SumRank: Aligning Summarization Models for Long-Document Listwise Reranking"
+  },
+  {
+   "id": "2406.15657v1",
+   "date": "2024-06-21",
+   "title": "FIRST: Faster Improved Listwise Reranking with Single Token Decoding"
+  },
+  {
+   "id": "2305.02156v1",
+   "date": "2023-05-03",
+   "title": "Zero-Shot Listwise Document Reranking with a Large Language Model"
+  },
+  {
+   "id": "2604.03642v1",
+   "date": "2026-04-04",
+   "title": "LLM-based Listwise Reranking under the Effect of Positional Bias"
+  },
+  {
+   "id": "2608.03091v1",
+   "date": "2026-08-04",
+   "title": "Position Bias Undermines Preference Consistency in Listwise LLM-Based Reranking"
+  },
+  {
+   "id": "2312.02724v1",
+   "date": "2023-12-05",
+   "title": "RankZephyr: Effective and Robust Zero-Shot Listwise Reranking is a Breeze!"
+  },
+  {
+   "id": "2402.15838v3",
+   "date": "2024-02-24",
+   "title": "ListT5: Listwise Reranking with Fusion-in-Decoder Improves Zero-shot Retrieval"
+  },
+  {
+   "id": "2406.14848v2",
+   "date": "2024-06-21",
+   "title": "Leveraging Passage Embeddings for Efficient Listwise Reranking with Large Language Models"
+  },
+  {
+   "id": "2309.15088v1",
+   "date": "2023-09-26",
+   "title": "RankVicuna: Zero-Shot Listwise Document Reranking with Open-Source Large Language Models"
+  },
+  {
+   "id": "2407.06716v3",
+   "date": "2024-07-09",
+   "title": "Analyzing the Effectiveness of Listwise Reranking with Positional Invariance on Temporal Generalizability"
+  },
+  {
+   "id": "2506.14086v1",
+   "date": "2025-06-17",
+   "title": "InsertRank: LLMs can reason over BM25 scores to Improve Listwise Reranking"
+  },
+  {
+   "id": "2609.26251v1",
+   "date": "2026-08-13",
+   "title": "When Does Permutation Instability Generalize? Independent-View Validation for Listwise LLM Reranking"
+  },
+  {
+   "id": "2510.22733v3",
+   "date": "2025-10-26",
+   "title": "E2Rank: Unifying Text Embedding and Listwise Reranking for Effective and Efficient Search"
+  },
+  {
+   "id": "2411.05508v2",
+   "date": "2024-11-08",
+   "title": "An Early FIRST Reproduction and Improvements to Single-Token Decoding for Fast Listwise Reranking"
+  }
+ ],
+ "ti:\"test-time compute\" AND abs:\"retrieval\"": [
+  {
+   "id": "2508.10024v1",
+   "date": "2025-08-07",
+   "title": "RTTC: Reward-Guided Collaborative Test-Time Compute"
+  },
+  {
+   "id": "2605.11374v5",
+   "date": "2026-05-12",
+   "title": "Test-Time Compute for Frozen Embedding Models through Agentic Program Search"
+  },
+  {
+   "id": "2502.18418v2",
+   "date": "2025-02-25",
+   "title": "Rank1: Test-Time Compute for Reranking in Information Retrieval"
+  }
+ ],
+ "ti:\"embedding\" AND abs:\"reasoning\" AND abs:\"retrieval\" AND abs:\"BRIGHT\"": [
+  {
+   "id": "2509.00276v1",
+   "date": "2025-08-29",
+   "title": "Exploring Reasoning-Infused Text Embedding with Large Language Models for Zero-Shot Dense Retrieval"
+  },
+  {
+   "id": "2609.20563v1",
+   "date": "2026-09-17",
+   "title": "Reasoning Quality Matters: Combating Reasoning Collapse in LLM-based Embedding Learning"
+  },
+  {
+   "id": "2510.08252v2",
+   "date": "2025-10-09",
+   "title": "ReasonEmbed: Enhanced Text Embeddings for Reasoning-Intensive Document Retrieval"
+  },
+  {
+   "id": "2510.22733v3",
+   "date": "2025-10-26",
+   "title": "E2Rank: Unifying Text Embedding and Listwise Reranking for Effective and Efficient Search"
+  }
+ ],
+ "ti:\"temporal\" AND ti:\"question answering\" AND abs:\"retrieval-augmented\"": [
+  {
+   "id": "2508.12282v1",
+   "date": "2025-08-17",
+   "title": "A Question Answering Dataset for Temporal-Sensitive Retrieval-Augmented Generation"
+  },
+  {
+   "id": "2505.20243v4",
+   "date": "2025-05-26",
+   "title": "It's High Time: A Survey of Temporal Question Answering"
+  },
+  {
+   "id": "2402.11034v2",
+   "date": "2024-02-16",
+   "title": "PAT-Questions: A Self-Updating Benchmark for Present-Anchored Temporal Question-Answering"
+  },
+  {
+   "id": "2609.11572v1",
+   "date": "2026-09-10",
+   "title": "TimelyRAG: Semantic-Temporal Hybrid Retrieval for Time-Critical Question Answering in Overlapping-Evolving Documents"
+  },
+  {
+   "id": "2412.15101v1",
+   "date": "2024-12-19",
+   "title": "Review-Then-Refine: A Dynamic Framework for Multi-Hop Question Answering with Temporal Adaptability"
+  },
+  {
+   "id": "2605.23497v1",
+   "date": "2026-05-22",
+   "title": "Asking For An Old Friend: Diagnosing and Mitigating Temporal Failure Modes in LLM-based Statutory Question Answering"
+  }
+ ],
+ "ti:\"temporal\" AND ti:\"dense retrieval\"": [],
+ "abs:\"RECOR\" AND abs:\"conversational\"": [
+  {
+   "id": "2604.02431v1",
+   "date": "2026-04-02",
+   "title": "SelRoute: Query-Type-Aware Routing for Long-Term Conversational Memory Retrieval"
+  }
+ ],
+ "ti:\"search agent\" AND abs:\"retrieval\"": [
+  {
+   "id": "2510.08383v1",
+   "date": "2025-10-09",
+   "title": "QAgent: A modular Search Agent with Interactive Query Understanding"
+  },
+  {
+   "id": "2605.22219v1",
+   "date": "2026-05-21",
+   "title": "SGR-Bench: Benchmarking Search Agents on State-Gated Retrieval"
+  },
+  {
+   "id": "2607.27652v3",
+   "date": "2026-07-30",
+   "title": "Harness-G: A Graph-Structured Harness for Search Agents"
+  },
+  {
+   "id": "2407.00942v1",
+   "date": "2024-07-01",
+   "title": "ProductAgent: Benchmarking Conversational Product Search Agent with Asking Clarification Questions"
+  },
+  {
+   "id": "2505.12065v1",
+   "date": "2025-05-17",
+   "title": "Demystifying and Enhancing the Efficiency of Large Language Model Based Search Agents"
+  },
+  {
+   "id": "2505.07596v1",
+   "date": "2025-05-12",
+   "title": "Reinforced Internal-External Knowledge Synergistic Reasoning for Efficient Adaptive Search Agent"
+  },
+  {
+   "id": "2608.06128v3",
+   "date": "2026-08-06",
+   "title": "Contextual Information Policy Optimization for Search Agents"
+  },
+  {
+   "id": "2607.13920v1",
+   "date": "2026-07-15",
+   "title": "DeepStress: Stress-Testing Deep Search Agents"
+  },
+  {
+   "id": "2505.14146v2",
+   "date": "2025-05-20",
+   "title": "s3: You Don't Need That Much Data to Train a Search Agent via RL"
+  },
+  {
+   "id": "2605.28354v1",
+   "date": "2026-05-27",
+   "title": "Plan Before Search: Search Agents Need Plan"
+  },
+  {
+   "id": "2608.01913v1",
+   "date": "2026-08-03",
+   "title": "Diagnosing Search Behavior and Failure Modes in Long-Horizon Search Agents"
+  },
+  {
+   "id": "2606.13120v2",
+   "date": "2026-06-11",
+   "title": "EvoBrowseComp: Benchmarking Search Agents on Evolving Knowledge"
+  },
+  {
+   "id": "2605.29307v1",
+   "date": "2026-05-28",
+   "title": "GrepSeek: Training Search Agents for Direct Corpus Interaction"
+  },
+  {
+   "id": "2606.27974v1",
+   "date": "2026-06-26",
+   "title": "ProMSA:Progressive Multimodal Search Agents for Knowledge-Based Visual Question Answering"
+  },
+  {
+   "id": "2608.30303v2",
+   "date": "2026-08-31",
+   "title": "Lazy Grounding: Attacking Search Agents with Factual Evidence"
+  },
+  {
+   "id": "2507.17365v2",
+   "date": "2025-07-23",
+   "title": "DynaSearcher: Dynamic Knowledge Graph Augmented Search Agent via Multi-Reward Reinforcement Learning"
+  },
+  {
+   "id": "2608.02009v3",
+   "date": "2026-08-03",
+   "title": "HALT: Verification-Aware Stopping for Retrieval-Augmented Search Agents"
+  },
+  {
+   "id": "2608.10743v1",
+   "date": "2026-08-11",
+   "title": "Mitigating Context Interference for Reliable and Efficient Search Agents"
+  },
+  {
+   "id": "2608.04565v2",
+   "date": "2026-08-05",
+   "title": "Breadcrumbing Search Agents"
+  },
+  {
+   "id": "2603.04751v2",
+   "date": "2026-03-05",
+   "title": "Evaluating the Search Agent in a Parallel World"
+  },
+  {
+   "id": "2304.02233v1",
+   "date": "2023-04-05",
+   "title": "Ericson: An Interactive Open-Domain Conversational Search Agent"
+  },
+  {
+   "id": "2608.07531v3",
+   "date": "2026-07-24",
+   "title": "Search-G1: Grounded Search Agents via Representation-Based Intrinsic Rewards"
+  },
+  {
+   "id": "2606.02373v1",
+   "date": "2026-06-01",
+   "title": "Harness-1: Reinforcement Learning for Search Agents with State-Externalizing Harnesses"
+  },
+  {
+   "id": "2609.01641v2",
+   "date": "2026-08-28",
+   "title": "SocialBuddy: Tailoring Search Agent for Social Scenarios"
+  }
+ ],
+ "ti:\"efficiency\" AND abs:\"LLM-based retrievers\"": []
+}

@@ -1,0 +1,21 @@
+{
+ "1a": {
+  "never_gold": 0.9808,
+  "other_need": 0.0192,
+  "n_fp": 11681,
+  "year_mismatch_among_dated_fp_with_dated_query": 0.2552,
+  "n_dated_fp": 5075
+ },
+ "1b": {
+  "never_gold": 0.9661,
+  "other_need": 0.022,
+  "sibling": 0.0119,
+  "n_fp": 27012
+ },
+ "2a_hist": {
+  "never_gold": 0.8913,
+  "sibling": 0.0787,
+  "other_need": 0.0301,
+  "n_fp": 18761
+ }
+}

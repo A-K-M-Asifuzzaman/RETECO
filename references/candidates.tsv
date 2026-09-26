@@ -1,0 +1,200 @@
+A	BRIGHT: A Realistic and Challenging Benchmark for Reasoning-Intensive Retrieval
+A	ReasonIR: Training Retrievers for Reasoning Tasks
+A	DIVER: A Multi-Stage Approach for Reasoning-intensive Information Retrieval
+A	RaDeR: Reasoning-aware Dense Retrieval Models
+A	Rank1: Test-Time Compute for Reranking in Information Retrieval
+A	ReasonRank: Empowering Passage Ranking with Strong Reasoning Ability
+A	RAR-b: Reasoning as Retrieval Benchmark
+A	Rank-R1: Enhancing Reasoning in LLM-based Document Rerankers via Reinforcement Learning
+A	TEMPO: A Realistic Multi-Domain Benchmark for Temporal Reasoning-Intensive Retrieval
+A	RECOR: Reasoning-focused Multi-turn Conversational Retrieval Benchmark
+A	MM-BRIGHT: A Multi-Task Multimodal Benchmark for Reasoning-Intensive Retrieval
+A	Are LLM-Based Retrievers Worth Their Cost? An Empirical Study of Efficiency, Robustness, and Reasoning Overhead
+A	Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning
+A	Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions
+A	Measuring and Narrowing the Compositionality Gap in Language Models
+A	ReAct: Synergizing Reasoning and Acting in Language Models
+A	Baleen: Robust Multi-Hop Reasoning at Scale via Condensed Retrieval
+A	Answering Complex Open-Domain Questions with Multi-Hop Dense Retrieval
+A	Active Retrieval Augmented Generation
+A	Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection
+A	Search-o1: Agentic Search-Enhanced Large Reasoning Models
+A	Demonstrate-Search-Predict: Composing retrieval and language models for knowledge-intensive NLP
+A	Promptriever: Instruction-Trained Retrievers Can Be Prompted Like Language Models
+A	FollowIR: Evaluating and Teaching Information Retrieval Models to Follow Instructions
+A	ReasonEmbed: Enhanced Text Embeddings for Reasoning-Intensive Document Retrieval
+A	TongSearch-QR: Reinforced Query Reasoning for Retrieval
+A	A Survey of Reasoning-Intensive Retrieval: Progress and Challenges
+A	Rethinking Reasoning-Intensive Retrieval: Evaluating and Advancing Retrievers in Agentic Search Systems
+A	Reproducing Adaptive Reranking for Reasoning-Intensive IR
+A	JudgeRank: Leveraging Large Language Models for Reasoning-Intensive Reranking
+A	Compute Allocation for Reasoning-Intensive Retrieval Agents
+A	Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
+B	Survey of Temporal Information Retrieval and Related Applications
+B	Time-based language models
+B	Determining time of queries for re-ranking search results
+B	Improving search relevance for implicitly temporal queries
+B	Towards recency ranking in web search
+B	NTCIR Temporalia: a test collection for temporal information access research
+B	TempRetriever: Fusion-based Temporal Dense Passage Retrieval for Time-Sensitive Questions
+B	It's High Time: A Survey of Temporal Question Answering
+B	A Dataset for Answering Time-Sensitive Questions
+B	SituatedQA: Incorporating Extra-Linguistic Contexts into QA
+B	Time-Aware Language Models as Temporal Knowledge Bases
+B	Towards Benchmarking and Improving the Temporal Reasoning Capability of Large Language Models
+B	HeidelTime: High Quality Rule-Based Extraction and Normalization of Temporal Expressions
+B	SUTime: A library for recognizing and normalizing time expressions
+B	SemEval-2013 Task 1: TempEval-3: Evaluating Time Expressions, Events, and Temporal Relations
+B	ComplexTempQA: A 100m Dataset for Complex Temporal Question Answering
+B	Temporal Blind Spots in Large Language Models
+B	BiTimeBERT: Extending Pre-Trained Language Representations with Bi-Temporal Information
+B	MRAG: A Modular Retrieval Framework for Time-Sensitive Question Answering
+B	Temporal Information Retrieval via Time-Specifier Model Merging
+B	Efficient Temporal-aware Matryoshka Adaptation for Temporal Information Retrieval
+B	Temporal Preference Optimization for Unsupervised Retrieval
+B	TEMPS: Temporal Sentence Embeddings for Temporal Information Retrieval
+B	Difficulty-Gated Fusion of Reasoning Views for Temporal Retrieval
+B	The Magnitude Mirage: Rethinking Confidence for Reasoning-Intensive Retrieval
+B	Temporal diversification of search results
+B	TimelyRAG: Semantic-Temporal Hybrid Retrieval for Time-Critical Question Answering in Overlapping-Evolving Documents
+B	Time Masking for Temporal Language Models
+C	Open-Domain Question Answering Goes Conversational via Question Rewriting
+C	CAsT 2019: The Conversational Assistance Track Overview
+C	TREC iKAT 2023: A Test Collection for Evaluating Conversational and Interactive Knowledge Assistants
+C	MTRAG: A Multi-Turn Conversational Benchmark for Evaluating Retrieval-Augmented Generation Systems
+C	Few-Shot Conversational Dense Retrieval
+C	Contextualized Query Embeddings for Conversational Search
+C	Multi-Stage Conversational Passage Retrieval: An Approach to Fusing Term Importance Estimation and Neural Query Rewriting
+C	Question Rewriting for Conversational Question Answering
+C	Can You Unpack That? Learning to Rewrite Questions-in-Context
+C	Large Language Models Know Your Contextual Search Intent: A Prompting Framework for Conversational Search
+C	ConvGQR: Generative Query Reformulation for Conversational Search
+C	Curriculum Contrastive Context Denoising for Few-shot Conversational Dense Retrieval
+C	History-Aware Conversational Dense Retrieval
+C	ChatRetriever: Adapting Large Language Models for Generalized and Robust Conversational Dense Retrieval
+C	A Survey of Conversational Search
+C	TopiOCQA: Open-domain Conversational Question Answering with Topic Switching
+C	CONVERSER: Few-Shot Conversational Dense Retrieval with Synthetic Data Generation
+C	Zero-shot Query Contextualization for Conversational Search
+C	InstructoR: Instructing Unsupervised Conversational Dense Retrieval with Large Language Models
+C	Learning to Relate to Previous Turns in Conversational Search
+C	Ask Optimal Questions: Aligning Large Language Models with Retriever's Preference in Conversational Search
+C	CORAL: Benchmarking Multi-turn Conversational Retrieval-Augmentation Generation
+C	ChatR1: Reinforcement Learning for Conversational Reasoning and Retrieval Augmented Question Answering
+C	ConvMix: A Mixed-Criteria Data Augmentation Framework for Conversational Dense Retrieval
+C	Generalizing Conversational Dense Retrieval via LLM-Cognition Data Augmentation
+C	Query Performance Prediction: From Ad-hoc to Conversational Search
+D	The Probabilistic Relevance Framework: BM25 and Beyond
+D	Dense Passage Retrieval for Open-Domain Question Answering
+D	Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval
+D	ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT
+D	ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction
+D	SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking
+D	From Distillation to Hard Negative Sampling: Making Sparse Neural IR Models More Effective
+D	Unsupervised Dense Information Retrieval with Contrastive Learning
+D	Text Embeddings by Weakly-Supervised Contrastive Pre-training
+D	Improving Text Embeddings with Large Language Models
+D	M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation
+D	C-Pack: Packed Resources For General Chinese Embeddings
+D	Generative Representational Instruction Tuning
+D	Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models
+D	NV-Embed: Improved Techniques for Training LLMs as Generalist Embedding Models
+D	MTEB: Massive Text Embedding Benchmark
+D	BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models
+D	Fine-Tuning LLaMA for Multi-Stage Text Retrieval
+D	Promptagator: Few-shot Dense Retrieval From 8 Examples
+D	One Embedder, Any Task: Instruction-Finetuned Text Embeddings
+D	Reciprocal rank fusion outperforms condorcet and individual rank learning methods
+D	An Analysis of Fusion Functions for Hybrid Retrieval
+D	Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks
+D	Pyserini: A Python Toolkit for Reproducible Information Retrieval Research with Sparse and Dense Representations
+E	Passage Re-ranking with BERT
+E	Document Ranking with a Pretrained Sequence-to-Sequence Model
+E	Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents
+E	RankVicuna: Zero-Shot Listwise Document Reranking with Open-Source Large Language Models
+E	RankZephyr: Effective and Robust Zero-Shot Listwise Reranking is a Breeze!
+E	Large Language Models are Effective Text Rankers with Pairwise Ranking Prompting
+E	A Setwise Approach for Effective and Highly Efficient Zero-shot Ranking with Large Language Models
+E	FIRST: Faster Improved Listwise Reranking with Single Token Decoding
+E	RankT5: Fine-Tuning T5 for Text Ranking with Ranking Losses
+E	Beyond Yes and No: Improving Zero-Shot LLM Rankers via Scoring Fine-Grained Relevance Labels
+E	Rankify: A Comprehensive Python Toolkit for Retrieval, Re-Ranking, and Retrieval-Augmented Generation
+E	DeAR: Dual-Stage Document Reranking with Reasoning Agents via LLM Distillation
+E	Rank-K: Test-Time Reasoning for Listwise Reranking
+E	Don't "Overthink" Passage Reranking: Is Reasoning Truly Necessary?
+E	LimRank: Less is More for Reasoning-Intensive Information Reranking
+E	Beyond Sequential Reranking: Reranker-Guided Search Improves Reasoning Intensive Retrieval
+E	Rethink Training of BERT Rerankers in Multi-Stage Retrieval Pipeline
+E	Squeezing Water from a Stone: A Bag of Tricks for Further Improving Cross-Encoder Effectiveness for Reranking
+F	Precise Zero-Shot Dense Retrieval without Relevance Labels
+F	Query2doc: Query Expansion with Large Language Models
+F	Query Expansion by Prompting Large Language Models
+F	Take a Step Back: Evoking Reasoning via Abstraction in Large Language Models
+F	Least-to-Most Prompting Enables Complex Reasoning in Large Language Models
+F	Query Rewriting for Retrieval-Augmented Large Language Models
+F	Generative Relevance Feedback with Large Language Models
+F	Corpus-Steered Query Expansion with Large Language Models
+F	Hypothetical Documents or Knowledge Leakage? Rethinking LLM-based Query Expansion
+F	LLM-based Query Expansion Fails for Unfamiliar and Ambiguous Queries
+F	When Should Queries Be Decomposed? A Stage-Aware Study of Query Decomposition for Multi-Condition Retrieval
+F	Exploring the Best Practices of Query Expansion with Large Language Models
+F	Chain-of-Thought Prompting Elicits Reasoning in Large Language Models
+G	Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity
+G	DRAGIN: Dynamic Retrieval Augmented Generation based on the Real-time Information Needs of Large Language Models
+G	When Not to Trust Language Models: Investigating Effectiveness of Parametric and Non-Parametric Memories
+G	Corrective Retrieval Augmented Generation
+G	Self-Knowledge Guided Retrieval Augmentation for Large Language Models
+G	SeaKR: Self-aware Knowledge Retrieval for Adaptive Retrieval Augmented Generation
+G	FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance
+G	RouteLLM: Learning to Route LLMs with Preference Data
+G	A Cascade Ranking Model for Efficient Ranked Retrieval
+G	Early Exiting BERT for Efficient Document Ranking
+G	Predicting Query Performance
+G	Predicting Query Performance by Query-Drift Estimation
+G	Neural Query Performance Prediction using Weak Supervision from Multiple Signals
+G	qppBERT-PL: Query Performance Prediction for Neural IR: Are We There Yet?
+G	Query Performance Prediction for Neural IR: Are We There Yet?
+G	AcuRank: Uncertainty-Aware Adaptive Computation for Listwise Reranking
+G	Adaptive Re-Ranking with a Corpus Graph
+G	Uncovering the Limitations of Query Performance Prediction: Failures, Insights, and Implications for Selective Query Processing
+G	MBA-RAG: a Bandit Approach for Adaptive Retrieval-Augmented Generation through Question Complexity
+H	RocketQA: An Optimized Training Approach to Dense Passage Retrieval for Open-Domain Question Answering
+H	Optimizing Dense Retrieval Model Training with Hard Negatives
+H	Efficiently Teaching an Effective Dense Retriever with Balanced Topic Aware Sampling
+H	Improving Efficient Neural Ranking Models with Cross-Architecture Knowledge Distillation
+H	NV-Retriever: Improving text embedding models with effective hard-negative mining
+H	Hard Negatives or False Negatives: Correcting Pooling Bias in Training Neural Ranking Models
+H	Hard Negatives, Hard Lessons: Revisiting Training Data Quality for Robust Information Retrieval with LLMs
+H	When Hard Negatives Hurt: Bridging the Generative-Discriminative Gap in Hard Negative Synthesis for Retrieval
+H	SyNeg: LLM-Driven Synthetic Hard-Negatives for Dense Retrieval
+H	Mitigating the Impact of False Negatives in Dense Retrieval with Contrastive Confidence Regularization
+I	The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries
+I	Exploiting Query Reformulations for Web Search Result Diversification
+I	Diversity by Proportionality: An Election-based Approach to Search Result Diversification
+I	Diversifying Search Results
+I	Novelty and Diversity in Information Retrieval Evaluation
+I	Determinantal Point Processes for Machine Learning
+I	Search Result Diversification
+I	SetRank: Learning a Permutation-Invariant Ranking Model for Information Retrieval
+I	Set-Encoder: Permutation-Invariant Inter-Passage Attention for Listwise Passage Re-Ranking
+I	LANCER: LLM Reranking for Nugget Coverage
+I	Covering the Unseen: Information Demand Coverage Optimization for Retrieval-Augmented Generation
+I	A Class of Submodular Functions for Document Summarization
+I	An Analysis of Approximations for Maximizing Submodular Set Functions
+J	Representation Learning with Contrastive Predictive Coding
+J	From RankNet to LambdaRank to LambdaMART: An Overview
+J	Learning to Rank: From Pairwise Approach to Listwise Approach
+J	Curriculum Learning
+J	LoRA: Low-Rank Adaptation of Large Language Models
+J	Distilling the Knowledge in a Neural Network
+J	A New Learning Paradigm: Learning Using Privileged Information
+J	Unifying Distillation and Privileged Information
+K	A Comparison of Statistical Significance Tests for Information Retrieval Evaluation
+K	Statistical Significance Testing in Information Retrieval: An Empirical Analysis of Type I, Type II and Type III Errors
+K	Some Common Mistakes In IR Evaluation, And How They Can Be Avoided
+K	Statistical reform in information retrieval?
+K	pytrec_eval: An Extremely Fast Python Interface to trec_eval
+K	Lost in the Middle: How Language Models Use Long Contexts
+K	Enabling Large Language Models to Generate Text with Citations
+K	FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation
+K	Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
