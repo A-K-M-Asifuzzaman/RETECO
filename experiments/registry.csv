@@ -3,3 +3,8 @@ T1A-BM25-001,2026-09-26,5d68fee,1a,bm25,bm25,,none,,0.11469,0.15403,0.15357,0.40
 T1B-BM25-001,2026-09-26,5d68fee,1b,bm25,bm25,,none,,0.11769,0.11666,0.1727,0.44253,,0,official starter-kit BM25; exact match to published macro nDCG@10; wall 1583s for all 24 domains x train+dev; peak RAM 11.8GB; split=dev
 T2A-BM25-001,2026-09-26,5d68fee,2a,bm25,bm25,,none,,0.18267,0.18537,0.27943,0.55607,,0,official starter-kit BM25; exact match to published macro nDCG@10; wall 1583s for all 24 domains x train+dev; peak RAM 11.8GB; split=dev; current turn only
 T2A-BM25HIST-001,2026-09-26,5d68fee,2a,bm25,bm25,,none,,0.43787,0.46196,0.56306,0.82171,,0,official starter-kit BM25; exact match to published macro nDCG@10; wall 1583s for all 24 domains x train+dev; peak RAM 11.8GB; split=dev; turn + history
+T1A-BM25CLEAN-001,2026-09-27,0ad55de,1a,bm25,bm25,,none,,0.12491,0.1628,0.16271,0.41815,,0,"HTML-stripped query; vs official +0.0102 domain-macro CI[0.0034,0.0176] p=0.0012; split=dev"
+T1B-BM25CLEAN-001,2026-09-27,0ad55de,1b,bm25,bm25,,none,,0.12355,0.12441,0.18211,0.44904,,0,"clean query+step; vs official +0.0059 domain CI[0.0003,0.0127] p=0.19 (topic-macro +0.0130 p<0.001); split=dev"
+T1B-BM25STEP-001,2026-09-27,0ad55de,1b,bm25,bm25,,none,,0.12874,0.1285,0.19677,0.43081,,0,"step only; vs 1b_clean +0.0052 domain CI[-0.043,0.039] p=0.81; split=dev"
+T2A-BM25HISTQ-001,2026-09-27,0ad55de,2a,bm25,bm25,,none,,0.28766,0.29214,0.41143,0.73159,,0,"turn+previous questions only; vs full history -0.1502 CI[-0.175,-0.127]; vs turn only +0.1050 CI[0.082,0.128]; split=dev"
+T2A-BM25WIN1-001,2026-09-27,0ad55de,2a,bm25,bm25,,none,,0.40383,0.43054,0.52592,0.79206,,0,"turn+last Q/A; vs full history -0.0340 CI[-0.046,-0.022]; split=dev"

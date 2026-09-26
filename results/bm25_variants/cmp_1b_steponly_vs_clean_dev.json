@@ -1,0 +1,30 @@
+{
+ "a": "results/bm25_variants:1b_steponly",
+ "b": "results/bm25_variants:1b_clean",
+ "split": "dev",
+ "metric": "nDCG@10",
+ "domain": {
+  "delta": 0.005189156314269611,
+  "ci95": [
+   -0.042775681322567816,
+   0.039120058766625186
+  ],
+  "p_randomization": 0.8050389922015597,
+  "cohens_dz": -0.07296543637458609,
+  "n_topics": 1214,
+  "n_clusters": 484,
+  "macro": "domain"
+ },
+ "topic": {
+  "delta": -0.020678135859911,
+  "ci95": [
+   -0.04084646777279189,
+   -0.0009201105308376
+  ],
+  "p_randomization": 0.05358928214357129,
+  "cohens_dz": -0.07296543637458609,
+  "n_topics": 1214,
+  "n_clusters": 484,
+  "macro": "topic"
+ }
+}

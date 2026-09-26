@@ -61,8 +61,11 @@ The evaluator reports official `pytrec_eval` nDCG@10 under three aggregations (d
 | Experiment | 1a | 1b | 2a (turn) | 2a (+history) |
 |---|---:|---:|---:|---:|
 | Official BM25, reproduced (`T*-BM25-001`) | 0.1147 | 0.1177 | 0.1827 | 0.4379 |
+| BM25, HTML-stripped queries (`T1A/T1B-BM25CLEAN-001`) | 0.1249 | 0.1235 | — | — |
+| BM25, turn + previous questions only (`T2A-BM25HISTQ-001`) | — | — | — | 0.2877 |
+| BM25, turn + last Q/A only (`T2A-BM25WIN1-001`) | — | — | — | 0.4038 |
 
-These match the published starter-kit numbers exactly. Further rows are added only from `experiments/registry.csv`.
+The official rows match the published starter-kit numbers exactly. Significance tests for the variants are in `docs/reteco_task_analysis.md` §6.6. Further rows are added only from `experiments/registry.csv`.
 
 ## Integrity policy
 - Document IDs never enter model inputs; this is enforced by `tests/test_no_docid_leak.py`, because Track 2 IDs encode labels.

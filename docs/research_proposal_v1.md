@@ -38,6 +38,8 @@ Both benchmarks deliberately populated their corpora with **near-misses**: docum
    - routing and view gating on TEMPO (CIKM 2026), coverage selection (LANCER, GeoRAG), history-turn negatives (HAConvDR), distractor-aware conversational reranking (CLEAR) and synthetic near-miss negatives (ReasonIR, RTriever, CausalNeg) all exist;
    - **real, constraint-typed near-miss training with an explicit deployable constraint state, evaluated across temporal and conversational constraints, has not been studied.**
 
+6. **Much of the history gain comes from the answers.** In the BM25 variant study (dev, registered, task analysis §6.6), previous *questions* alone give +0.105 nDCG@10 on 2a, and previous *answers* add the other +0.150 (about 59% of the history gain). Those answers were composed from gold-passage facts. **Consequence for RQ6:** the privileged-information analysis covers `subquestion_reasoning` *and* the answer text in the history. Every Track 2 result is reported with the history in two forms: questions+answers (official input) and questions only (a robustness setting in case test histories differ).
+
 **Caveat:** items 2–4 come from BM25. **Decision gate DG-1 (§12) re-measures them for strong dense and reasoning retrievers before any training.**
 
 ## 3. Candidate architectures considered (the brief's "3 candidate methodologies")
