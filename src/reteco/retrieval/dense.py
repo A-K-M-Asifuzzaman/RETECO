@@ -23,9 +23,11 @@ PROMPTS = {
 
 def load(name: str, device: str, max_len: int = 512):
     from sentence_transformers import SentenceTransformer
-    kw = {"model_kwargs": {"torch_dtype": torch.float16}} if device == "cuda" else {}
-    m = SentenceTransformer(name, device=device, **kw)
+    m = SentenceTransformer(name, device=device)
+    if device == "cuda":
+        m.half()  # version-independent fp16 (the torch_dtype/dtype kwarg name changed across transformers releases)
     m.max_seq_length = max_len
+    print(f"[dense] {name} dtype={next(m.parameters()).dtype} device={next(m.parameters()).device}", flush=True)
     return m
 
 
@@ -37,8 +39,11 @@ def encode_corpus(model, name: str, texts: list[str], out_dir: str, shard: int =
     for i in range(0, len(texts), shard):
         p = f"{out_dir}/shard_{i // shard:04d}.npy"
         if not os.path.exists(p):
+            import time
+            t0 = time.time()
             e = model.encode([prefix + t for t in texts[i:i + shard]], batch_size=bs, normalize_embeddings=True,
                              convert_to_numpy=True, show_progress_bar=False)
+            print(f"[dense] shard {i // shard} {len(e)} docs {len(e) / (time.time() - t0):.0f} docs/s", flush=True)
             np.save(p + ".tmp.npy", e.astype(np.float16)); os.replace(p + ".tmp.npy", p)
         parts.append(np.load(p))
     return np.concatenate(parts)
