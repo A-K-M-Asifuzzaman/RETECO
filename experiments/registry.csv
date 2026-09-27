@@ -8,3 +8,8 @@ T1B-BM25CLEAN-001,2026-09-27,0ad55de,1b,bm25,bm25,,none,,0.12355,0.12441,0.18211
 T1B-BM25STEP-001,2026-09-27,0ad55de,1b,bm25,bm25,,none,,0.12874,0.1285,0.19677,0.43081,,0,"step only; vs 1b_clean +0.0052 domain CI[-0.043,0.039] p=0.81; split=dev"
 T2A-BM25HISTQ-001,2026-09-27,0ad55de,2a,bm25,bm25,,none,,0.28766,0.29214,0.41143,0.73159,,0,"turn+previous questions only; vs full history -0.1502 CI[-0.175,-0.127]; vs turn only +0.1050 CI[0.082,0.128]; split=dev"
 T2A-BM25WIN1-001,2026-09-27,0ad55de,2a,bm25,bm25,,none,,0.40383,0.43054,0.52592,0.79206,,0,"turn+last Q/A; vs full history -0.0340 CI[-0.046,-0.022]; split=dev"
+T1A-DENSEBGE-001,2026-09-27,2827949,1a,bge-base-en-v1.5,dense,,none,,0.25055,0.31023,0.33195,0.66956,,2.37,bge-base fp32; Kaggle T4; split=dev
+T1B-DENSEBGE-001,2026-09-27,2827949,1b,bge-base-en-v1.5,dense,,none,,0.26443,0.25091,0.40633,0.74303,,2.37,bge-base fp32; Kaggle T4; split=dev
+T2A-DENSEBGE-001,2026-09-27,2827949,2a,bge-base-en-v1.5,dense,,none,,0.23542,0.25255,0.34098,0.66115,,2.37,bge-base fp32; Kaggle T4; split=dev
+T2A-DENSEBGEHIST-001,2026-09-27,2827949,2a,bge-base-en-v1.5,dense,,none,,0.38721,0.39628,0.54139,0.85235,,2.37,bge-base fp32; Kaggle T4; split=dev
+T2A-DENSEBGEHISTQ-001,2026-09-27,2827949,2a,bge-base-en-v1.5,dense,,none,,0.32742,0.33423,0.48094,0.81035,,2.37,bge-base fp32; Kaggle T4; split=dev

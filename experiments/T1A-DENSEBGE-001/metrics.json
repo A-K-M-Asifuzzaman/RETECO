@@ -1,0 +1,51 @@
+{
+ "source_eval_file": "results/dense/bge-base-en-v1.5/eval_dev.json",
+ "subtrack": "1a",
+ "domain_macro": {
+  "MAP@10": 0.17483,
+  "MRR": 0.31023,
+  "P@10": 0.08985,
+  "R@10": 0.33195,
+  "R@100": 0.66956,
+  "R@20": 0.42402,
+  "R@5": 0.23674,
+  "nDCG@10": 0.25055,
+  "nDCG@100": 0.34263,
+  "nDCG@5": 0.21055
+ },
+ "topic_macro": {
+  "MAP@10": 0.18441,
+  "MRR": 0.34466,
+  "P@10": 0.09942,
+  "R@10": 0.34343,
+  "R@100": 0.67612,
+  "R@20": 0.45447,
+  "R@5": 0.24906,
+  "nDCG@10": 0.2671,
+  "nDCG@100": 0.36428,
+  "nDCG@5": 0.22647
+ },
+ "n_topics": 519,
+ "n_domains": 13,
+ "per_domain_nDCG@10": {
+  "bitcoin": 0.21812,
+  "cardano": 0.15656,
+  "economics": 0.1766,
+  "genealogy": 0.23042,
+  "history": 0.2933,
+  "hsm": 0.29506,
+  "iota": 0.45533,
+  "law": 0.30486,
+  "monero": 0.14343,
+  "politics": 0.30314,
+  "quant": 0.06131,
+  "travel": 0.26724,
+  "workplace": 0.35179
+ },
+ "temporal_diagnostics_domain_macro": {
+  "TP@10": 0.11121,
+  "TR@10": 0.08985,
+  "TC@10": 0.45982,
+  "nDCG|FC@10": 0.54952
+ }
+}
