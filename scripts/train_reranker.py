@@ -49,7 +49,8 @@ def batches_of(pairs_groups):
 def score(pairs):
     enc = tok([q for q, _ in pairs], [d for _, d in pairs], truncation="longest_first", max_length=a.max_len,
               padding=True, return_tensors="pt").to(a.device)
-    return model(**enc).logits.squeeze(-1)
+    with torch.autocast("cuda", dtype=torch.float16, enabled=a.device == "cuda"):
+        return model(**enc).logits.squeeze(-1)
 
 t_train = 0.0
 if a.arm != "zeroshot":
@@ -74,6 +75,7 @@ if a.arm != "zeroshot":
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr)
     steps = a.epochs * ((len(groups) + a.bs - 1) // a.bs)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / max(1, 0.1 * steps)) * max(0.0, 1 - s / steps))
+    scaler = torch.amp.GradScaler("cuda", enabled=a.device == "cuda")
     model.train(); t0 = time.time(); step = 0
     for ep in range(a.epochs):
         rng.shuffle(groups)
@@ -81,8 +83,9 @@ if a.arm != "zeroshot":
             pairs = [(q, d) for q, docs in b for d in docs]
             logits = score(pairs).float().view(len(b), a.n_neg + 1)
             loss = torch.nn.functional.cross_entropy(logits, torch.zeros(len(b), dtype=torch.long, device=a.device))
-            loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sched.step(); opt.zero_grad(); step += 1
-            if step % 200 == 0: print(f"step {step}/{steps} loss {loss.item():.4f}", flush=True)
+            scaler.scale(loss).backward(); scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            scaler.step(opt); scaler.update(); sched.step(); opt.zero_grad(); step += 1
+            if step % 50 == 0: print(f"step {step}/{steps} loss {loss.item():.4f} {time.time() - t0:.0f}s", flush=True)
     t_train = time.time() - t0
     print(f"trained on {len(groups)} groups in {t_train:.0f}s", flush=True)
 
