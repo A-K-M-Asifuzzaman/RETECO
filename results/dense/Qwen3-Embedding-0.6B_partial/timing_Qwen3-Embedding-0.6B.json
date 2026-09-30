@@ -1,131 +1,131 @@
 {
  "track1_tempo/bitcoin/1a/train": {
   "n": 70,
-  "query_s": 2.14
+  "query_s": 2.25
  },
  "track1_tempo/bitcoin/1b/train": {
   "n": 132,
-  "query_s": 3.5
+  "query_s": 3.76
  },
  "track1_tempo/bitcoin/1a/dev": {
   "n": 30,
-  "query_s": 1.48
+  "query_s": 1.57
  },
  "track1_tempo/bitcoin/1b/dev": {
   "n": 56,
-  "query_s": 1.95
+  "query_s": 2.09
  },
  "track1_tempo/bitcoin/encode": {
   "docs": 76706,
-  "seconds": 2778.3
+  "seconds": 3065.3
  },
  "track1_tempo/cardano/1a/train": {
   "n": 36,
-  "query_s": 1.07
+  "query_s": 1.18
  },
  "track1_tempo/cardano/1b/train": {
   "n": 57,
-  "query_s": 1.35
+  "query_s": 1.44
  },
  "track1_tempo/cardano/1a/dev": {
   "n": 15,
-  "query_s": 0.74
+  "query_s": 0.79
  },
  "track1_tempo/cardano/1b/dev": {
   "n": 33,
-  "query_s": 1.61
+  "query_s": 1.75
  },
  "track1_tempo/cardano/encode": {
   "docs": 47509,
-  "seconds": 1824.0
+  "seconds": 2003.8
  },
  "track1_tempo/economics/1a/train": {
   "n": 58,
-  "query_s": 1.98
+  "query_s": 2.14
  },
  "track1_tempo/economics/1b/train": {
   "n": 130,
-  "query_s": 3.37
+  "query_s": 3.64
  },
  "track1_tempo/economics/1a/dev": {
   "n": 25,
-  "query_s": 1.23
+  "query_s": 1.33
  },
  "track1_tempo/economics/1b/dev": {
   "n": 51,
-  "query_s": 2.09
+  "query_s": 2.24
  },
  "track1_tempo/economics/encode": {
   "docs": 74692,
-  "seconds": 2758.5
+  "seconds": 3047.0
  },
  "track1_tempo/genealogy/1a/train": {
   "n": 80,
-  "query_s": 2.38
+  "query_s": 2.58
  },
  "track1_tempo/genealogy/1b/train": {
   "n": 159,
-  "query_s": 4.32
+  "query_s": 4.66
  },
  "track1_tempo/genealogy/1a/dev": {
   "n": 35,
-  "query_s": 1.65
+  "query_s": 1.78
  },
  "track1_tempo/genealogy/1b/dev": {
   "n": 68,
-  "query_s": 2.29
+  "query_s": 2.46
  },
  "track1_tempo/genealogy/encode": {
   "docs": 136101,
-  "seconds": 5641.6
+  "seconds": 6178.5
  },
  "track1_tempo/history/1a/train": {
   "n": 561,
-  "query_s": 15.7
+  "query_s": 17.03
  },
  "track1_tempo/history/1b/train": {
   "n": 1421,
-  "query_s": 42.62
+  "query_s": 46.28
  },
  "track1_tempo/history/1a/dev": {
   "n": 240,
-  "query_s": 6.91
+  "query_s": 7.51
  },
  "track1_tempo/history/1b/dev": {
   "n": 636,
-  "query_s": 20.38
+  "query_s": 22.16
  },
  "track1_tempo/history/encode": {
   "docs": 200252,
-  "seconds": 6577.5
+  "seconds": 7245.0
  },
  "track1_tempo/hsm/1a/train": {
   "n": 105,
-  "query_s": 2.99
+  "query_s": 3.23
  },
  "track1_tempo/hsm/1b/train": {
   "n": 254,
-  "query_s": 6.55
+  "query_s": 7.04
  },
  "track1_tempo/hsm/1a/dev": {
   "n": 45,
-  "query_s": 1.76
+  "query_s": 1.88
  },
  "track1_tempo/hsm/1b/dev": {
   "n": 105,
-  "query_s": 2.69
+  "query_s": 2.87
  },
  "track1_tempo/hsm/encode": {
   "docs": 169552,
-  "seconds": 7045.9
+  "seconds": 7758.6
  },
  "track1_tempo/iota/1a/train": {
   "n": 7,
-  "query_s": 0.11
+  "query_s": 0.12
  },
  "track1_tempo/iota/1b/train": {
   "n": 16,
-  "query_s": 0.29
+  "query_s": 0.31
  },
  "track1_tempo/iota/1a/dev": {
   "n": 3,
@@ -137,46 +137,66 @@
  },
  "track1_tempo/iota/encode": {
   "docs": 9680,
-  "seconds": 393.2
+  "seconds": 439.4
  },
  "track1_tempo/law/1a/train": {
   "n": 24,
-  "query_s": 1.02
+  "query_s": 1.12
  },
  "track1_tempo/law/1b/train": {
   "n": 53,
-  "query_s": 1.72
+  "query_s": 1.87
  },
  "track1_tempo/law/1a/dev": {
   "n": 11,
-  "query_s": 0.56
+  "query_s": 0.58
  },
  "track1_tempo/law/1b/dev": {
   "n": 23,
-  "query_s": 1.15
+  "query_s": 1.24
  },
  "track1_tempo/law/encode": {
   "docs": 36110,
-  "seconds": 1242.9
+  "seconds": 1380.0
  },
  "track1_tempo/monero/1a/train": {
   "n": 46,
-  "query_s": 1.65
+  "query_s": 1.78
  },
  "track1_tempo/monero/1b/train": {
   "n": 73,
-  "query_s": 2.02
+  "query_s": 2.17
  },
  "track1_tempo/monero/1a/dev": {
   "n": 19,
-  "query_s": 0.94
+  "query_s": 1.0
  },
  "track1_tempo/monero/1b/dev": {
   "n": 28,
-  "query_s": 1.4
+  "query_s": 1.52
  },
  "track1_tempo/monero/encode": {
   "docs": 53955,
-  "seconds": 1935.7
+  "seconds": 2146.5
+ },
+ "track1_tempo/politics/1a/train": {
+  "n": 105,
+  "query_s": 3.22
+ },
+ "track1_tempo/politics/1b/train": {
+  "n": 266,
+  "query_s": 8.37
+ },
+ "track1_tempo/politics/1a/dev": {
+  "n": 45,
+  "query_s": 1.92
+ },
+ "track1_tempo/politics/1b/dev": {
+  "n": 119,
+  "query_s": 3.86
+ },
+ "track1_tempo/politics/encode": {
+  "docs": 135207,
+  "seconds": 5947.0
  }
 }

@@ -42,8 +42,12 @@ meta = {'model': MODEL, 'batch_size': BS, 'code_commit': open(f'{CODE}/GIT_COMMI
         'gpus': [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())],
         'ram_gb': round(psutil.virtual_memory().total / 2**30, 1)}
 print(meta, flush=True)
-for prev in glob.glob('/kaggle/input/**/runs', recursive=True) + glob.glob('/kaggle/input/**/emb', recursive=True):
-    subprocess.run(['cp', '-rn', prev, WORK]); print('resumed', prev, flush=True)"""),
+found = glob.glob('/kaggle/input/**/runs', recursive=True) + glob.glob('/kaggle/input/**/emb', recursive=True)
+for prev in found:
+    subprocess.run(['cp', '-rn', prev, WORK]); print('resumed', prev, flush=True)
+EXPECT_RESUME = {bool(resume)!r}
+assert found or not EXPECT_RESUME, 'resume source attached in metadata but not found under /kaggle/input: stop before wasting GPU hours'
+print('done markers present:', len(glob.glob(f'{{WORK}}/runs/{{TAG}}/*/*/DONE')), flush=True)"""),
 code("""t0 = time.time()
 run([sys.executable, '-u', f'{CODE}/scripts/run_dense.py', '--data', DATA, '--model', MODEL, '--out', f'{WORK}/runs/{TAG}',
      '--emb', f'{WORK}/emb', '--device', 'cuda', '--bs', str(BS), '--deadline', str(DEADLINE)])

@@ -12,6 +12,8 @@
   "asifzaman2743/reteco-code"
  ],
  "competition_sources": [],
- "kernel_sources": [],
+ "kernel_sources": [
+  "asifzaman2743/reteco-stage-b-dense"
+ ],
  "model_sources": []
 }
