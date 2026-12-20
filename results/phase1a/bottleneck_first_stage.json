@@ -1,0 +1,155 @@
+{
+ "1a": {
+  "all": {
+   "ndcg": 0.2361,
+   "oracle@10": 0.3607,
+   "oracle@50": 0.6044,
+   "oracle@100": 0.6855,
+   "oracle@200": 0.7738,
+   "oracle@1000": 0.899,
+   "n": 1211,
+   "loss_recall@100": 0.3145,
+   "loss_ranking@100": 0.4494
+  },
+  "slices": {
+   "dated query": {
+    "ndcg": 0.1881,
+    "oracle@10": 0.3073,
+    "oracle@50": 0.6197,
+    "oracle@100": 0.6914,
+    "oracle@200": 0.8027,
+    "oracle@1000": 0.9054,
+    "n": 593
+   },
+   "undated query": {
+    "ndcg": 0.2465,
+    "oracle@10": 0.3744,
+    "oracle@50": 0.6291,
+    "oracle@100": 0.7058,
+    "oracle@200": 0.7974,
+    "oracle@1000": 0.9132,
+    "n": 618
+   }
+  }
+ },
+ "1b": {
+  "all": {
+   "ndcg": 0.2633,
+   "oracle@10": 0.4284,
+   "oracle@50": 0.6932,
+   "oracle@100": 0.7678,
+   "oracle@200": 0.8394,
+   "oracle@1000": 0.9199,
+   "n": 2762,
+   "loss_recall@100": 0.2322,
+   "loss_ranking@100": 0.5045
+  },
+  "slices": {
+   "dated query": {
+    "ndcg": 0.2199,
+    "oracle@10": 0.3656,
+    "oracle@50": 0.6671,
+    "oracle@100": 0.7446,
+    "oracle@200": 0.8378,
+    "oracle@1000": 0.9191,
+    "n": 1388
+   },
+   "undated query": {
+    "ndcg": 0.2666,
+    "oracle@10": 0.4287,
+    "oracle@50": 0.7183,
+    "oracle@100": 0.7935,
+    "oracle@200": 0.8576,
+    "oracle@1000": 0.9286,
+    "n": 1374
+   }
+  }
+ },
+ "2a": {
+  "all": {
+   "ndcg": 0.4853,
+   "oracle@10": 0.6732,
+   "oracle@50": 0.874,
+   "oracle@100": 0.9189,
+   "oracle@200": 0.944,
+   "oracle@1000": 0.9789,
+   "n": 2113,
+   "loss_recall@100": 0.0811,
+   "loss_ranking@100": 0.4336
+  },
+  "slices": {
+   "follow-up: mixed": {
+    "ndcg": 0.4699,
+    "oracle@10": 0.6445,
+    "oracle@50": 0.8833,
+    "oracle@100": 0.9387,
+    "oracle@200": 0.9622,
+    "oracle@1000": 0.9874,
+    "n": 260
+   },
+   "follow-up: only new gold": {
+    "ndcg": 0.2401,
+    "oracle@10": 0.4565,
+    "oracle@50": 0.7216,
+    "oracle@100": 0.8059,
+    "oracle@200": 0.8617,
+    "oracle@1000": 0.9654,
+    "n": 162
+   },
+   "follow-up: only reused gold": {
+    "ndcg": 0.5885,
+    "oracle@10": 0.7833,
+    "oracle@50": 0.9521,
+    "oracle@100": 0.9726,
+    "oracle@200": 0.9833,
+    "oracle@1000": 0.9932,
+    "n": 1195
+   },
+   "turn 1": {
+    "ndcg": 0.3454,
+    "oracle@10": 0.5201,
+    "oracle@50": 0.7714,
+    "oracle@100": 0.8489,
+    "oracle@200": 0.8886,
+    "oracle@1000": 0.951,
+    "n": 496
+   },
+   "turn 2": {
+    "ndcg": 0.5133,
+    "oracle@10": 0.7235,
+    "oracle@50": 0.8889,
+    "oracle@100": 0.9275,
+    "oracle@200": 0.9528,
+    "oracle@1000": 0.9847,
+    "n": 496
+   },
+   "turn 3": {
+    "ndcg": 0.527,
+    "oracle@10": 0.7172,
+    "oracle@50": 0.9208,
+    "oracle@100": 0.9526,
+    "oracle@200": 0.9651,
+    "oracle@1000": 0.9899,
+    "n": 496
+   },
+   "turn 4": {
+    "ndcg": 0.5433,
+    "oracle@10": 0.7208,
+    "oracle@50": 0.9115,
+    "oracle@100": 0.9471,
+    "oracle@200": 0.9725,
+    "oracle@1000": 0.9957,
+    "n": 290
+   },
+   "turn 5": {
+    "ndcg": 0.5467,
+    "oracle@10": 0.7234,
+    "oracle@50": 0.9095,
+    "oracle@100": 0.9461,
+    "oracle@200": 0.9686,
+    "oracle@1000": 0.9884,
+    "n": 335
+   }
+  }
+ }
+}

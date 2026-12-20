@@ -1,0 +1,44 @@
+{
+ "sub": "2a",
+ "view": "2a_fs",
+ "base_nDCG@10": 0.4853,
+ "n": 2113,
+ "counts": {
+  "NM_in_fp@10": 13769,
+  "SIB_in_fp@10": 1532,
+  "CTX_in_fp@10": 11692,
+  "fp@10": 18529
+ },
+ "types": {
+  "NM": {
+   "oracle_gain": 0.2595,
+   "random_control_gain": 0.2408,
+   "excess": 0.0187,
+   "excess_ci95": [
+    0.0154,
+    0.0218
+   ],
+   "share_of_fp@10": 0.7431
+  },
+  "SIB": {
+   "oracle_gain": 0.023,
+   "random_control_gain": 0.0133,
+   "excess": 0.0097,
+   "excess_ci95": [
+    0.007,
+    0.0124
+   ],
+   "share_of_fp@10": 0.0827
+  },
+  "CTX": {
+   "oracle_gain": 0.2104,
+   "random_control_gain": 0.1857,
+   "excess": 0.0247,
+   "excess_ci95": [
+    0.0211,
+    0.0285
+   ],
+   "share_of_fp@10": 0.631
+  }
+ }
+}
