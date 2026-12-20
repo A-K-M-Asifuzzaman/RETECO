@@ -23,7 +23,7 @@ code = lambda s: {"cell_type": "code", "metadata": {}, "execution_count": None, 
 cells = [code(f"""import glob, hashlib, json, os, platform, subprocess, sys, time
 T0 = time.time()
 CODE = os.path.dirname(glob.glob('/kaggle/input/**/GIT_COMMIT', recursive=True)[0])
-CANDS = glob.glob('/kaggle/input/**/cands', recursive=True)[0]
+CANDS = os.path.dirname(glob.glob('/kaggle/input/**/track1_tempo', recursive=True)[0])   # Kaggle flattens cands/
 DATA, WORK = '/tmp/reteco_v1.1', '/kaggle/working/rerank'
 REV = 'c21e10ba8aa60eaa201f60fc4604364469c5ec17'
 SPECS, SPLIT = {[list(s) for s in specs]!r}, {split!r}
