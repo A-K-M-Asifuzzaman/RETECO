@@ -1,0 +1,20 @@
+{
+ "1a": {
+  "topics": 1211,
+  "topics_with_unjudged_gold_twin": 17,
+  "top10_false_positives": 11063,
+  "top10_fp_that_are_gold_twins": 1
+ },
+ "1b": {
+  "topics": 2762,
+  "topics_with_unjudged_gold_twin": 13,
+  "top10_false_positives": 26098,
+  "top10_fp_that_are_gold_twins": 1
+ },
+ "2a": {
+  "topics": 2113,
+  "topics_with_unjudged_gold_twin": 30,
+  "top10_false_positives": 18556,
+  "top10_fp_that_are_gold_twins": 34
+ }
+}

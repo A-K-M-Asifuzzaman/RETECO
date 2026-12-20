@@ -4,10 +4,10 @@ from __future__ import annotations
 import numpy as np
 
 
-def load(name: str, device: str, max_len: int = 512):
+def load(name: str, device: str, max_len: int = 512, revision: str | None = None):
     from sentence_transformers import CrossEncoder
     import torch
-    m = CrossEncoder(name, device=device, max_length=max_len)
+    m = CrossEncoder(name, device=device, max_length=max_len, revision=revision)
     if device == "cuda":
         m.model.half()
     return m
