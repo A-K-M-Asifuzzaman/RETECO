@@ -22,6 +22,10 @@ The proposal's DG-2 pilot compares typed negatives with standard hard negatives 
 | Primary test | B minus C, paired bootstrap clustered by conversation |
 | Secondary tests | B minus A and C minus A, with Holm correction |
 
+**Precondition.** Arm A must beat the frozen first stage out of fold (train 0.4787). If it does not, a trained reranker is not yet useful on Track 2. Fix its input first, before asking whether negative type matters. The zero-shot reranker fell to 0.313 on train, and it truncates query, history and passage together at 512 tokens.
+
+**Backbone and cost.** Use the backbone with the lowest measured cost per training step that beats the first stage zero-shot or after one fold of training. Measure cost on Kaggle with a one-fold probe before committing to five folds. All training runs on Kaggle, not on the Mac.
+
 Arm C is the new part and needs a small change to `scripts/train_reranker.py`. The negatives must also be mined again, because the existing file was built with the uncorrected conversation history.
 
 ## Decision rule, fixed in advance
@@ -31,5 +35,7 @@ Arm C is the new part and needs a small change to `scripts/train_reranker.py`. T
 | Interval above zero | Type carries information beyond rank. Continue TRACE on Track 2 and add two more seeds |
 | Interval includes zero, upper end below 0.01 | Drop typed negatives as the contribution |
 | Interval includes zero, upper end 0.01 or more | Inconclusive. Add seeds once, then decide |
+
+A cheaper standard fix runs alongside but makes no research claim: domain-aware fusion weights for Track 2, chosen by grouped CV on train. The train split already shows BGE trailing BM25 by up to 0.20 in BRIGHT-derived domains.
 
 Temporal typing is left out. Removing every explicit-year violation with perfect knowledge gains no more than removing random documents of the same rank.

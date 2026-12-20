@@ -16,7 +16,16 @@ The Kaggle CLI is authenticated on the project Mac. Before this phase the weekly
 
 The kernel downloads the dataset from Hugging Face at the pinned revision and stops if any SHA-256 differs. It writes reranked runs, raw scores and `run_meta.json`. It never computes a metric, so dev results cannot influence a decision made on Kaggle.
 
-@@RESULT@@
+## Outcome of the 21 December run
+
+- **Status:** finished with no failed shards.
+- **Time:** 132 s of setup (dataset download and hash check), then 10809 s of reranking.
+- **Memory:** peak 2809 MiB per GPU.
+- **Quota:** Kaggle charged 3.05 of the 30 weekly GPU hours.
+- **Software:** Python 3.13.16, torch 2.11.0+cu130, transformers 5.20.2, sentence-transformers 6.1.0.
+- **Code:** commit `c9b7f5a`.
+
+Outputs are in `results/phase1a/rerank/`: reranked runs, raw scores and `run_meta.json`.
 
 ## Run it again
 

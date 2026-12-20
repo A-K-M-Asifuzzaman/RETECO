@@ -1,0 +1,71 @@
+{
+ "note": "EXPLORATORY, computed after the single dev look; feeds no configuration",
+ "per_domain": {
+  "biology": {
+   "dev_bm25": 0.60649,
+   "dev_hybrid": 0.51224,
+   "dev_delta": -0.0942,
+   "train_bge_minus_bm25": -0.2007
+  },
+  "drones": {
+   "dev_bm25": 0.29543,
+   "dev_hybrid": 0.38209,
+   "dev_delta": 0.0867,
+   "train_bge_minus_bm25": 0.1143
+  },
+  "earth_science": {
+   "dev_bm25": 0.62644,
+   "dev_hybrid": 0.52799,
+   "dev_delta": -0.0985,
+   "train_bge_minus_bm25": -0.189
+  },
+  "economics": {
+   "dev_bm25": 0.47395,
+   "dev_hybrid": 0.45254,
+   "dev_delta": -0.0214,
+   "train_bge_minus_bm25": -0.0447
+  },
+  "hardware": {
+   "dev_bm25": 0.33778,
+   "dev_hybrid": 0.38545,
+   "dev_delta": 0.0477,
+   "train_bge_minus_bm25": 0.0211
+  },
+  "law": {
+   "dev_bm25": 0.3437,
+   "dev_hybrid": 0.31478,
+   "dev_delta": -0.0289,
+   "train_bge_minus_bm25": 0.1346
+  },
+  "medicalsciences": {
+   "dev_bm25": 0.173,
+   "dev_hybrid": 0.21221,
+   "dev_delta": 0.0392,
+   "train_bge_minus_bm25": 0.2495
+  },
+  "politics": {
+   "dev_bm25": 0.32187,
+   "dev_hybrid": 0.38915,
+   "dev_delta": 0.0673,
+   "train_bge_minus_bm25": 0.038
+  },
+  "psychology": {
+   "dev_bm25": 0.57258,
+   "dev_hybrid": 0.53549,
+   "dev_delta": -0.0371,
+   "train_bge_minus_bm25": -0.0301
+  },
+  "robotics": {
+   "dev_bm25": 0.5123,
+   "dev_hybrid": 0.4417,
+   "dev_delta": -0.0706,
+   "train_bge_minus_bm25": -0.197
+  },
+  "sustainable_living": {
+   "dev_bm25": 0.55307,
+   "dev_hybrid": 0.49667,
+   "dev_delta": -0.0564,
+   "train_bge_minus_bm25": -0.0384
+  }
+ }
+}

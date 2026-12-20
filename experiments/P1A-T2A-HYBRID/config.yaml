@@ -1,0 +1,12 @@
+# Weighted reciprocal rank fusion (k=60), weights selected by 5-fold grouped CV on TRAIN; see results/phase1a/first_stage/*_fs.json
+dataset_revision: c21e10ba8aa60eaa201f60fc4604364469c5ec17
+code_commit: {retrieval: 832b3d1, fusion: e7ebfe8}
+dense: {model: BAAI/bge-base-en-v1.5, revision: a5beb1e3e68b9ab74eb54cfd186867f64f240e1a, max_len: 512, search: exact inner product, corpus_embeddings: Kaggle T4 2026-09-27 (2.37 GPU-h)}
+bm25: {k1: 0.9, b: 0.4, query_side_weighting: true}
+weights:
+  1a: {bm25 query: 0.25, bge query: 0.5, bge query+plan: 1.0, bge multi-query over plan steps: 0.25}
+  1b: {bm25 query+step: 0.5, bge query+step: 1.0, bge step+query: 0.25, bge step only: 0.25}
+  2a: {bm25 turn+history: 1.0, bge turn+history: 1.0, bge turn+previous questions: 0.0, bge turn only: 0.25}
+inputs_used: Track 1 query, step and query_guidance.retrieval_plan actions (released with the test questions); Track 2 turn and conversation_history
+selection: domain-macro nDCG@10 on train; weight grid {0, 0.25, 0.5, 1}; folds configs/folds_train_v1.json (seed 20270101)
+hardware: Apple M3 Pro 18 GB (MPS for query encoding)

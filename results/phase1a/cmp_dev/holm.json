@@ -1,0 +1,11 @@
+{
+ "1a_final_vs_bm25": true,
+ "1a_fs_vs_bm25": true,
+ "1b_final_vs_bm25": true,
+ "1b_fs_vs_bm25": true,
+ "1a_final_vs_fs": false,
+ "2a_final_vs_bm25": false,
+ "2a_fs_vs_bm25": false,
+ "1b_final_vs_fs": false,
+ "2a_final_vs_fs": false
+}

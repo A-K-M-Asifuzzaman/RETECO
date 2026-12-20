@@ -1,0 +1,30 @@
+{
+ "a": "results/phase1a/final:1b_final",
+ "b": "results/phase1a/first_stage:1b_fs",
+ "split": "dev",
+ "metric": "nDCG@10",
+ "domain": {
+  "delta": 0.0015637757263449817,
+  "ci95": [
+   -0.014003357145829556,
+   0.016012261783082526
+  ],
+  "p_randomization": 0.8442155784421558,
+  "cohens_dz": 0.016256743571361764,
+  "n_topics": 1214,
+  "n_clusters": 484,
+  "macro": "domain"
+ },
+ "topic": {
+  "delta": 0.0022050227726710192,
+  "ci95": [
+   -0.006752412601603618,
+   0.011032067799298854
+  ],
+  "p_randomization": 0.6414358564143585,
+  "cohens_dz": 0.016256743571361764,
+  "n_topics": 1214,
+  "n_clusters": 484,
+  "macro": "topic"
+ }
+}

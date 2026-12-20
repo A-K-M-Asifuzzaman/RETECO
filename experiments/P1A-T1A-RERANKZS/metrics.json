@@ -1,0 +1,51 @@
+{
+ "source_eval_file": "results/phase1a/rerank/eval_dev.json",
+ "subtrack": "1a_rr",
+ "domain_macro": {
+  "MAP@10": 0.15161,
+  "MRR": 0.28887,
+  "P@10": 0.08377,
+  "R@10": 0.31201,
+  "R@100": 0.68615,
+  "R@20": 0.43031,
+  "R@5": 0.22358,
+  "nDCG@10": 0.22701,
+  "nDCG@100": 0.33221,
+  "nDCG@5": 0.19152
+ },
+ "topic_macro": {
+  "MAP@10": 0.13984,
+  "MRR": 0.28406,
+  "P@10": 0.07784,
+  "R@10": 0.26914,
+  "R@100": 0.69396,
+  "R@20": 0.38767,
+  "R@5": 0.19902,
+  "nDCG@10": 0.2076,
+  "nDCG@100": 0.32872,
+  "nDCG@5": 0.17888
+ },
+ "n_topics": 519,
+ "n_domains": 13,
+ "per_domain_nDCG@10": {
+  "bitcoin": 0.16676,
+  "cardano": 0.19452,
+  "economics": 0.15559,
+  "genealogy": 0.16584,
+  "history": 0.21095,
+  "hsm": 0.27384,
+  "iota": 0.5631,
+  "law": 0.27102,
+  "monero": 0.23959,
+  "politics": 0.14769,
+  "quant": 0.07689,
+  "travel": 0.27369,
+  "workplace": 0.21172
+ },
+ "temporal_diagnostics_domain_macro": {
+  "TP@10": 0.10138,
+  "TR@10": 0.08377,
+  "TC@10": 0.4186,
+  "nDCG|FC@10": 0.48444
+ }
+}

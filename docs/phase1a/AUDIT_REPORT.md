@@ -11,7 +11,7 @@ Audited 20–21 December 2026 on branch `research/reteco-phase1a`.
 | BM25 baseline | COMPLETE | Exact reproduction, see `BASELINE_VERIFICATION.md` |
 | BGE-base dense baseline | COMPLETE | Runs recovered; cached embeddings tied to a model snapshot |
 | Hybrid first stage | COMPLETE | Weights chosen by grouped cross-validation on train |
-| Pretrained reranker | see `FIRST_EXPERIMENTS.md` | Kaggle kernel `reteco-p1a-rerank` |
+| Pretrained reranker (zero-shot) | COMPLETE | Worse than the first stage; see `FIRST_EXPERIMENTS.md` |
 | TRACE typed-negative miner and trainer | PARTIAL | Code exists; no trained comparison has ever been run |
 | DG-2 pilot (typed against standard negatives) | MISSING | Only a zero-shot run on one fold exists |
 | Trained checkpoints | MISSING | None exist anywhere |
