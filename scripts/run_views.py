@@ -3,7 +3,7 @@ Writes <out>/<track>/<domain>/run_<view>_<split>.trec. A view that renders sever
 
   1a_clean query | 1a_time +anchors/signals | 1a_plan +plan actions | 1a_mq fuse{query, query+action_i}
   1b_clean query+step | 1b_stepfirst step+query | 1b_step step only
-  2a_hist turn+history | 2a_recent turn+history, newest first
+  2a_hist turn+official conversation_history
   *_official: raw starter-kit query strings with official scores (BM25 reproduction check)"""
 import argparse, collections, glob, json, multiprocessing as mp, os, resource, sys, time
 from dataclasses import replace
@@ -16,7 +16,7 @@ from reteco.evaluation import write_run
 VIEWS = {"1a_clean": lambda t: ["query"], "1a_time": lambda t: ["query_time"], "1a_plan": lambda t: ["query_plan"],
          "1a_mq": lambda t: ["query"] + [f"action:{i}" for i in range(len(t.plan))],
          "1b_clean": lambda t: ["query_step"], "1b_stepfirst": lambda t: ["step_first"], "1b_step": lambda t: ["step"],
-         "2a_hist": lambda t: ["history"], "2a_recent": lambda t: ["history_recent"]}
+         "2a_hist": lambda t: ["history"]}
 
 
 def texts_for(t, view):

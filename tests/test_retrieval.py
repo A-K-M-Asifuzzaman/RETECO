@@ -1,6 +1,6 @@
 import json, os, sys, tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from reteco.data import render, track1, Topic
+from reteco.data import render, track1, track2, Topic
 from reteco.retrieval.bm25 import BM25
 
 
@@ -30,10 +30,17 @@ def test_guidance_never_carries_gold_or_redacted_fields():
         assert "SECRET" not in s and "deadbeef" not in s
 
 
-def test_decisive_text_comes_before_truncation():
-    t = Topic("d", "1", "1", "QUERY", step="STEP", history=[("q1", "a1"), ("q2", "a2")])
-    assert render(t, "step_first").startswith("STEP")
-    h = render(t, "history_recent"); assert h.startswith("QUERY") and h.index("q2") < h.index("q1")
+def test_step_comes_before_truncation():
+    assert render(Topic("d", "1", "1", "QUERY", step="STEP"), "step_first").startswith("STEP")
+
+
+def test_history_is_the_official_field_verbatim():
+    with tempfile.TemporaryDirectory() as r:
+        d = f"{r}/track2_recor/x"; os.makedirs(d)
+        turn = lambda i, h: {"turn_id": i, "query": f"q{i}", "answer": f"a{i}", "conversation_history": h, "gold_doc_ids": ["g"]}
+        json.dump([{"id": "c", "turns": [turn(1, "No previous conversation."), turn(2, "Turn 1: q1")]}], open(f"{d}/benchmark_train.json", "w"))
+        a, b = track2(r, "x", "train")
+        assert render(a, "history") == "q1" and render(b, "history") == "q2\n\nConversation History:\nTurn 1: q1"   # no "a1"
 
 
 if __name__ == "__main__":
