@@ -14,3 +14,5 @@ checkpoints/
 *.faiss
 *.safetensors
 dist/
+embeddings
+results/negatives/train_v1.jsonl
