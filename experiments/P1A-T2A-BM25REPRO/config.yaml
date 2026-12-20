@@ -1,0 +1,9 @@
+# From-scratch reproduction of the official BM25 baseline (src/reteco/retrieval/bm25.py)
+dataset_revision: c21e10ba8aa60eaa201f60fc4604364469c5ec17
+code_commit: 0bedd95
+analyzer: pyserini 2.4.0 default Lucene English analyzer (JDK 25.0.2)
+bm25: {k1: 0.9, b: 0.4, query_side_weighting: true}
+queries: raw starter-kit strings (external/RETECO/starter_kit/official_baseline.py, kit commit 069fd1b)
+evaluation: pytrec_eval-terrier 0.5.11, ndcg_cut_10, topics -> domain mean -> mean over domains
+hardware: Apple M3 Pro 18 GB, CPU, 3 workers; 306.7 s wall for 24 domains, train+dev, 1.78 GB max per worker
+seed: none (deterministic)
