@@ -1,0 +1,82 @@
+{
+ "bitcoin/train": {
+  "topics": 132,
+  "seconds": 311.9,
+  "ms_per_topic": 2362.8
+ },
+ "bitcoin/dev": {
+  "topics": 56,
+  "seconds": 145.6,
+  "ms_per_topic": 2600.7
+ },
+ "genealogy/train": {
+  "topics": 159,
+  "seconds": 447.9,
+  "ms_per_topic": 2817.1
+ },
+ "genealogy/dev": {
+  "topics": 68,
+  "seconds": 203.3,
+  "ms_per_topic": 2989.3
+ },
+ "hsm/train": {
+  "topics": 254,
+  "seconds": 710.6,
+  "ms_per_topic": 2797.6
+ },
+ "hsm/dev": {
+  "topics": 105,
+  "seconds": 276.8,
+  "ms_per_topic": 2636.6
+ },
+ "iota/train": {
+  "topics": 16,
+  "seconds": 38.6,
+  "ms_per_topic": 2409.9
+ },
+ "iota/dev": {
+  "topics": 8,
+  "seconds": 20.9,
+  "ms_per_topic": 2613.9
+ },
+ "law/train": {
+  "topics": 53,
+  "seconds": 137.9,
+  "ms_per_topic": 2602.7
+ },
+ "law/dev": {
+  "topics": 23,
+  "seconds": 60.2,
+  "ms_per_topic": 2616.4
+ },
+ "monero/train": {
+  "topics": 73,
+  "seconds": 161.2,
+  "ms_per_topic": 2207.9
+ },
+ "monero/dev": {
+  "topics": 28,
+  "seconds": 64.1,
+  "ms_per_topic": 2290.7
+ },
+ "politics/train": {
+  "topics": 266,
+  "seconds": 730.6,
+  "ms_per_topic": 2746.5
+ },
+ "politics/dev": {
+  "topics": 119,
+  "seconds": 327.8,
+  "ms_per_topic": 2754.7
+ },
+ "travel/train": {
+  "topics": 133,
+  "seconds": 336.6,
+  "ms_per_topic": 2530.5
+ },
+ "travel/dev": {
+  "topics": 52,
+  "seconds": 124.0,
+  "ms_per_topic": 2384.7
+ }
+}

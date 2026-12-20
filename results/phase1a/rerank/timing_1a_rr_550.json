@@ -1,0 +1,52 @@
+{
+ "cardano/train": {
+  "topics": 36,
+  "seconds": 59.1,
+  "ms_per_topic": 1642.1
+ },
+ "cardano/dev": {
+  "topics": 15,
+  "seconds": 25.6,
+  "ms_per_topic": 1704.4
+ },
+ "economics/train": {
+  "topics": 58,
+  "seconds": 114.9,
+  "ms_per_topic": 1981.6
+ },
+ "economics/dev": {
+  "topics": 25,
+  "seconds": 51.3,
+  "ms_per_topic": 2051.2
+ },
+ "history/train": {
+  "topics": 561,
+  "seconds": 1199.1,
+  "ms_per_topic": 2137.4
+ },
+ "history/dev": {
+  "topics": 240,
+  "seconds": 532.8,
+  "ms_per_topic": 2220.0
+ },
+ "quant/train": {
+  "topics": 24,
+  "seconds": 50.7,
+  "ms_per_topic": 2114.2
+ },
+ "quant/dev": {
+  "topics": 10,
+  "seconds": 20.6,
+  "ms_per_topic": 2058.7
+ },
+ "workplace/train": {
+  "topics": 25,
+  "seconds": 50.9,
+  "ms_per_topic": 2034.5
+ },
+ "workplace/dev": {
+  "topics": 11,
+  "seconds": 22.2,
+  "ms_per_topic": 2014.9
+ }
+}

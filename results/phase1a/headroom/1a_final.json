@@ -1,0 +1,47 @@
+{
+ "sub": "1a",
+ "view": "1a_final",
+ "base_nDCG@10": 0.2439,
+ "n": 1211,
+ "counts": {
+  "topics_with_explicit_years": 729,
+  "gold_in_top100": 2700,
+  "gold_hit_by_TEMP_rule": 288,
+  "NM_in_fp@10": 8721,
+  "TEMP_in_fp@10": 1303,
+  "TEMP_rule_in_fp@10": 1303,
+  "fp@10": 10866
+ },
+ "types": {
+  "NM": {
+   "oracle_gain": 0.2673,
+   "random_control_gain": 0.2541,
+   "excess": 0.0132,
+   "excess_ci95": [
+    0.009,
+    0.0179
+   ],
+   "share_of_fp@10": 0.8026
+  },
+  "TEMP": {
+   "oracle_gain": 0.0077,
+   "random_control_gain": 0.0078,
+   "excess": -0.0001,
+   "excess_ci95": [
+    -0.0014,
+    0.0012
+   ],
+   "share_of_fp@10": 0.1199
+  },
+  "TEMP_rule": {
+   "oracle_gain": -0.0053,
+   "random_control_gain": 0.0078,
+   "excess": -0.013,
+   "excess_ci95": [
+    -0.0171,
+    -0.0091
+   ],
+   "share_of_fp@10": 0.1199
+  }
+ }
+}
