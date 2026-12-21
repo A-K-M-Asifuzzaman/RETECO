@@ -1,0 +1,12 @@
+# BM25 query variants (scripts/run_bm25_variants.py); retrieval identical to the official baseline
+dataset_revision: c21e10ba8aa60eaa201f60fc4604364469c5ec17
+retriever: official OfficialBM25 (gensim LuceneBM25Model, k1=0.9, b=0.4, pyserini Lucene analyzer)
+depth: 1000
+tuning: none (variants fixed a priori)
+variants:
+  1a_clean: HTML-stripped query (reteco.text.clean)
+  1b_clean: "clean(query) + '\n\nStep: ' + step"
+  1b_steponly: step instruction only
+  2a_histq: "turn + '\n\nPrevious questions:\n' + previous questions (answers removed)"
+  2a_win1: "turn + last Q/A only"
+wall_time_all_domains_train_dev_s: 1797

@@ -1,0 +1,13 @@
+1a_clean nDCG@10 domain-macro=0.1126 topic-macro=0.1150  R@100=0.3586 MRR=0.1493
+   temporal: {'TP@10': 0.04698, 'TR@10': 0.03761, 'TC@10': 0.22139, 'nDCG|FC@10': 0.46273}
+1a_mq    nDCG@10 domain-macro=0.1108 topic-macro=0.1113  R@100=0.3524 MRR=0.1427
+   temporal: {'TP@10': 0.04634, 'TR@10': 0.0384, 'TC@10': 0.2238, 'nDCG|FC@10': 0.47419}
+1a_plan  nDCG@10 domain-macro=0.0967 topic-macro=0.0972  R@100=0.3241 MRR=0.1307
+   temporal: {'TP@10': 0.04098, 'TR@10': 0.03333, 'TC@10': 0.19346, 'nDCG|FC@10': 0.38339}
+1a_time  nDCG@10 domain-macro=0.1118 topic-macro=0.1150  R@100=0.3512 MRR=0.1519
+   temporal: {'TP@10': 0.04735, 'TR@10': 0.03709, 'TC@10': 0.20974, 'nDCG|FC@10': 0.4824}
+1b_clean nDCG@10 domain-macro=0.1104 topic-macro=0.1071 query-macro=0.1089  R@100=0.4120 MRR=0.1040
+1b_step  nDCG@10 domain-macro=0.1104 topic-macro=0.1010 query-macro=0.1047  R@100=0.4072 MRR=0.1081
+1b_stepfirst nDCG@10 domain-macro=0.1099 topic-macro=0.1072 query-macro=0.1093  R@100=0.4096 MRR=0.1034
+2a_hist  nDCG@10 domain-macro=0.4541 topic-macro=0.4927  R@100=0.8293 MRR=0.4696
+   by turn: {'T1': 0.28459, 'T2': 0.55201, 'T3': 0.56048, 'T4': 0.57421, 'T5+': 0.54195, 'n_T1': 496, 'n_T2': 496, 'n_T3': 496, 'n_T4': 290, 'n_T5+': 335}

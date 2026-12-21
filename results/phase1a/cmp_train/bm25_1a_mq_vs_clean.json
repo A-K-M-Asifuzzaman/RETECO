@@ -1,0 +1,30 @@
+{
+ "a": "results/phase1a/bm25:1a_mq",
+ "b": "results/phase1a/bm25:1a_clean",
+ "split": "train",
+ "metric": "nDCG@10",
+ "domain": {
+  "delta": -0.0018498687654806313,
+  "ci95": [
+   -0.005994708790657865,
+   0.0023641795784738163
+  ],
+  "p_randomization": 0.4393121375724855,
+  "cohens_dz": -0.10341712918480978,
+  "n_topics": 1211,
+  "n_clusters": 1211,
+  "macro": "domain"
+ },
+ "topic": {
+  "delta": -0.0036531955638635454,
+  "ci95": [
+   -0.0056626591523953355,
+   -0.0017275500875818175
+  ],
+  "p_randomization": 0.0003999200159968006,
+  "cohens_dz": -0.10341712918480978,
+  "n_topics": 1211,
+  "n_clusters": 1211,
+  "macro": "topic"
+ }
+}

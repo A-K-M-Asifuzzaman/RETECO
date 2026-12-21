@@ -1,0 +1,19 @@
+{
+ "id": "asifzaman2743/reteco-stage-b-qwen3",
+ "title": "reteco-stage-b-qwen3",
+ "code_file": "reteco-stage-b-qwen3.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "asifzaman2743/reteco-code"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "asifzaman2743/reteco-stage-b-dense"
+ ],
+ "model_sources": []
+}

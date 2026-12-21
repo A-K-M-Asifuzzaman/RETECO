@@ -31,6 +31,9 @@ class Topic:
     gold: set[str] = field(default_factory=set)
     step: str | None = None       # 1b step instruction
     history: list[tuple[str, str]] = field(default_factory=list)   # Track 2: previous (question, answer)
+    history_text: str = ""        # Track 2: official conversation_history verbatim (abbreviates old turns in long dialogues)
+    time: list[str] = field(default_factory=list)                  # Track 1 query_guidance: anchors + temporal signals
+    plan: list[str] = field(default_factory=list)                  # Track 1 query_guidance: retrieval-plan actions
 
 
 def corpus(root: str, track: str, domain: str) -> tuple[list[str], list[str]]:
@@ -42,12 +45,25 @@ def corpus(root: str, track: str, domain: str) -> tuple[list[str], list[str]]:
     return ids, texts
 
 
+def guidance(root: str, domain: str, split: str) -> dict[str, dict[str, list[str]]]:
+    """Only the query_guidance fields the organizers release IN FULL with the Track 1 test questions (data page, Dec 2026).
+    The plan's gold_ids, gold_passage_annotations and the fields redacted at test time are never read into a Topic."""
+    out = {}
+    for r in map(json.loads, open(os.path.join(root, "track1_tempo", domain, f"guidance_{split}.jsonl"))):
+        g = r["query_guidance"]
+        out[r["id"]] = {"time": list(dict.fromkeys((g.get("key_time_anchors") or []) + (g.get("query_temporal_signals") or []))),
+                        "plan": [p["action"] for p in g.get("retrieval_plan") or []]}
+    return out
+
+
 def track1(root: str, domain: str, split: str, steps: bool = False) -> list[Topic]:
     d = os.path.join(root, "track1_tempo", domain)
+    g = guidance(root, domain, split)
     if not steps:
-        return [Topic(domain, r["id"], r["id"], clean(r["query"]), set(r["gold_ids"]))
+        return [Topic(domain, r["id"], r["id"], clean(r["query"]), set(r["gold_ids"]), **g.get(r["id"], {}))
                 for r in map(json.loads, open(f"{d}/examples_{split}.jsonl"))]
-    return [Topic(domain, s["step_id"], r["id"], clean(r["query"]), set(s["gold_ids"]), step=s["step_instruction"])
+    return [Topic(domain, s["step_id"], r["id"], clean(r["query"]), set(s["gold_ids"]), step=s["step_instruction"],
+                  **g.get(r["id"], {}))
             for r in map(json.loads, open(f"{d}/steps_{split}.jsonl")) for s in r["steps"]]
 
 
@@ -56,22 +72,30 @@ def track2(root: str, domain: str, split: str) -> list[Topic]:
     for c in json.load(open(os.path.join(root, "track2_recor", domain, f"benchmark_{split}.json"))):
         for i, t in enumerate(c["turns"]):
             if t["gold_doc_ids"]:
+                h = t.get("conversation_history") or ""
                 out.append(Topic(domain, f"{c['id']}_turn_{t['turn_id']}", c["id"], t["query"], set(t["gold_doc_ids"]),
-                                 history=[(p["query"], p["answer"]) for p in c["turns"][:i]]))
+                                 history=[(p["query"], p["answer"]) for p in c["turns"][:i]],
+                                 history_text="" if h == "No previous conversation." else h))
     return out
 
 
 def render(t: Topic, mode: str = "query") -> str:
-    """Model-facing text for a topic. Modes: query | query_step | step | history | history_questions."""
+    """Model-facing text for a topic. Modes: query | query_time | query_plan | query_step | step | step_first |
+    history | history_questions. step_first puts the decisive text before encoder truncation."""
     if mode == "query":
         s = t.query
     elif mode == "query_step":
         s = f"{t.query}\n\nStep: {t.step}"
+    elif mode == "query_time":
+        s = t.query + (f"\n\nTime: {'; '.join(t.time)}" if t.time else "")
+    elif mode == "query_plan":
+        s = t.query + (f"\n\nPlan: {' '.join(t.plan)}" if t.plan else "")
     elif mode == "step":
         s = t.step or ""
-    elif mode == "history":
-        h = "\n".join(f"Q: {q}\nA: {a}" for q, a in t.history)
-        s = t.query + (f"\n\nConversation History:\n{h}" if h else "")
+    elif mode == "step_first":
+        s = f"{t.step}\n\nQuestion: {t.query}"
+    elif mode == "history":   # never rebuild from t.history: that restores answers the official input field leaves out
+        s = t.query + (f"\n\nConversation History:\n{t.history_text}" if t.history_text else "")
     elif mode == "history_questions":
         s = t.query + ("\n\nPrevious questions:\n" + "\n".join(q for q, _ in t.history) if t.history else "")
     else:

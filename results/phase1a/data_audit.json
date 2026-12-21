@@ -1,0 +1,47 @@
+{
+ "tracks": {
+  "track1_tempo": {
+   "doc_id_duplicates": 0,
+   "docs": 1167159,
+   "empty_docs": 0,
+   "exact_duplicate_docs_within_domain": 8042,
+   "steps_with_parent_outside_split": 0,
+   "step_gold_not_in_query_gold": 0,
+   "guidance_id_mismatch": 0,
+   "qrels_disagree_with_gold_ids": 0,
+   "gold_missing_from_corpus": 0,
+   "qrels_steps_disagree_with_gold_ids": 0,
+   "group_ids_in_both_splits": 0,
+   "fold_groups_not_matching_train": 0,
+   "dev_gold": 1777,
+   "dev_gold_also_train_gold": 8,
+   "same_text_in_another_domain": 141289,
+   "query_text_in_both_splits": 0,
+   "query_text_repeated": 0
+  },
+  "track2_recor": {
+   "doc_id_duplicates": 0,
+   "docs": 507141,
+   "empty_docs": 0,
+   "exact_duplicate_docs_within_domain": 63000,
+   "turns": 2971,
+   "turns_with_privileged_reasoning_field": 2971,
+   "history_field_not_equal_to_previous_turns": 0,
+   "current_answer_inside_history": 0,
+   "qrels_disagree_with_gold_ids": 7,
+   "gold_missing_from_corpus": 7,
+   "group_ids_in_both_splits": 0,
+   "fold_groups_not_matching_train": 0,
+   "dev_gold": 741,
+   "dev_gold_also_train_gold": 1,
+   "same_text_in_another_domain": 34741,
+   "leaky_domains": 5,
+   "leaky_ids_marked_positive": 1295,
+   "leaky_marked_and_gold": 901,
+   "leaky_domain_gold": 904,
+   "query_text_in_both_splits": 0,
+   "query_text_repeated": 0
+  }
+ },
+ "manifest_seed": null
+}

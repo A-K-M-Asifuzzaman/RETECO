@@ -100,7 +100,7 @@ pyserini==2.4.0
 python-dateutil==2.9.0.post0
 python-dotenv==1.2.3
 python-multipart==0.0.32
-pytrec_eval==0.5
+pytrec_eval-terrier==0.5.11
 PyYAML==6.0.3
 referencing==0.37.0
 regex==2026.9.10

@@ -1,0 +1,5 @@
+1a_final nDCG@10 domain-macro=0.2439 topic-macro=0.2554  R@100=0.6322 MRR=0.3149
+   temporal: {'TP@10': 0.10929, 'TR@10': 0.08891, 'TC@10': 0.45787, 'nDCG|FC@10': 0.48989}
+1b_final nDCG@10 domain-macro=0.2738 topic-macro=0.2776 query-macro=0.2773  R@100=0.7564 MRR=0.2583
+2a_final nDCG@10 domain-macro=0.4853 topic-macro=0.5041  R@100=0.9097 MRR=0.5031
+   by turn: {'T1': 0.354, 'T2': 0.53714, 'T3': 0.55045, 'T4': 0.57018, 'T5+': 0.55169, 'n_T1': 496, 'n_T2': 496, 'n_T3': 496, 'n_T4': 290, 'n_T5+': 335}

@@ -1,0 +1,6 @@
+# First stage + zero-shot cross-encoder, fused by weighted RRF; weights selected by 5-fold grouped CV on TRAIN, see results/phase1a/final/*_final.json
+first_stage: configs/phase1a_first_stage.yaml
+reranker: {model: BAAI/bge-reranker-v2-m3, revision: 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e, depth: 100, max_len: 512, precision: fp16, training: none}
+reranker_query: {1a: query, 1b: step + query, 2a: turn + official conversation_history}
+hardware: Kaggle 2x Tesla T4; kernel asifzaman2743/reteco-p1a-rerank; measurements in results/phase1a/rerank/run_meta.json
+seed: none (inference only)

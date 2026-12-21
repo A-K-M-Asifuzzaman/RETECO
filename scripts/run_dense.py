@@ -14,6 +14,7 @@ ap.add_argument("--data", required=True); ap.add_argument("--model", required=Tr
 ap.add_argument("--emb", required=True, help="where corpus embedding shards go (outside git)")
 ap.add_argument("--device", default="cuda"); ap.add_argument("--domains", nargs="*"); ap.add_argument("--bs", type=int, default=128)
 ap.add_argument("--max_len", type=int, default=512)
+ap.add_argument("--deadline", type=float, default=0, help="unix time; stop cleanly before starting a domain after it")
 a = ap.parse_args()
 
 model = dense.load(a.model, a.device, a.max_len)
@@ -26,6 +27,8 @@ for track, views in VIEWS.items():
         od = f"{a.out}/{track}/{dom}"
         if os.path.exists(f"{od}/DONE"):
             continue
+        if a.deadline and time.time() > a.deadline:
+            print("deadline reached; stopping cleanly (resume in the next version)", flush=True); sys.exit(0)
         os.makedirs(od, exist_ok=True)
         ids, texts = D.corpus(a.data, track, dom)
         t0 = time.time()

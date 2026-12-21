@@ -8,14 +8,14 @@ ap.add_argument("--eval", required=True, help="eval_<split>.json from evaluate_r
 ap.add_argument("--config", required=True, help="YAML config file describing the run")
 ap.add_argument("--log", required=True); ap.add_argument("--model", default=""); ap.add_argument("--retriever", default="")
 ap.add_argument("--reranker", default=""); ap.add_argument("--training", default="none"); ap.add_argument("--seed", default="")
-ap.add_argument("--latency", default=""); ap.add_argument("--gpu_hours", default="0"); ap.add_argument("--notes", default="")
+ap.add_argument("--latency", default=""); ap.add_argument("--gpu_hours", default="0"); ap.add_argument("--notes", default=""); ap.add_argument("--commit", default="", help="commit that produced the run, if not HEAD")
 a = ap.parse_args()
 
 d = f"experiments/{a.id}"; os.makedirs(d, exist_ok=True)
 shutil.copy(a.config, f"{d}/config.yaml"); shutil.copy(a.log, f"{d}/run.log")
 m = json.load(open(a.eval))[a.sub]
 json.dump({"source_eval_file": a.eval, "subtrack": a.sub, **m}, open(f"{d}/metrics.json", "w"), indent=1)
-commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+commit = a.commit or subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 reg = "experiments/registry.csv"
 cols = ["experiment_id", "date", "git_commit", "track", "model", "retriever", "reranker", "training", "seed",
         "nDCG@10", "MRR", "Recall@10", "Recall@100", "latency", "GPU_hours", "notes"]

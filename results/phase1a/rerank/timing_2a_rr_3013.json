@@ -1,0 +1,72 @@
+{
+ "biology/train": {
+  "topics": 247,
+  "seconds": 547.0,
+  "ms_per_topic": 2214.4
+ },
+ "biology/dev": {
+  "topics": 115,
+  "seconds": 255.8,
+  "ms_per_topic": 2224.5
+ },
+ "drones/train": {
+  "topics": 104,
+  "seconds": 257.0,
+  "ms_per_topic": 2471.3
+ },
+ "drones/dev": {
+  "topics": 38,
+  "seconds": 91.5,
+  "ms_per_topic": 2406.6
+ },
+ "earth_science/train": {
+  "topics": 321,
+  "seconds": 782.5,
+  "ms_per_topic": 2437.8
+ },
+ "earth_science/dev": {
+  "topics": 133,
+  "seconds": 318.4,
+  "ms_per_topic": 2394.0
+ },
+ "law/train": {
+  "topics": 164,
+  "seconds": 414.2,
+  "ms_per_topic": 2525.5
+ },
+ "law/dev": {
+  "topics": 66,
+  "seconds": 165.7,
+  "ms_per_topic": 2510.9
+ },
+ "politics/train": {
+  "topics": 159,
+  "seconds": 409.5,
+  "ms_per_topic": 2575.5
+ },
+ "politics/dev": {
+  "topics": 54,
+  "seconds": 137.1,
+  "ms_per_topic": 2538.4
+ },
+ "psychology/train": {
+  "topics": 234,
+  "seconds": 540.1,
+  "ms_per_topic": 2308.3
+ },
+ "psychology/dev": {
+  "topics": 99,
+  "seconds": 228.9,
+  "ms_per_topic": 2312.6
+ },
+ "sustainable_living/train": {
+  "topics": 235,
+  "seconds": 517.9,
+  "ms_per_topic": 2203.8
+ },
+ "sustainable_living/dev": {
+  "topics": 84,
+  "seconds": 180.8,
+  "ms_per_topic": 2152.4
+ }
+}

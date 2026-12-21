@@ -1,0 +1,149 @@
+{
+ "args": {
+  "data": "data/reteco_v1.1",
+  "out": "results/phase1a/bge",
+  "retriever": "dense",
+  "views": [
+   "1a_clean",
+   "1a_plan",
+   "1a_mq",
+   "1b_clean",
+   "1b_stepfirst",
+   "1b_step",
+   "2a_hist"
+  ],
+  "splits": [
+   "dev"
+  ],
+  "official": false,
+  "index": "indexes/bm25",
+  "emb": "embeddings/bge-base-en-v1.5",
+  "model": "BAAI/bge-base-en-v1.5",
+  "device": "mps",
+  "domains": null,
+  "workers": 3
+ },
+ "wall_s": 206.5,
+ "domains": {
+  "track1_tempo/history": {
+   "docs": 200252,
+   "total_s": 73.0,
+   "peak_rss_gb": 2.5
+  },
+  "track1_tempo/hsm": {
+   "docs": 169552,
+   "total_s": 10.3,
+   "peak_rss_gb": 2.8
+  },
+  "track1_tempo/politics": {
+   "docs": 135207,
+   "total_s": 11.9,
+   "peak_rss_gb": 2.8
+  },
+  "track1_tempo/genealogy": {
+   "docs": 136101,
+   "total_s": 9.5,
+   "peak_rss_gb": 2.8
+  },
+  "track1_tempo/travel": {
+   "docs": 158771,
+   "total_s": 9.7,
+   "peak_rss_gb": 3.07
+  },
+  "track1_tempo/economics": {
+   "docs": 74692,
+   "total_s": 6.5,
+   "peak_rss_gb": 3.17
+  },
+  "track1_tempo/bitcoin": {
+   "docs": 76706,
+   "total_s": 8.9,
+   "peak_rss_gb": 3.17
+  },
+  "track1_tempo/monero": {
+   "docs": 53955,
+   "total_s": 4.7,
+   "peak_rss_gb": 3.17
+  },
+  "track1_tempo/cardano": {
+   "docs": 47509,
+   "total_s": 4.9,
+   "peak_rss_gb": 3.17
+  },
+  "track1_tempo/law": {
+   "docs": 36110,
+   "total_s": 3.6,
+   "peak_rss_gb": 3.17
+  },
+  "track1_tempo/workplace": {
+   "docs": 43584,
+   "total_s": 4.5,
+   "peak_rss_gb": 3.17
+  },
+  "track2_recor/earth_science": {
+   "docs": 121249,
+   "total_s": 5.1,
+   "peak_rss_gb": 3.17
+  },
+  "track1_tempo/quant": {
+   "docs": 25040,
+   "total_s": 2.7,
+   "peak_rss_gb": 3.17
+  },
+  "track1_tempo/iota": {
+   "docs": 9680,
+   "total_s": 0.9,
+   "peak_rss_gb": 3.17
+  },
+  "track2_recor/sustainable_living": {
+   "docs": 60792,
+   "total_s": 1.8,
+   "peak_rss_gb": 3.17
+  },
+  "track2_recor/medicalsciences": {
+   "docs": 23297,
+   "total_s": 1.2,
+   "peak_rss_gb": 3.17
+  },
+  "track2_recor/psychology": {
+   "docs": 52835,
+   "total_s": 3.8,
+   "peak_rss_gb": 3.17
+  },
+  "track2_recor/economics": {
+   "docs": 50220,
+   "total_s": 2.0,
+   "peak_rss_gb": 3.17
+  },
+  "track2_recor/biology": {
+   "docs": 57359,
+   "total_s": 2.3,
+   "peak_rss_gb": 3.17
+  },
+  "track2_recor/robotics": {
+   "docs": 61961,
+   "total_s": 3.7,
+   "peak_rss_gb": 3.17
+  },
+  "track2_recor/law": {
+   "docs": 20027,
+   "total_s": 1.6,
+   "peak_rss_gb": 3.17
+  },
+  "track2_recor/hardware": {
+   "docs": 26308,
+   "total_s": 1.5,
+   "peak_rss_gb": 3.17
+  },
+  "track2_recor/politics": {
+   "docs": 16712,
+   "total_s": 1.3,
+   "peak_rss_gb": 3.17
+  },
+  "track2_recor/drones": {
+   "docs": 16381,
+   "total_s": 1.1,
+   "peak_rss_gb": 3.17
+  }
+ }
+}

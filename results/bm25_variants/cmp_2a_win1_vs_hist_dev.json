@@ -1,0 +1,30 @@
+{
+ "a": "results/bm25_variants:2a_win1",
+ "b": "results/baselines_official:2a_hist",
+ "split": "dev",
+ "metric": "nDCG@10",
+ "domain": {
+  "delta": -0.03404689829597118,
+  "ci95": [
+   -0.045781640481453494,
+   -0.022220527925591736
+  ],
+  "p_randomization": 0.0001999600079984003,
+  "cohens_dz": -0.18969193255267644,
+  "n_topics": 858,
+  "n_clusters": 211,
+  "macro": "domain"
+ },
+ "topic": {
+  "delta": -0.035128746799786774,
+  "ci95": [
+   -0.04769789037049926,
+   -0.022724722075036605
+  ],
+  "p_randomization": 0.0001999600079984003,
+  "cohens_dz": -0.18969193255267644,
+  "n_topics": 858,
+  "n_clusters": 211,
+  "macro": "topic"
+ }
+}

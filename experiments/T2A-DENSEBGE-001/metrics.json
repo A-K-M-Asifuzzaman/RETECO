@@ -1,0 +1,55 @@
+{
+ "source_eval_file": "results/dense/bge-base-en-v1.5/eval_dev.json",
+ "subtrack": "2a",
+ "domain_macro": {
+  "MAP@10": 0.17781,
+  "MRR": 0.25255,
+  "P@10": 0.06184,
+  "R@10": 0.34098,
+  "R@100": 0.66115,
+  "R@20": 0.42792,
+  "R@5": 0.25537,
+  "nDCG@10": 0.23542,
+  "nDCG@100": 0.31473,
+  "nDCG@5": 0.20349
+ },
+ "topic_macro": {
+  "MAP@10": 0.18062,
+  "MRR": 0.24617,
+  "P@10": 0.05711,
+  "R@10": 0.33467,
+  "R@100": 0.64108,
+  "R@20": 0.41682,
+  "R@5": 0.25698,
+  "nDCG@10": 0.23324,
+  "nDCG@100": 0.3074,
+  "nDCG@5": 0.20476
+ },
+ "n_topics": 858,
+ "n_domains": 11,
+ "per_domain_nDCG@10": {
+  "biology": 0.24772,
+  "drones": 0.23217,
+  "earth_science": 0.24308,
+  "economics": 0.21672,
+  "hardware": 0.26046,
+  "law": 0.22605,
+  "medicalsciences": 0.24489,
+  "politics": 0.33829,
+  "psychology": 0.2432,
+  "robotics": 0.10125,
+  "sustainable_living": 0.23576
+ },
+ "by_turn_nDCG@10": {
+  "T1": 0.30455,
+  "T2": 0.22009,
+  "T3": 0.19529,
+  "T4": 0.22545,
+  "T5+": 0.2013,
+  "n_T1": 211,
+  "n_T2": 211,
+  "n_T3": 211,
+  "n_T4": 121,
+  "n_T5+": 104
+ }
+}

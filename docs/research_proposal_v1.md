@@ -38,6 +38,8 @@ Both benchmarks deliberately populated their corpora with **near-misses**: docum
    - routing and view gating on TEMPO (CIKM 2026), coverage selection (LANCER, GeoRAG), history-turn negatives (HAConvDR), distractor-aware conversational reranking (CLEAR) and synthetic near-miss negatives (ReasonIR, RTriever, CausalNeg) all exist;
    - **real, constraint-typed near-miss training with an explicit deployable constraint state, evaluated across temporal and conversational constraints, has not been studied.**
 
+6. **Much of the history gain comes from the answers.** In the BM25 variant study (dev, registered, task analysis §6.6), previous *questions* alone give +0.105 nDCG@10 on 2a, and previous *answers* add the other +0.150 (about 59% of the history gain). Those answers were composed from gold-passage facts. **Consequence for RQ6:** the privileged-information analysis covers `subquestion_reasoning` *and* the answer text in the history. Every Track 2 result is reported with the history in two forms: questions+answers (official input) and questions only (a robustness setting in case test histories differ).
+
 **Caveat:** items 2–4 come from BM25. **Decision gate DG-1 (§12) re-measures them for strong dense and reasoning retrievers before any training.**
 
 ## 3. Candidate architectures considered (the brief's "3 candidate methodologies")
@@ -310,6 +312,19 @@ RETECO v1.1 (`c21e10b…`), all 24 domains. Statistics are in the task analysis 
   - Proceed with TRACE-as-reranker if NMI@10 ≥ 0.5 and PR@100 ≥ 0.6.
   - If PR@100 < 0.6, move effort to first-stage recall first.
   - If NMI@10 < 0.3, drop the near-miss premise.
+- **DG-1 result (2026-09-27): PASSED.**
+  - **Setup:** first stage = RRF(BM25 variant, bge-base dense); train split; near-miss threshold calibrated per domain (proposal §6.3). Outputs in `results/diagnostics/dg1_*.json`.
+  - **Results:**
+
+    | Sub-track | NMI@10 (p99 / p99.9) | PR@100 | SC@10 | False positives |
+    |---|---|---:|---:|---:|
+    | 1a | 0.694 / 0.406 | 0.635 | 0.000 | 11,063 |
+    | 1b | 0.693 / 0.431 | 0.718 | 0.035 | 26,098 |
+    | 2a + history | 0.738 / 0.441 | 0.899 | 0.085 | 18,556 |
+    | 2a + previous questions | 0.689 / 0.380 | 0.854 | 0.060 | 18,987 |
+
+  - **Circularity check:** the near-miss measure was recomputed with an encoder *not* used for retrieval (Qwen3-Embedding-0.6B) on the 9 Track 1 domains where it was available. It gives 1a NMI 0.664 / 0.443, against 0.685 / 0.420 for bge on the same domains. The conclusion does not depend on the measuring encoder.
+  - **Consequence:** H1 holds at p99 (≥ 0.5) for all sub-tracks, and pool recall is ≥ 0.6. Proceed with TRACE-as-reranker. Sibling confusion is confirmed as minor (≤ 8.5%).
 - **DG-2 (after the pilot):** π_typed vs π_std must show Δ ≥ +1.0 nDCG@10 out-of-fold in at least one track, with a CI excluding 0. Otherwise, stop the method line and write up the analysis (fallback).
 - **DG-3 (before scaling):** 4B or LLM-listwise rerankers are only trained or used if the 0.6B results leave ≥ 3 points of gap to the best zero-shot LLM reranker.
 

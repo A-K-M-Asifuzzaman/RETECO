@@ -1,0 +1,23 @@
+{
+ "model_snapshot": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+ "track1_tempo/iota": {
+  "rows": 9680,
+  "docs": 9680,
+  "min_cos": 0.99976
+ },
+ "track1_tempo/history": {
+  "rows": 200252,
+  "docs": 200252,
+  "min_cos": 0.99956
+ },
+ "track2_recor/drones": {
+  "rows": 16381,
+  "docs": 16381,
+  "min_cos": 0.99976
+ },
+ "track2_recor/earth_science": {
+  "rows": 121249,
+  "docs": 121249,
+  "min_cos": 0.99977
+ }
+}

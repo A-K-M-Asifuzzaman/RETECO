@@ -1,0 +1,14 @@
+{
+ "a": "results/phase1a/first_stage/2a_fs.json",
+ "b": "results/phase1a/bm25:2a_hist",
+ "delta": 0.024605084842791437,
+ "ci95": [
+  0.010356081289161859,
+  0.03836604512898846
+ ],
+ "p_randomization": 0.005398920215956809,
+ "cohens_dz": 0.02407505914453993,
+ "n_topics": 2113,
+ "n_clusters": 496,
+ "macro": "domain"
+}

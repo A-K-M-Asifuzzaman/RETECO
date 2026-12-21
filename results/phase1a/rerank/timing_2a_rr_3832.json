@@ -1,0 +1,42 @@
+{
+ "economics/train": {
+  "topics": 196,
+  "seconds": 382.6,
+  "ms_per_topic": 1952.0
+ },
+ "economics/dev": {
+  "topics": 92,
+  "seconds": 186.0,
+  "ms_per_topic": 2021.5
+ },
+ "hardware/train": {
+  "topics": 130,
+  "seconds": 269.2,
+  "ms_per_topic": 2070.5
+ },
+ "hardware/dev": {
+  "topics": 58,
+  "seconds": 118.4,
+  "ms_per_topic": 2042.1
+ },
+ "medicalsciences/train": {
+  "topics": 139,
+  "seconds": 291.5,
+  "ms_per_topic": 2097.3
+ },
+ "medicalsciences/dev": {
+  "topics": 44,
+  "seconds": 89.5,
+  "ms_per_topic": 2034.7
+ },
+ "robotics/train": {
+  "topics": 184,
+  "seconds": 342.0,
+  "ms_per_topic": 1858.8
+ },
+ "robotics/dev": {
+  "topics": 75,
+  "seconds": 138.2,
+  "ms_per_topic": 1842.4
+ }
+}

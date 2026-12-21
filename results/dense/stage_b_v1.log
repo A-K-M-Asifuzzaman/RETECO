@@ -1,0 +1,74 @@
+[{"stream_name":"stderr","time":10.089623871,"data":"/usr/local/lib/python3.12/dist-packages/nbformat/__init__.py:96: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":10.089665558,"data":"  validate(nb)\n"}
+,{"stream_name":"stderr","time":11.460211831,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.46023532,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.460238786,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.460241763,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.232083136,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.23211478,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.232129313,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.232133288,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.011616406,"data":"code at /kaggle/input/datasets/asifzaman2743/reteco-code commit 5288372ec6bbccf78ad191751dcf592f415887a6\n"}
+,{"stream_name":"stdout","time":19.425073868,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 740.6/740.6 kB 10.3 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":19.627291325,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 740.6/740.6 kB 10.3 MB/s eta 0:00:00\n"}
+,{"stream_name":"stderr","time":35.080528882,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":35.080571216,"data":"\n"}
+,{"stream_name":"stderr","time":35.080577471,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":63.118714774,"data":"dataset verified (RETECO v1.1 @ c21e10b) in 28s\n"}
+,{"stream_name":"stdout","time":118.068110939,"data":"{'code_commit': '5288372ec6bbccf78ad191751dcf592f415887a6', 'data_revision': 'c21e10ba8aa60eaa201f60fc4604364469c5ec17', 'seed': 20270101, 'python': '3.12.13', 'torch': '2.10.0+cu128', 'cuda': '12.8', 'transformers': '5.0.0', 'sentence_transformers': '6.1.0', 'gpus': ['Tesla T4', 'Tesla T4'], 'ram_gb': 31.3}\n"}
+,{"stream_name":"stdout","time":8651.429827086,"data":"done track1_tempo bitcoin encode 504s\n"}
+,{"stream_name":"stdout","time":8651.429890659,"data":"done track1_tempo cardano encode 274s\n"}
+,{"stream_name":"stdout","time":8651.429898784,"data":"done track1_tempo economics encode 468s\n"}
+,{"stream_name":"stdout","time":8651.429904315,"data":"done track1_tempo genealogy encode 823s\n"}
+,{"stream_name":"stdout","time":8651.429909614,"data":"done track1_tempo history encode 1285s\n"}
+,{"stream_name":"stdout","time":8651.429914245,"data":"done track1_tempo hsm encode 1219s\n"}
+,{"stream_name":"stdout","time":8651.429918659,"data":"done track1_tempo iota encode 65s\n"}
+,{"stream_name":"stdout","time":8651.429923003,"data":"done track1_tempo law encode 190s\n"}
+,{"stream_name":"stdout","time":8651.429936361,"data":"done track1_tempo monero encode 334s\n"}
+,{"stream_name":"stdout","time":8651.429939937,"data":"done track1_tempo politics encode 776s\n"}
+,{"stream_name":"stdout","time":8651.429943394,"data":"done track1_tempo quant encode 154s\n"}
+,{"stream_name":"stdout","time":8651.429946813,"data":"done track1_tempo travel encode 844s\n"}
+,{"stream_name":"stdout","time":8651.429950171,"data":"done track1_tempo workplace encode 222s\n"}
+,{"stream_name":"stdout","time":8651.429953479,"data":"done track2_recor biology encode 88s\n"}
+,{"stream_name":"stdout","time":8651.429956826,"data":"done track2_recor drones encode 60s\n"}
+,{"stream_name":"stdout","time":8651.429960146,"data":"done track2_recor earth_science encode 312s\n"}
+,{"stream_name":"stdout","time":8651.429963566,"data":"done track2_recor economics encode 106s\n"}
+,{"stream_name":"stdout","time":8651.429971557,"data":"done track2_recor hardware encode 97s\n"}
+,{"stream_name":"stdout","time":8651.429974551,"data":"done track2_recor law encode 86s\n"}
+,{"stream_name":"stdout","time":8651.429989596,"data":"done track2_recor medicalsciences encode 108s\n"}
+,{"stream_name":"stdout","time":8651.429993701,"data":"done track2_recor politics encode 82s\n"}
+,{"stream_name":"stdout","time":8651.42999779,"data":"done track2_recor psychology encode 106s\n"}
+,{"stream_name":"stdout","time":8651.430001666,"data":"done track2_recor robotics encode 101s\n"}
+,{"stream_name":"stdout","time":8651.430005634,"data":"done track2_recor sustainable_living encode 126s\n"}
+,{"stream_name":"stdout","time":8651.430009386,"data":"\n"}
+,{"stream_name":"stdout","time":8651.430012629,"data":"param=encoder.layer.11.attention.self.query.weight]\n"}
+,{"stream_name":"stdout","time":8651.430016106,"data":"Loading weights:  95%|█████████▌| 190/199 [00:00\u003c00:00, 974.19it/s, Materializing param=encoder.layer.11.attention.self.value.bias]  \n"}
+,{"stream_name":"stdout","time":8651.430020591,"data":"Loading weights:  95%|█████████▌| 190/199 [00:00\u003c00:00, 974.19it/s, Materializing param=encoder.layer.11.attention.self.value.bias]\n"}
+,{"stream_name":"stdout","time":8651.430024406,"data":"Loading weights:  96%|█████████▌| 191/199 [00:00\u003c00:00, 974.19it/s, Materializing param=encoder.layer.11.attention.self.value.weight]\n"}
+,{"stream_name":"stdout","time":8651.430028251,"data":"Loading weights:  96%|█████████▌| 191/199 [00:00\u003c00:00, 974.19it/s, Materializing param=encoder.layer.11.attention.self.value.weight]\n"}
+,{"stream_name":"stdout","time":8651.430032123,"data":"Loading weights:  96%|█████████▋| 192/199 [00:00\u003c00:00, 974.19it/s, Materializing param=encoder.layer.11.intermediate.dense.bias]    \n"}
+,{"stream_name":"stdout","time":8651.430036127,"data":"Loading weights:  96%|█████████▋| 192/199 [00:00\u003c00:00, 974.19it/s, Materializing param=encoder.layer.11.intermediate.dense.bias]\n"}
+,{"stream_name":"stdout","time":8651.430041149,"data":"Loading weights:  97%|█████████▋| 193/199 [00:00\u003c00:00, 974.19it/s, Materializing param=encoder.layer.11.intermediate.dense.weight]\n"}
+,{"stream_name":"stdout","time":8651.430044991,"data":"Loading weights:  97%|█████████▋| 193/199 [00:00\u003c00:00, 974.19it/s, Materializing param=encoder.layer.11.intermediate.dense.weight]\n"}
+,{"stream_name":"stdout","time":8651.430048924,"data":"Loading weights:  97%|█████████▋| 194/199 [00:00\u003c00:00, 974.19it/s, Materializing param=encoder.layer.11.output.LayerNorm.bias]    \n"}
+,{"stream_name":"stdout","time":8651.430053073,"data":"Loading weights:  97%|█████████▋| 194/199 [00:00\u003c00:00, 974.19it/s, Materializing param=encoder.layer.11.output.LayerNorm.bias]\n"}
+,{"stream_name":"stdout","time":8651.430060556,"data":"Loading weights:  98%|█████████▊| 195/199 [00:00\u003c00:00, 974.19it/s, Materializing param=encoder.layer.11.output.LayerNorm.weight]\n"}
+,{"stream_name":"stdout","time":8651.430069384,"data":"Loading weights:  98%|█████████▊| 195/199 [00:00\u003c00:00, 974.19it/s, Materializing param=encoder.layer.11.output.LayerNorm.weight]\n"}
+,{"stream_name":"stdout","time":8651.430072215,"data":"Loading weights:  98%|█████████▊| 196/199 [00:00\u003c00:00, 974.19it/s, Materializing param=encoder.layer.11.output.dense.bias]      \n"}
+,{"stream_name":"stdout","time":8651.430087768,"data":"Loading weights:  98%|█████████▊| 196/199 [00:00\u003c00:00, 974.19it/s, Materializing param=encoder.layer.11.output.dense.bias]\n"}
+,{"stream_name":"stdout","time":8651.430098249,"data":"Loading weights:  99%|█████████▉| 197/199 [00:00\u003c00:00, 974.19it/s, Materializing param=encoder.layer.11.output.dense.weight]\n"}
+,{"stream_name":"stdout","time":8651.430103074,"data":"Loading weights:  99%|█████████▉| 197/199 [00:00\u003c00:00, 974.19it/s, Materializing param=encoder.layer.11.output.dense.weight]\n"}
+,{"stream_name":"stdout","time":8651.430106914,"data":"Loading weights:  99%|█████████▉| 198/199 [00:00\u003c00:00, 974.19it/s, Materializing param=pooler.dense.bias]                   \n"}
+,{"stream_name":"stdout","time":8651.430110723,"data":"Loading weights:  99%|█████████▉| 198/199 [00:00\u003c00:00, 974.19it/s, Materializing param=pooler.dense.bias]\n"}
+,{"stream_name":"stdout","time":8651.430114547,"data":"Loading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 974.19it/s, Materializing param=pooler.dense.weight]\n"}
+,{"stream_name":"stdout","time":8651.430118319,"data":"Loading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 974.19it/s, Materializing param=pooler.dense.weight]\n"}
+,{"stream_name":"stdout","time":8651.430122051,"data":"Loading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 971.61it/s, Materializing param=pooler.dense.weight]\n"}
+,{"stream_name":"stdout","time":8651.430126251,"data":"BertModel LOAD REPORT from: BAAI/bge-base-en-v1.5\n"}
+,{"stream_name":"stdout","time":8651.430129669,"data":"Key                     | Status     |  | \n"}
+,{"stream_name":"stdout","time":8651.430133035,"data":"------------------------+------------+--+-\n"}
+,{"stream_name":"stdout","time":8651.430136814,"data":"embeddings.position_ids | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":8651.430140541,"data":"\n"}
+,{"stream_name":"stdout","time":8651.430144238,"data":"Notes:\n"}
+,{"stream_name":"stdout","time":8651.430147851,"data":"- UNEXPECTED\t:can be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stdout","time":8651.430152166,"data":"\n"}
+]

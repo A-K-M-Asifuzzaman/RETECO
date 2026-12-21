@@ -1,0 +1,11 @@
+# Stage B v1 kernel (reteco-stage-b-dense, cancelled at 12h AFTER bge finished; outputs recovered)
+dataset_revision: c21e10ba8aa60eaa201f60fc4604364469c5ec17
+model: BAAI/bge-base-en-v1.5
+precision: fp32 (fp16 kwarg was ignored in this run -> fixed in v2)
+max_len: 512
+query_prefix: "Represent this sentence for searching relevant passages: "
+search: exact inner product, normalized embeddings, top-1000
+views: {1a: cleaned query, 1b: "clean query + Step", 2a: turn, 2a_hist: turn+history, 2a_histq: turn+previous questions}
+hardware: Kaggle Tesla T4 (x2 available, 1 used), 31.3 GB RAM
+software: {python: 3.12.13, torch: 2.10.0+cu128, transformers: 5.0.0, sentence_transformers: 6.1.0}
+wall_s_encode_and_retrieve: 8533

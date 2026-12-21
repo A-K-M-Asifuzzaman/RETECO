@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7797.49it/s]
+[dense] BAAI/bge-base-en-v1.5 dtype=torch.float32 device=mps:0
+track1_tempo politics {'docs': 135207, 'total_s': 1.0, 'peak_rss_gb': 1.46}
+track1_tempo economics {'docs': 74692, 'total_s': 0.5, 'peak_rss_gb': 1.46}
+track1_tempo law {'docs': 36110, 'total_s': 0.2, 'peak_rss_gb': 1.46}
+track2_recor earth_science {'docs': 121249, 'total_s': 6.8, 'peak_rss_gb': 1.54}
+track2_recor sustainable_living {'docs': 60792, 'total_s': 3.9, 'peak_rss_gb': 1.62}
+track2_recor medicalsciences {'docs': 23297, 'total_s': 2.8, 'peak_rss_gb': 1.63}
+track2_recor psychology {'docs': 52835, 'total_s': 3.7, 'peak_rss_gb': 1.64}
+track2_recor economics {'docs': 50220, 'total_s': 3.2, 'peak_rss_gb': 1.65}
+track2_recor biology {'docs': 57359, 'total_s': 4.1, 'peak_rss_gb': 1.66}
+track2_recor robotics {'docs': 61961, 'total_s': 3.2, 'peak_rss_gb': 1.76}
+track2_recor law {'docs': 20027, 'total_s': 3.1, 'peak_rss_gb': 1.76}
+track2_recor hardware {'docs': 26308, 'total_s': 2.6, 'peak_rss_gb': 1.78}
+track2_recor politics {'docs': 16712, 'total_s': 3.2, 'peak_rss_gb': 1.79}
+track2_recor drones {'docs': 16381, 'total_s': 1.9, 'peak_rss_gb': 1.8}
+wall 58.4 max worker RSS GB 1.8

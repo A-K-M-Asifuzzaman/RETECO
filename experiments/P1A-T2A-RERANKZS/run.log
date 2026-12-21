@@ -1,0 +1,42 @@
+{
+ "model": "BAAI/bge-reranker-v2-m3",
+ "model_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+ "code_commit": "c9b7f5a1e0cf559ff381ead583c73b32ea98676f",
+ "data_revision": "c21e10ba8aa60eaa201f60fc4604364469c5ec17",
+ "python": "3.13.16",
+ "torch": "2.11.0+cu130",
+ "transformers": "5.20.2",
+ "sentence_transformers": "6.1.0",
+ "k": 100,
+ "max_len": 512,
+ "precision": "fp16",
+ "specs": [
+  [
+   "1a",
+   "1a_fs",
+   "query"
+  ],
+  [
+   "1b",
+   "1b_fs",
+   "step_first"
+  ],
+  [
+   "2a",
+   "2a_fs",
+   "history"
+  ]
+ ],
+ "gpus": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "setup_s": 132,
+ "rerank_wall_s": 10809,
+ "total_wall_s": 10940,
+ "peak_gpu_mem_mib": [
+  2809,
+  2809
+ ],
+ "failed": []
+}

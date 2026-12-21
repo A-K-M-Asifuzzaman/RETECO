@@ -207,6 +207,20 @@ All are reproducible via `scripts/sibling_stats.py`, `scripts/pool_oracle.py` an
    - With history, **70% come from the conversation's own purpose-built hard-negative pool**: documents mined by GPT-4o-generated "topically related but unhelpful" queries.
    - Better query formulation therefore turns topical errors into *near-miss* errors. This is the empirical motivation for the proposal (`docs/research_proposal_v1.md`).
 
+6. **BM25 query-variant study (dev; variants fixed a priori).** Scripts: `scripts/run_bm25_variants.py`; paired tests from `scripts/compare_runs.py` (clustered stratified bootstrap, 5,000 resamples). Registered as `T1A-BM25CLEAN-001`, `T1B-BM25CLEAN-001`, `T1B-BM25STEP-001`, `T2A-BM25HISTQ-001`, `T2A-BM25WIN1-001`.
+
+   | Variant | nDCG@10 (domain-macro) | Δ vs reference [95% CI], p |
+   |---|---:|---|
+   | 1a HTML-stripped query | 0.1249 | vs official 1a: +0.0102 [0.0034, 0.0176], p=0.001 |
+   | 1b clean query + step | 0.1235 | vs official 1b: +0.0059 [0.0003, 0.0127], p=0.19 (topic-macro +0.0130, p<0.001) |
+   | 1b step only | 0.1287 | vs 1b clean: +0.0052 [−0.043, 0.039], p=0.81 |
+   | 2a turn + previous **questions** only | 0.2877 | vs turn only: +0.1050 [0.082, 0.128]; vs full history: −0.1502 [−0.175, −0.127] |
+   | 2a turn + last Q/A only | 0.4038 | vs full history: −0.0340 [−0.046, −0.022] |
+
+   **Reading:**
+   - **Previous answers account for about 59%** (+0.150 of +0.255) of BM25's history gain on dev. The previous *answers* in `conversation_history` were composed from verified facts of the gold passages, and 86% of a turn's gold is shared with other turns (§6.2). The answer text is therefore close to a description of the conversation's evidence pool. It is a legitimate test-time input only if the hidden test ships the history with answers (open question §10.1). A system should report results with and without answers.
+   - **Temporal query cleaning** gives a small but significant gain.
+
 ---
 
 ## 7. Known dataset issues and integrity risks (to report privately to the organizers)

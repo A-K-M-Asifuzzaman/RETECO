@@ -1,0 +1,62 @@
+{
+ "1a bge:1a_plan - bge:1a_clean, folds 0-1": {
+  "half_width": 0.0166,
+  "n_topics": 489,
+  "n_clusters": 489
+ },
+ "1a bge:1a_plan - bge:1a_clean, all folds": {
+  "half_width": 0.0094,
+  "n_topics": 1211,
+  "n_clusters": 1211
+ },
+ "1a first_stage:1a_fs - bge:1a_clean, folds 0-1": {
+  "half_width": 0.0147,
+  "n_topics": 489,
+  "n_clusters": 489
+ },
+ "1a first_stage:1a_fs - bge:1a_clean, all folds": {
+  "half_width": 0.0096,
+  "n_topics": 1211,
+  "n_clusters": 1211
+ },
+ "1b bge:1b_stepfirst - bge:1b_clean, folds 0-1": {
+  "half_width": 0.0109,
+  "n_topics": 1132,
+  "n_clusters": 463
+ },
+ "1b bge:1b_stepfirst - bge:1b_clean, all folds": {
+  "half_width": 0.0079,
+  "n_topics": 2762,
+  "n_clusters": 1121
+ },
+ "1b first_stage:1b_fs - bge:1b_clean, folds 0-1": {
+  "half_width": 0.0224,
+  "n_topics": 1132,
+  "n_clusters": 463
+ },
+ "1b first_stage:1b_fs - bge:1b_clean, all folds": {
+  "half_width": 0.0175,
+  "n_topics": 2762,
+  "n_clusters": 1121
+ },
+ "2a first_stage:2a_fs - bm25:2a_hist, folds 0-1": {
+  "half_width": 0.0214,
+  "n_topics": 883,
+  "n_clusters": 204
+ },
+ "2a first_stage:2a_fs - bm25:2a_hist, all folds": {
+  "half_width": 0.0144,
+  "n_topics": 2113,
+  "n_clusters": 496
+ },
+ "2a bge:2a_hist - bm25:2a_hist, folds 0-1": {
+  "half_width": 0.0314,
+  "n_topics": 883,
+  "n_clusters": 204
+ },
+ "2a bge:2a_hist - bm25:2a_hist, all folds": {
+  "half_width": 0.0203,
+  "n_topics": 2113,
+  "n_clusters": 496
+ }
+}

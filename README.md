@@ -3,11 +3,12 @@
 Research codebase for **reasoning-oriented retrieval under temporal and conversational constraints** on the
 [RETECO](https://datascienceuibk.github.io/RETECO/) benchmark (TEMPO + RECOR, 24 domains, data v1.1).
 
-> **Status (2026-09-27): research and decision-gate phase.**
-> - Done: the official baseline is reproduced exactly, diagnostics are complete, and the proposal is written.
-> - Next: dense baselines and gate DG-1.
+> **Status (21 December 2026): Phase 1A complete, at its decision gate.**
+> - The official BM25 baseline was reproduced exactly from raw data.
+> - Hybrid retrieval with a zero-shot reranker more than doubles dev nDCG@10 on Track 1; Track 2 is not improved.
+> - The diagnostics withdraw gate DG-1 and drop temporal typing from TRACE.
 >
-> No TRACE model has been trained yet. **The only results reported below are measured and registered ones.**
+> Start with [`RESEARCH_EXECUTION_STATUS.md`](RESEARCH_EXECUTION_STATUS.md) and [`docs/phase1a/`](docs/phase1a/). No TRACE model has been trained.
 
 ## Research question
 In RETECO a passage is relevant only if it is on topic **and** satisfies a latent constraint: the required time period (Track 1) or the current conversational need (Track 2). Our train-split diagnostics show two things:
@@ -61,8 +62,13 @@ The evaluator reports official `pytrec_eval` nDCG@10 under three aggregations (d
 | Experiment | 1a | 1b | 2a (turn) | 2a (+history) |
 |---|---:|---:|---:|---:|
 | Official BM25, reproduced (`T*-BM25-001`) | 0.1147 | 0.1177 | 0.1827 | 0.4379 |
+| Hybrid BM25 + BGE, weights by train CV (`P1A-T*-HYBRID`) | 0.2745 | 0.3051 | — | 0.4228 |
+| Hybrid + zero-shot bge-reranker-v2-m3 (`P1A-T*-FINAL`) | 0.2937 | 0.3067 | — | 0.4228 |
+| BM25, HTML-stripped queries (`T1A/T1B-BM25CLEAN-001`) | 0.1249 | 0.1235 | — | — |
+| BM25, turn + previous questions only (`T2A-BM25HISTQ-001`) | — | — | — | 0.2877 |
+| BM25, turn + last Q/A only (`T2A-BM25WIN1-001`) | — | — | — | 0.4038 |
 
-These match the published starter-kit numbers exactly. Further rows are added only from `experiments/registry.csv`.
+The official rows match the published starter-kit numbers exactly. Significance tests for the variants are in `docs/reteco_task_analysis.md` §6.6. Further rows are added only from `experiments/registry.csv`.
 
 ## Integrity policy
 - Document IDs never enter model inputs; this is enforced by `tests/test_no_docid_leak.py`, because Track 2 IDs encode labels.
