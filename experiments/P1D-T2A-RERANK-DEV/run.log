@@ -1,0 +1,39 @@
+[{"stream_name":"stderr","time":6.165064027,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.165101491,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.990679899,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.990705883,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.990711073,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.9907146529999995,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.546689025,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.546716497,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.546721291,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.54672501,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":29.946725853,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":29.946752797,"data":"\n"}
+,{"stream_name":"stderr","time":29.946757808,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":61.490096362,"data":"dataset, model and candidates verified; code a89ebe26f778ec0fa3e698cb452a02b13bb33e8d\n"}
+,{"stream_name":"stdout","time":433.308256115,"data":"[gpu0] earth_science {'topics': 133, 'pairs': 13300, 'seconds': 106.9}\n"}
+,{"stream_name":"stdout","time":433.308309797,"data":"economics {'topics': 92, 'pairs': 9200, 'seconds': 77.9}\n"}
+,{"stream_name":"stdout","time":433.308315792,"data":"robotics {'topics': 75, 'pairs': 7500, 'seconds': 58.4}\n"}
+,{"stream_name":"stdout","time":433.308320283,"data":"hardware {'topics': 58, 'pairs': 5800, 'seconds': 48.1}\n"}
+,{"stream_name":"stdout","time":433.308324499,"data":"politics {'topics': 54, 'pairs': 5400, 'seconds': 46.3}\n"}
+,{"stream_name":"stdout","time":433.308330805,"data":"{\"model_dir\": \"/kaggle/input/notebooks/asifzaman2743/reteco-p1d-train/p1b/final_A_all/model\", \"split\": \"dev\", \"domains\": [\"earth_science\", \"economics\", \"robotics\", \"hardware\", \"politics\"], \"k\": 100, \"rrf_k\": 60, \"max_len\": 512, \"q_max\": 64, \"p_min\": 256, \"torch\": \"2.11.0+cu130\", \"transformers\": \"5.17.0\", \"device\": \"Tesla T4\", \"topics\": 412, \"wall_s\": 337.6, \"s_per_topic\": 0.819, \"peak_mem_mib\": 1827}\n"}
+,{"stream_name":"stdout","time":433.308346477,"data":" \n"}
+,{"stream_name":"stdout","time":488.249635512,"data":"[gpu1] biology {'topics': 115, 'pairs': 11500, 'seconds': 86.1}\n"}
+,{"stream_name":"stdout","time":488.24967184,"data":"psychology {'topics': 99, 'pairs': 9900, 'seconds': 94.7}\n"}
+,{"stream_name":"stdout","time":488.249679161,"data":"sustainable_living {'topics': 84, 'pairs': 8400, 'seconds': 73.2}\n"}
+,{"stream_name":"stdout","time":488.249684574,"data":"law {'topics': 66, 'pairs': 6600, 'seconds': 63.6}\n"}
+,{"stream_name":"stdout","time":488.249700321,"data":"medicalsciences {'topics': 44, 'pairs': 4400, 'seconds': 41.5}\n"}
+,{"stream_name":"stdout","time":488.249704401,"data":"drones {'topics': 38, 'pairs': 3800, 'seconds': 35.6}\n"}
+,{"stream_name":"stdout","time":488.249708352,"data":"{\"model_dir\": \"/kaggle/input/notebooks/asifzaman2743/reteco-p1d-train/p1b/final_A_all/model\", \"split\": \"dev\", \"domains\": [\"biology\", \"psychology\", \"sustainable_living\", \"law\", \"medicalsciences\", \"drones\"], \"k\": 100, \"rrf_k\": 60, \"max_len\": 512, \"q_max\": 64, \"p_min\": 256, \"torch\": \"2.11.0+cu130\", \"transformers\": \"5.17.0\", \"device\": \"Tesla T4\", \"topics\": 446, \"wall_s\": 394.6, \"s_per_topic\": 0.885, \"peak_mem_mib\": 1833}\n"}
+,{"stream_name":"stdout","time":488.249722555,"data":" \n"}
+,{"stream_name":"stdout","time":488.250507112,"data":"{'code_commit': 'a89ebe26f778ec0fa3e698cb452a02b13bb33e8d', 'model_sha256': '95945928be2db51f145b10e144758a21b893fc23755f05cd2d03b5405343141c', 'split': [['earth_science', 'economics', 'robotics', 'hardware', 'politics'], ['biology', 'psychology', 'sustainable_living', 'law', 'medicalsciences', 'drones']], 'score_wall_s': 427, 'total_wall_s': 480, 'peak_gpu_mem_mib': [2231, 2341], 'failed': []}\n"}
+,{"stream_name":"stderr","time":490.686374297,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":490.686416556,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":490.817387501,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":490.817422066,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":491.527181194,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":491.601435773,"data":"[NbConvertApp] Writing 42231 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":494.123033086,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":494.610417179,"data":"[NbConvertApp] Writing 323442 bytes to __results__.html\n"}
+]

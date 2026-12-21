@@ -1,0 +1,29 @@
+% RETECO Track 2a system E. Build: tectonic architecture.tex  (standalone; included by the paper and the slides)
+\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize, node distance=5mm and 7mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt, fill=#1},
+  box/.default=white, arr/.style={-{Latex[length=2mm]}, thick}]
+\node[box=gray!10, text width=31mm] (in) {Turn question\\+ official\\{\scriptsize\texttt{conversation\_history}}};
+\node[box=blue!8, right=10mm of in, yshift=11mm, text width=24mm] (bm) {BM25 (Pyserini)\\turn + history};
+\node[box=blue!8, below=2mm of bm, text width=24mm] (dh) {bge-base-en-v1.5\\turn + history};
+\node[box=blue!8, below=2mm of dh, text width=24mm] (dt) {bge-base-en-v1.5\\turn only};
+\node[box=blue!18, right=8mm of dh, text width=24mm] (fs) {Weighted RRF\\{[}1, 1, 0.25{]}, $k{=}60$\\\textbf{B: first stage}};
+\node[box=orange!15, right=8mm of fs, yshift=9mm, text width=27mm] (rr) {bge-reranker-base\\fine-tuned (arm A,\\listwise CE), top 100\\512 tok, recent history first};
+\node[box=green!15, right=8mm of fs, yshift=-14mm, text width=27mm, minimum height=7mm] (pass) {first-stage list\\(depth 1000)};
+\node[box=green!25, right=8mm of rr, yshift=-11mm, text width=25mm] (rrf) {Equal-weight RRF\\$k{=}60$\\\textbf{E: final run}};
+\draw[arr] (in.east) -- ++(4mm,0) |- (bm.west);
+\draw[arr] (in.east) -- ++(4mm,0) |- (dh.west);
+\draw[arr] (in.east) -- ++(4mm,0) |- (dt.west);
+\draw[arr] (bm.east) -- (fs.north west);
+\draw[arr] (dh.east) -- (fs.west);
+\draw[arr] (dt.east) -- (fs.south west);
+\draw[arr] (fs.east) -- (rr.west);
+\draw[arr] (fs.east) -- (pass.west);
+\draw[arr] (rr.east) -- (rrf.north west);
+\draw[arr] (pass.east) -- (rrf.south west);
+\node[font=\sffamily\scriptsize, text=gray, below=1mm of dt, align=left] {Weights fit by grouped 5-fold CV on train (Phase 1A); reranker trained on all 2,113 train topics (Phase 1D).\\Document IDs never reach a model; only text is encoded.};
+\end{tikzpicture}
+\end{document}
