@@ -1,0 +1,34 @@
+[
+ {
+  "unit": "final_A_all",
+  "args": [
+   "--arm",
+   "A",
+   "--fold",
+   "-1",
+   "--model",
+   "BAAI/bge-reranker-base",
+   "--revision",
+   "2cfc18c9415c912f9d8155881c133215df768a70",
+   "--lr",
+   "2e-5",
+   "--micro",
+   "2",
+   "--epochs",
+   "2",
+   "--bs",
+   "8",
+   "--max_len",
+   "512",
+   "--q_max",
+   "64",
+   "--p_min",
+   "256",
+   "--k",
+   "100",
+   "--seed",
+   "20270101",
+   "--save_model"
+  ]
+ }
+]

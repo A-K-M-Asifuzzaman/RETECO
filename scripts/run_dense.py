@@ -13,7 +13,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--data", required=True); ap.add_argument("--model", required=True); ap.add_argument("--out", required=True)
 ap.add_argument("--emb", required=True, help="where corpus embedding shards go (outside git)")
 ap.add_argument("--device", default="cuda"); ap.add_argument("--domains", nargs="*"); ap.add_argument("--bs", type=int, default=128)
-ap.add_argument("--max_len", type=int, default=512)
+ap.add_argument("--max_len", type=int, default=512); ap.add_argument("--splits", nargs="+", default=["train", "dev"])
 ap.add_argument("--deadline", type=float, default=0, help="unix time; stop cleanly before starting a domain after it")
 a = ap.parse_args()
 
@@ -34,7 +34,7 @@ for track, views in VIEWS.items():
         t0 = time.time()
         emb = dense.encode_corpus(model, a.model, texts, f"{a.emb}/{tag}/{track}/{dom}", bs=a.bs)
         t_enc = time.time() - t0
-        for split in ("train", "dev"):
+        for split in a.splits:
             for view, (mode, steps) in views.items():
                 topics = D.track1(a.data, dom, split, steps=steps) if track == "track1_tempo" else D.track2(a.data, dom, split)
                 t1 = time.time()

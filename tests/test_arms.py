@@ -48,3 +48,11 @@ for d in os.listdir(f"{R}/{TR}"):
 rep["old_vs_new_QH_jaccard_mean"] = round(float(np.mean(jac)), 3); rep["old_vs_new_topics"] = len(jac)
 json.dump(rep, open(f"{N}/validation.json", "w"), indent=1)
 print(json.dumps(rep)[:1500]); print("ok arms")
+# final-model selection: every train topic, no dev topic, valid arm-A negatives
+rows = [json.loads(l) for l in open(f"{N}/arms_2a_all.jsonl")]
+keys = {(r["domain"], r["tid"]) for r in rows}
+assert keys == set(train) and not keys & dev, "final selection must cover exactly the train topics"
+for r in rows:
+    g = train[(r["domain"], r["tid"])].gold
+    assert r["pos"] in g and len(set(r["A"])) == 7 and not set(r["A"]) & g and set(r["A"]) <= corpus[r["domain"]]
+print("ok arms_all", len(rows), "groups")
