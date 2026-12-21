@@ -123,11 +123,11 @@ def validate(a, judges):
 def breakdown(a, judges):
     def turn_bucket(tid):  # same buckets as reteco.evaluation.turn_bucket (T1..T4, T5+)
         n = int(tid.rsplit("_turn_", 1)[1]); return "T5+" if n >= 5 else f"T{n}"
-    from reteco.gen import evidence_words, load_turns
+    from reteco.gen import evidence_tokens, load_turns
     ev = {}
     for d in sorted(os.listdir(f"{a.data}/track2_recor")):
         for t in load_turns(a.data, d, "train"):
-            ev[(t.domain, t.tid)] = evidence_words(t)
+            ev[(t.domain, t.tid)] = evidence_tokens(t)
     out = {}
     for s in a.systems:
         out[s] = {}
@@ -143,7 +143,7 @@ def breakdown(a, judges):
             name = f"{jn}:{q}" if jn else q
             out[s][name] = {g: {str(b): round(sum(v[k] for k in v if f(k) == b) / sum(1 for k in v if f(k) == b), 4)
                                 for b in sorted({f(k) for k in v})} for g, f in groups.items()}
-            out[s][name]["evidence_decile_min_words"] = {str(i): ev[c] for i, c in enumerate(cut)}
+            out[s][name]["evidence_decile_min_tokens"] = {str(i): ev[c] for i, c in enumerate(cut)}
     return out
 
 

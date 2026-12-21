@@ -45,7 +45,7 @@ def main():
     pick = sorted(turns, key=lambda t: (t.turn_id, t.tid))  # deterministic mix: first turns and later turns
     pick = pick[::max(1, len(pick) // 16)][:16]
     os.makedirs(a.out, exist_ok=True)
-    mp = f"{a.out}/probe_messages.json"; json.dump([prompt(t, "P0", 20000) for t in pick], open(mp, "w"))
+    mp = f"{a.out}/probe_messages.json"; json.dump([prompt(t, "P0", 24000) for t in pick], open(mp, "w"))
     json.dump([{"tid": t.tid, "domain": t.domain, "turn_id": t.turn_id} for t in pick], open(f"{a.out}/probe_turns.json", "w"))
     import vllm, torch
     env = {"vllm": vllm.__version__, "torch": torch.__version__, "cuda": torch.version.cuda,

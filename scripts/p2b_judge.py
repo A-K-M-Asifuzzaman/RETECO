@@ -9,13 +9,24 @@ from reteco.gen import attach, load_turns, read_answers  # noqa: E402
 from reteco.judge import DIMENSIONS, judge_messages  # noqa: E402
 
 
-def resolve(p: str) -> str:
-    """Kaggle mounts earlier notebooks' outputs under /kaggle/input; accept a glob or a path relative to it."""
+def resolve(p: str) -> str | None:
+    """Kaggle mounts earlier notebooks' outputs under /kaggle/input; accept a glob or a path relative to it.
+    Returns None when absent (a candidate that failed to run), and callers skip it with a message."""
     if os.path.exists(p):
         return p
     hits = sorted(glob.glob(p, recursive=True)) or sorted(glob.glob(f"/kaggle/input/**/{p}", recursive=True))
-    assert hits, f"not found: {p}"
-    return hits[0]
+    return hits[0] if hits else None
+
+
+def load_systems(specs: list[str]) -> dict:
+    out = {}
+    for s in specs:
+        name, path = s.split("=", 1); r = resolve(path)
+        if r is None:
+            print(f"skip {name}: no answers at {path}", flush=True)
+        else:
+            out[name] = read_answers(r)
+    return out
 
 
 def main():
@@ -23,16 +34,17 @@ def main():
     ap.add_argument("--data", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--judge", required=True); ap.add_argument("--tp", type=int, default=2)
     ap.add_argument("--systems", nargs="+", required=True); ap.add_argument("--evidence", nargs="*", default=[])
-    ap.add_argument("--split", default="train"); ap.add_argument("--max_model_len", type=int, default=24576)
+    ap.add_argument("--split", default="train"); ap.add_argument("--max_model_len", type=int, default=32768)
+    ap.add_argument("--passage_tokens", type=int, default=24000, help="evidence budget shown to the judge (lower for short-context judges)")
     a = ap.parse_args()
-    systems = {s.split("=", 1)[0]: read_answers(resolve(s.split("=", 1)[1])) for s in a.systems}
+    systems = load_systems(a.systems)
     evid = {s.split("=", 1)[0]: json.load(open(resolve(s.split("=", 1)[1]))) for s in a.evidence}
     need = {k for v in systems.values() for k in v}
     turns = {(t.domain, t.tid): t for d in sorted({d for d, _ in need}) for t in load_turns(a.data, d, a.split) if (t.domain, t.tid) in need}
     import vllm
     from huggingface_hub import model_info
     from vllm import SamplingParams
-    from reteco.llm import make_llm
+    from reteco.llm import chat_kwargs, fit, make_llm
     rev = model_info(a.judge).sha
     llm = make_llm(a.judge, rev, a.tp, a.max_model_len)
     digit = {str(k): k for k in range(1, 6)}
@@ -41,7 +53,7 @@ def main():
     from copy import copy
     # one batch ordered turn -> system -> dimension: all prompts of a turn share the long prefix (history, passages,
     # question, reference) and the five dimension prompts of a response share everything up to the criterion
-    t0 = time.time(); msgs, idx = [], []
+    t0 = time.time(); msgs, idx = [], []; tok = llm.get_tokenizer(); refit = 0
     for k in sorted({k for v in systems.values() for k in v}):
         for name, ans in systems.items():
             if k not in ans:
@@ -50,8 +62,9 @@ def main():
             if name in evid:  # 2c: the system's own top-5 passages
                 t = copy(t); t.doc_ids = evid[name][t.tid]; attach(a.data, t.domain, [t])
             for d in DIMENSIONS:
-                msgs.append(judge_messages(t, t.passages, ans[k], d)); idx.append((name, k, d))
-    outs = llm.chat(msgs, sp, chat_template_kwargs={"enable_thinking": False})
+                m, b = fit(lambda bud, t=t, d=d: judge_messages(t, t.passages, ans[k], d, bud), a.passage_tokens, tok, a.max_model_len - 16)
+                msgs.append(m); idx.append((name, k, d)); refit += b < a.passage_tokens
+    outs = llm.chat(msgs, sp, **chat_kwargs(a.judge))
     wall = time.time() - t0
     res, bad = {n: {} for n in systems}, {n: 0 for n in systems}
     for (name, k, d), o in zip(idx, outs):
@@ -73,7 +86,7 @@ def main():
             for k in sorted(res[name]):
                 f.write(json.dumps(res[name][k]) + "\n")
         meta = {"system": name, "judge": a.judge, "judge_revision": rev, "vllm": vllm.__version__, "n": len(res[name]),
-                "invalid": bad[name], "batch_wall_s": round(wall, 1), "batch_prompts": len(msgs),
+                "invalid": bad[name], "passage_tokens": a.passage_tokens, "max_model_len": a.max_model_len, "batch_wall_s": round(wall, 1), "refit_to_context_prompts": refit, "batch_prompts": len(msgs),
                 "decoding": {"temperature": 0.0, "max_tokens": 3, "logprobs": 20, "enable_thinking": False}}
         json.dump(meta, open(f"{a.out}/{name}.meta.json", "w"), indent=1)
         print(meta, flush=True)

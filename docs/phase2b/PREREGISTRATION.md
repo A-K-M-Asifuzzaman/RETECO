@@ -116,4 +116,43 @@ The rubric anchors, the prompt wording, the materials shown and the judge model 
 
 ## Amendments
 
-(none yet)
+### A1 (22 December 2026, before any generation was scored)
+
+These amendments come from two feasibility probes, which produced no quality numbers:
+- probe v1: 0.89 GPU-h, `results/phase2b/probe/`;
+- probe v2: 1.19 GPU-h, `results/phase2b/probe_v2/`.
+
+Both probes failed for every model. Their logs fixed the following engineering facts:
+
+1. **Evidence length must be counted in tokens, not words.**
+   - Some gold passages are raw web-page dumps, HTML with embedded scripts and JSON. One passage is 94,949 tokens but only 10,010 "words".
+   - Change: passages longer than 20,000 characters with page markup are reduced to their visible text (`gen.clean_passage`).
+     - This affects 3 train gold passages, all in earth_science.
+     - Short HTML/JS code examples, whose markup is the evidence, are left untouched.
+   - Evidence is then capped at 24,000 tokens, counted with one fixed tokenizer (Qwen3.5-4B, revision pinned) for every model. On train the cap binds for 4 of 2,113 turns.
+   - Any prompt that still exceeds a model's context under its own tokenizer has its evidence budget reduced by 20% steps. These refits are counted in every run's `meta.json`.
+   - The section 3 "20,000-word cap" is replaced by this rule.
+2. **Engine settings for the T4 pair** (14.56 GiB usable per GPU):
+   - every model runs with tensor parallel 2 (across both GPUs), float16, 32k context;
+   - `max_num_seqs=64`: the hybrid Mamba-style Qwen3.5 models require fewer sequences than their cache blocks;
+   - `gpu_memory_utilization=0.92`;
+   - text-only loading of multimodal checkpoints;
+   - native tokenizer mode for Mistral.
+3. **Runnable candidate generators**, all Apache-2.0 or MIT and ungated:
+   - Qwen3-4B-Instruct-2507, Qwen3.5-4B, Qwen3.5-9B, Gemma-4-E4B-it, Ministral-3-8B-Instruct-2512 (BF16 weights run in fp16), Granite-4.2-8B, Olmo-3-7B-Instruct, Phi-4-mini-instruct.
+   - **Dropped as not fitting:** Gemma-4-12B-it in fp16, which leaves 0.35 GiB for the KV cache at 32k. A candidate that still fails in the screening session is recorded in `failed_models.json` and excluded.
+4. **Judges:**
+   - J1 = `Qwen/Qwen3.5-35B-A3B-GPTQ-Int4`, a first-party 4-bit mixture-of-experts model with about 3B parameters active per token. It loaded once the sequence limit was set.
+   - J2 = `google/gemma-4-31B-it-qat-w4a16-ct`, first-party 4-bit. It fits only an 8,192-token context, so its evidence budget is 6,000 tokens. That covers the full evidence of about 95% of turns; on the rest J2 sees clipped evidence, which is reported.
+   - `Qwen/Qwen3.5-27B-GPTQ-Int4` is dropped: it ran out of memory.
+   - If a judge fails to load, the analysis proceeds with the other and says so.
+5. **Self-preference rule.** Section 4's requirement that "the generator that wins must not be from J1's family" is replaced.
+   - Reason: J1 (Qwen) and J2 (Gemma) are both families with generator candidates, and the rule would have excluded models in advance.
+   - New rule: any decision (a model selection or a method adoption) also needs J2 to agree in direction. Agreement across families is the guard against self-preference.
+   - Same-family scores (Qwen generators under J1, Gemma under J2) are reported separately so the effect is visible.
+6. **Compute.**
+   - Probes used 2.08 GPU-h against the ≤1 h plan. The excess is due to the configuration errors above.
+   - Re-estimated plan:
+     - screening generation and metrics on D: ≤2.5 h;
+     - judging on D: ≤2.5 h;
+     - selection and methods on S: ≤8 h, including judging.

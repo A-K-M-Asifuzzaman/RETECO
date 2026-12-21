@@ -1,0 +1,18 @@
+{
+ "code_commit": "b0fe04dfc7412b0f039dcef0d1bdf730823a4495",
+ "script": "scripts/p2b_probe.py",
+ "args": [
+  "--data",
+  "{DATA}",
+  "--out",
+  "{OUT}"
+ ],
+ "returncode": 0,
+ "run_wall_s": 3970,
+ "total_wall_s": 4282,
+ "gpu_hours": 1.189,
+ "peak_gpu_mem_mib": [
+  14647,
+  14647
+ ]
+}

@@ -9,7 +9,7 @@ open-weight judge model (the official judge is GPT-4o). Scores from this module 
 from __future__ import annotations
 
 from .data import assert_no_doc_ids
-from .gen import Turn, clip_words
+from .gen import Turn, evidence_blocks
 
 DIMENSIONS = {
     "correctness": ("Are the response's factual claims accurate?",
@@ -42,13 +42,10 @@ DIMENSIONS = {
 JUDGE_SYSTEM = "You are a careful, impartial evaluator of answers in information-seeking conversations."
 
 
-def judge_messages(t: Turn, passages: list[str], response: str, dim: str, passage_words: int = 12000) -> list[dict]:
-    """Shared prefix (everything up to the response) followed by the dimension block, so prefix caching serves all five."""
-    left, blocks = passage_words, []
-    for i, p in enumerate(passages, 1):
-        if left <= 0:
-            break
-        q = clip_words(p.strip(), left); left -= len(q.split()); blocks.append(f"[{i}] {q}")
+def judge_messages(t: Turn, passages: list[str], response: str, dim: str, passage_tokens: int = 24000) -> list[dict]:
+    """Shared prefix (everything up to the response) followed by the dimension block, so prefix caching serves all five.
+    passage_tokens must leave room in the judge's context; a judge with a short context sees clipped evidence."""
+    blocks = evidence_blocks(passages, passage_tokens)
     q, how, anchors = DIMENSIONS[dim]
     body = (f"You will rate one assistant response in a conversation.\n\nConversation so far:\n"
             f"{t.history.strip() or '(This is the first question of the conversation.)'}\n\nPassages:\n\n" + "\n\n".join(blocks) +

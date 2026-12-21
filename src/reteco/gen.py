@@ -7,8 +7,10 @@ passes the doc-id firewall in reteco.data.
 """
 from __future__ import annotations
 
+import html
 import json
 import os
+import re
 from dataclasses import dataclass, field
 
 from .data import assert_no_doc_ids
@@ -52,7 +54,59 @@ def attach(root: str, domain: str, turns: list[Turn]) -> None:
                 text[j["doc_id"]] = j["content"]
     for t in turns:
         t.doc_ids = [d for d in t.doc_ids if d in text]
-        t.passages = [text[d] for d in t.doc_ids]
+        t.passages = [clean_passage(text[d]) for d in t.doc_ids]
+
+
+_PAGE = re.compile(r"<(?:!doctype|html|body|head|div|script|meta|span|p|a)\b[^>]*>", re.I)
+_BLOCK = re.compile(r"<(script|style|noscript|svg|iframe)\b.*?</\1\s*>", re.I | re.S)
+_TAG, _LONG, _HWS = re.compile(r"<[^>]+>"), re.compile(r"\S{80,}"), re.compile(r"[ \t]+")
+
+
+def clean_passage(p: str) -> str:
+    """Raw web-page dumps (over 20,000 characters with page markup; 3 gold passages in train, all earth_science) are
+    reduced to their visible text. Everything else, including short HTML/JS code examples whose markup is the
+    evidence, is left untouched."""
+    if len(p) < 20000 or len(_PAGE.findall(p)) < 5:
+        return p
+    x = html.unescape(_TAG.sub(" ", _BLOCK.sub(" ", p)))
+    return re.sub(r"\n\s*\n+", "\n\n", _HWS.sub(" ", _LONG.sub(" ", x))).strip()
+
+
+# Evidence budgets are counted with one fixed tokenizer for every model (the probe showed word counts are unreliable).
+BUDGET_TOKENIZER = ("Qwen/Qwen3.5-4B", "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a")
+_tok = None
+
+
+def ntokens(text: str) -> int:
+    return len(_tokenizer()(text, add_special_tokens=False)["input_ids"])
+
+
+def _tokenizer():
+    global _tok
+    if _tok is None:
+        from transformers import AutoTokenizer
+        _tok = AutoTokenizer.from_pretrained(BUDGET_TOKENIZER[0], revision=BUDGET_TOKENIZER[1])
+    return _tok
+
+
+def clip_tokens(text: str, n: int) -> tuple[str, int]:
+    """First n budget-tokens of text; returns (text, tokens used)."""
+    ids = _tokenizer()(text, add_special_tokens=False)["input_ids"]
+    if len(ids) <= n:
+        return text, len(ids)
+    return _tokenizer().decode(ids[:n]) + " ...", n
+
+
+def evidence_blocks(passages: list[str], budget: int) -> list[str]:
+    """Numbered passages in order until the token budget is spent; the last kept passage is clipped."""
+    left, blocks = budget, []
+    for i, p in enumerate(passages, 1):
+        if left <= 0:
+            break
+        q, used = clip_tokens(p.strip(), left)
+        left -= used
+        blocks.append(f"[{i}] {q}")
+    return blocks
 
 
 def fold_of(folds: dict, t: Turn) -> int:
@@ -77,16 +131,10 @@ def clip_words(text: str, n: int) -> str:
     return text if len(w) <= n else " ".join(w[:n]) + " ..."
 
 
-def prompt(t: Turn, variant: str = "P0", passage_words: int = 20000) -> list[dict]:
-    """Chat messages for one turn. passage_words caps the total evidence (kept in order; the last kept passage is
-    clipped); the cap and how often it binds are reported with every run."""
-    left, blocks = passage_words, []
-    for i, p in enumerate(t.passages, 1):
-        if left <= 0:
-            break
-        q = clip_words(p.strip(), left)
-        left -= len(q.split())
-        blocks.append(f"[{i}] {q}")
+def prompt(t: Turn, variant: str = "P0", passage_tokens: int = 24000) -> list[dict]:
+    """Chat messages for one turn. passage_tokens caps the total evidence (budget tokenizer; kept in order, the last
+    kept passage clipped); how often the cap binds is reported with every run."""
+    blocks = evidence_blocks(t.passages, passage_tokens)
     hist = t.history.strip() or "(This is the first question of the conversation.)"
     user = (f"Conversation so far:\n{hist}\n\nPassages:\n\n" + "\n\n".join(blocks) +
             f"\n\nCurrent question: {t.query.strip()}\n\n{VARIANTS[variant]}")
@@ -95,6 +143,10 @@ def prompt(t: Turn, variant: str = "P0", passage_words: int = 20000) -> list[dic
 
 def evidence_words(t: Turn) -> int:
     return sum(len(p.split()) for p in t.passages)
+
+
+def evidence_tokens(t: Turn) -> int:
+    return sum(ntokens(p) for p in t.passages)
 
 
 def write_answers(path: str, rows: list[dict]) -> None:

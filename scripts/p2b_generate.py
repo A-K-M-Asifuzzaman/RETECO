@@ -1,7 +1,7 @@
 """Phase 2B/2C answer generation with vLLM (greedy, fp16). Runs a list of jobs so several systems share one session.
 
 A job: {"name", "model", "tp", "variant" (prompt id in reteco.gen.VARIANTS), "method" ("plain" | "cite" | "rewrite"),
-        "folds" (train folds to cover), "passage_words" (evidence cap), "max_tokens"}
+        "folds" (train folds to cover), "passage_tokens" (evidence cap, budget tokenizer), "max_tokens"}
 - plain:   one call, prompt `variant`.
 - cite:    the model is asked to put [n] after every sentence; the markers are kept in a side file (internal evidence
            tracking) and stripped from the submitted answer.
@@ -13,7 +13,7 @@ usage: p2b_generate.py --data DIR --out DIR --jobs JOBS.json [--split train]"""
 import argparse, json, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{HERE}/../src")
-from reteco.gen import SYSTEM, VARIANTS, fold_of, load_turns, prompt, write_answers  # noqa: E402
+from reteco.gen import SYSTEM, VARIANTS, evidence_tokens, fold_of, load_turns, prompt, write_answers  # noqa: E402
 
 CITE = (" After every sentence, add the number of the passage that supports it in square brackets, for example [2]."
         " Every sentence must be supported by at least one passage.")
@@ -45,14 +45,22 @@ def main():
         groups.setdefault((j["model"], j["tp"]), []).append(j)
     if a.group < 0:  # one subprocess per model so GPU memory is fully released between models
         import subprocess
-        bad = [i for i in range(len(groups)) if subprocess.run([sys.executable, "-u", __file__, *sys.argv[1:], "--group", str(i)]).returncode]
-        sys.exit(f"failed model groups: {bad}" if bad else 0)
+        from reteco.llm import wipe_cache
+        bad = []
+        for i, (key, js) in enumerate(groups.items()):
+            if subprocess.run([sys.executable, "-u", __file__, *sys.argv[1:], "--group", str(i)]).returncode:
+                bad.append({"model": key[0], "jobs": [j["name"] for j in js]})
+            wipe_cache()
+        os.makedirs(a.out, exist_ok=True)
+        json.dump(bad, open(f"{a.out}/failed_models.json", "w"), indent=1)  # a failed candidate is recorded, not fatal
+        print("failed model groups:", bad)
+        return
     folds = json.load(open(f"{HERE}/../configs/folds_train_v1.json"))
     allt = [t for d in sorted(os.listdir(f"{a.data}/track2_recor")) for t in load_turns(a.data, d, a.split)]
     import vllm
     from huggingface_hub import model_info
     from vllm import SamplingParams
-    from reteco.llm import make_llm
+    from reteco.llm import chat_kwargs, fit, make_llm
     for (model, tp), js in [list(groups.items())[a.group]]:
         rev = model_info(model).sha
         t0 = time.time()
@@ -61,16 +69,18 @@ def main():
         for j in js:
             turns = [t for t in allt if a.split != "train" or fold_of(folds, t) in j["folds"]]
             sp = SamplingParams(temperature=0.0, max_tokens=j.get("max_tokens", 400))
-            ct = {"enable_thinking": False}
-            cap = j.get("passage_words", 20000)
+            ck = chat_kwargs(model)
+            cap = j.get("passage_tokens", 24000)
             t1 = time.time(); extra = {}
-            msgs = [prompt(t, j["variant"], cap) for t in turns]
+            tok = llm.get_tokenizer(); limit = a.max_model_len - j.get("max_tokens", 400) - 200  # room for rewrite/cite text
+            fitted = [fit(lambda b, t=t: prompt(t, j["variant"], b), cap, tok, limit) for t in turns]
+            msgs = [m for m, _ in fitted]; refit = sum(b < cap for _, b in fitted)
             if j["method"] == "facterr":  # judge-validation perturbation: one injected false detail in the reference
                 msgs = [[{"role": "system", "content": SYSTEM}, {"role": "user", "content": FACTERR + t.reference}] for t in turns]
             if j["method"] == "rewrite":
                 rw = [[{"role": "system", "content": SYSTEM}, {"role": "user", "content":
                        f"Conversation so far:\n{t.history.strip() or '(none)'}\n\nCurrent question: {t.query.strip()}\n\n{REWRITE}"}] for t in turns]
-                ro = llm.chat(rw, SamplingParams(temperature=0.0, max_tokens=120), chat_template_kwargs=ct)
+                ro = llm.chat(rw, SamplingParams(temperature=0.0, max_tokens=120), **ck)
                 rewrites = [clean(o.outputs[0].text).split("\n")[0] for o in ro]
                 for m, r in zip(msgs, rewrites):
                     m[1]["content"] = m[1]["content"].replace("\n\nCurrent question: ", f"\n\nCurrent question (standalone form: {r}): ", 1)
@@ -78,12 +88,13 @@ def main():
             if j["method"] == "cite":
                 for m in msgs:
                     m[1]["content"] += CITE
-            outs = llm.chat(msgs, sp, chat_template_kwargs=ct)
+            outs = llm.chat(msgs, sp, **ck)
             gen_s = time.time() - t1
             raw = [clean(o.outputs[0].text) for o in outs]
             ans = [strip_cites(x) if j["method"] == "cite" else x for x in raw]
             d = f"{a.out}/{j['name']}"; os.makedirs(d, exist_ok=True)
-            write_answers(f"{d}/answers.jsonl", [{"tid": t.tid, "domain": t.domain, "answer": x} for t, x in zip(turns, ans)])
+            keep = [i for i, (t, x) in enumerate(zip(turns, ans)) if j["method"] != "facterr" or " ".join(x.split()) != " ".join(t.reference.split())]
+            write_answers(f"{d}/answers.jsonl", [{"tid": turns[i].tid, "domain": turns[i].domain, "answer": ans[i]} for i in keep])
             with open(f"{d}/raw.jsonl", "w") as f:
                 for i, (t, o, x) in enumerate(zip(turns, outs, raw)):
                     f.write(json.dumps({"turn_id": t.tid, "domain": t.domain, "raw": x, "n_prompt": len(o.prompt_token_ids),
@@ -92,11 +103,11 @@ def main():
             n_prompt = [len(o.prompt_token_ids) for o in outs]
             meta = {**j, "model_revision": rev, "vllm": vllm.__version__, "split": a.split, "n_turns": len(turns),
                     "max_model_len": a.max_model_len, "load_s": round(load_s, 1), "gen_s": round(gen_s, 1),
-                    "evidence_capped": sum(sum(len(p.split()) for p in t.passages) > cap for t in turns),
+                    "evidence_capped": sum(evidence_tokens(t) > cap for t in turns), "passage_tokens": cap, "refit_to_context": refit,
                     "prompt_tokens_max": max(n_prompt), "prompt_tokens_mean": round(sum(n_prompt) / len(n_prompt), 1),
                     "out_tokens_mean": round(sum(len(o.outputs[0].token_ids) for o in outs) / len(outs), 1),
                     "hit_max_tokens": sum(o.outputs[0].finish_reason == "length" for o in outs),
-                    "empty": sum(not x.strip() for x in ans), "system_prompt": SYSTEM, "instruction": VARIANTS[j["variant"]],
+                    "empty": sum(not x.strip() for x in ans), "written": len(keep), "system_prompt": SYSTEM, "instruction": VARIANTS[j["variant"]],
                     "decoding": {"temperature": 0.0, "max_tokens": j.get("max_tokens", 400), "enable_thinking": False}}
             json.dump(meta, open(f"{d}/meta.json", "w"), indent=1)
             print(j["name"], {k: meta[k] for k in ("n_turns", "gen_s", "out_tokens_mean", "hit_max_tokens", "empty", "evidence_capped")}, flush=True)

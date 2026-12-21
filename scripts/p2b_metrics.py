@@ -10,7 +10,7 @@ import argparse, json, os, re, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{HERE}/../src")
 from reteco.gen import attach, load_turns, read_answers  # noqa: E402
 sys.path.insert(0, HERE)
-from p2b_judge import resolve  # noqa: E402
+from p2b_judge import load_systems, resolve  # noqa: E402
 
 NLI, NLI_REV = "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli", "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7"
 SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])")
@@ -45,7 +45,7 @@ def main():
         nli = nli.half()
     lab = {v.lower(): k for k, v in nli.config.id2label.items()}
     rs = rouge_scorer.RougeScorer(["rougeL"], use_stemmer=True)
-    systems = {s.split("=", 1)[0]: read_answers(resolve(s.split("=", 1)[1])) for s in a.systems}
+    systems = load_systems(a.systems)
     evid = {s.split("=", 1)[0]: json.load(open(resolve(s.split("=", 1)[1]))) for s in a.evidence}
     need = {k for v in systems.values() for k in v}
     turns = {(t.domain, t.tid): t for d in sorted({d for d, _ in need}) for t in load_turns(a.data, d, a.split) if (t.domain, t.tid) in need}
