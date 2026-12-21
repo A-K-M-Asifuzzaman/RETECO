@@ -38,7 +38,7 @@ All of these are standard components. This is a **system-description** contribut
    - The remaining Track 2a error is mostly ordering within the first stage's top 100.
    - Recall@100 is about 0.91; a perfect re-ordering of the top 100 would reach 0.92 nDCG@10 on train.
 6. **Negative results, reported as such:**
-   - A temporal re-scoring idea was falsified.
+   - Training against temporally typed negatives (the temporal half of the initial TRACE idea) was falsified: removing such documents with perfect knowledge would gain nothing.
    - A typed hard-negative hypothesis was never tested, because its precondition failed. No claim is made either way.
 
 ## Status

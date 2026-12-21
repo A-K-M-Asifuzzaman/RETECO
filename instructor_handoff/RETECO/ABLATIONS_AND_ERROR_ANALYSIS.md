@@ -75,7 +75,7 @@ See `STATISTICAL_VALIDATION.md` for the tests. Per-fold nDCG@10 (`results/phase1
 
 | Idea | Test | Outcome | Source |
 |---|---|---|---|
-| TRACE temporal re-scoring (Track 1) | train CV | falsified, not used | `docs/phase1a/` |
+| TRACE temporal half: temporally typed near-miss negatives (Track 1) | perfect-knowledge upper bound on train | 0 possible gain; falsified as a lever, not used | `docs/phase1a/RESEARCH_DECISION.md` |
 | Constraint-typed hard negatives (Track 2a) | precondition gate | gate failed, experiment not run, no claim | `docs/phase1b/RESEARCH_VERDICT.md` |
 | Untyped near-miss negatives as a control | feasibility | infeasible (870 vs 5,910 candidates in the top ranks); replaced by a rank-matched draw | `docs/phase1b/NEGATIVE_MATCHING_VALIDATION.md` |
 | Near-miss "type" as a signal | rank-matched control | type is largely a proxy for rank | `docs/phase1b/` |

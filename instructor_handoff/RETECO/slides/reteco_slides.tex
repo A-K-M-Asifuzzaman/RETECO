@@ -59,7 +59,7 @@ Subtrack & Input & Domains & Dev size \\\midrule
 \column{0.37\textwidth}
 \begin{itemize}\item Final = BM25 + bge-base dense, weighted RRF, plus a light zero-shot reranker
 \item zero-shot bge-reranker-v2-m3 adds +0.019 (1a) and nothing measurable (1b)
-\item the temporal re-scoring idea (TRACE) was falsified on train and dropped\end{itemize}
+\item temporally typed negatives (TRACE's temporal half) were ruled out on train: a perfect-knowledge upper bound showed 0 possible gain\end{itemize}
 \end{columns}
 \src{results/phase1d/track1\_repro.json, results/phase1a/cmp\_dev/}
 \end{frame}

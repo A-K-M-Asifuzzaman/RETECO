@@ -22,7 +22,7 @@
 
 - **First stage:** weighted RRF of BM25 (Pyserini) and `BAAI/bge-base-en-v1.5` dense retrieval over several renderings of the question (`scripts/run_views.py`, `scripts/fuse_cv.py`). For 1b, only the step-wise guidance released with the questions is used.
 - **Final system:** the first stage fused with zero-shot `BAAI/bge-reranker-v2-m3` scores over its top 100. The weights [1.0, 0.25] were chosen on train.
-- **Rejected:** a temporal re-scoring hypothesis (TRACE) was falsified on train in Phase 1A and is not used.
+- **Rejected:** the temporal half of the initial TRACE hypothesis was falsified in Phase 1A. Temporally typed negatives could gain at most 0 nDCG@10 even with perfect knowledge, so they are not used.
 
 ## Track 2a system E (Phases 1A–1D)
 

@@ -173,7 +173,7 @@ with the fixed packing and 0.462 with the old one.
 
 \paragraph{Negative results.}\label{sec:neg}
 \begin{itemize}\itemsep0pt
-\item A temporal re-scoring of Track~1 candidates was falsified on train and is not part of any submitted system.
+\item The temporal half of our initial hypothesis, training against temporally typed near-miss negatives, was falsified on train: even removing every such document with perfect knowledge would gain 0 nDCG@10. It is not part of any submitted system.
 \item We planned to test whether hard negatives typed by the constraint they violate train a better reranker than rank-matched negatives.
 The pre-registered precondition was that a reranker trained on standard negatives beats the first stage. It failed ($-$0.027 on fold~0,
 95\% CI [$-$0.076, +0.029]), so the comparison was not run, and we make no claim either way. A rank-matched control did show that
@@ -206,6 +206,7 @@ without verification for high-stakes decisions. The project used about 5.5 GPU-h
 \bibliography{reteco_refs}
 
 \appendix
+\sloppy
 \section{Hyperparameters and Reproducibility}\label{app:hp}
 \textbf{Reranker:} BAAI/bge-reranker-base (revision 2cfc18c); 4{,}296 training groups (1 positive + 7 negatives);
 2 epochs (1{,}074 steps); 8 groups per step in micro-batches of 2; AdamW, learning rate $2\times10^{-5}$, weight decay 0.01, 10\% linear
@@ -216,7 +217,7 @@ warm-up then linear decay; gradient clipping 1.0; fp16; seed 20270101; 1{,}752\,
 The checkpoint's SHA-256, the exact commands and the per-topic results are in the repository.
 
 \section{Per-Domain Development Results}\label{app:dom}
-\begin{table}[h]\centering\small\setlength\tabcolsep{3pt}
+\begin{table}[h]\centering\small\setlength\tabcolsep{2.5pt}
 \begin{tabular}{@{}lrccccr@{}}\toprule
 Domain & $n$ & A & B & D & E & E$-$A \\\midrule
 \devDomainRows \bottomrule
