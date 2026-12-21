@@ -1,0 +1,22 @@
+{
+ "cross-encoder/ms-marco-MiniLM-L-6-v2": {
+  "topics_with_history": 1617,
+  "legacy_cuts_last_turn_partly": 0.446,
+  "legacy_cuts_last_turn_entirely": 0.221,
+  "budget_drops_some_history": 0.453,
+  "legacy_passage_tokens_median": 254.0,
+  "budget_passage_tokens_median": 277.0,
+  "legacy_passage_tokens_p10": 120.0,
+  "budget_passage_tokens_p10": 120.0
+ },
+ "BAAI/bge-reranker-v2-m3": {
+  "topics_with_history": 1617,
+  "legacy_cuts_last_turn_partly": 0.537,
+  "legacy_cuts_last_turn_entirely": 0.288,
+  "budget_drops_some_history": 0.536,
+  "legacy_passage_tokens_median": 254.0,
+  "budget_passage_tokens_median": 308.0,
+  "legacy_passage_tokens_p10": 138.0,
+  "budget_passage_tokens_p10": 138.0
+ }
+}

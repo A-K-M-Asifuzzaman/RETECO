@@ -1,0 +1,10 @@
+{
+ "source_eval_file": "results/phase1b/registry_evals/mini_A_legacy_f0.json",
+ "subtrack": "2a",
+ "domain_macro": {
+  "nDCG@10": 0.46194,
+  "MRR": 0.47552,
+  "R@10": 0.62152,
+  "R@100": 0.9021
+ }
+}

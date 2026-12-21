@@ -1,0 +1,212 @@
+{
+ "base_A_f0": {
+  "topics": 444,
+  "rerank_nDCG@10": 0.45973,
+  "rerank_MRR": 0.47657,
+  "rerank_R@10": 0.62773,
+  "rerank_R@100": 0.9021,
+  "first_stage_nDCG@10": 0.48684,
+  "first_stage_MRR": 0.50585,
+  "first_stage_R@10": 0.64848,
+  "first_stage_R@100": 0.9021,
+  "delta_nDCG@10": -0.02711,
+  "ci95": [
+   -0.07618,
+   0.0289
+  ],
+  "p": 0.4384,
+  "fused_nDCG@10": 0.5875,
+  "fused_delta": 0.10066,
+  "fused_ci95": [
+   0.07066,
+   0.13477
+  ],
+  "cost": {
+   "train_s": 1421.7,
+   "infer_s": 355.8,
+   "steps": 834,
+   "n_groups": 3330,
+   "infer_pairs": 44400,
+   "train_peak_mem_mib": 7827,
+   "infer_peak_mem_mib": 4041,
+   "model": "BAAI/bge-reranker-base",
+   "rep": "budget",
+   "arm": "A"
+  }
+ },
+ "base_zs_f0": {
+  "topics": 444,
+  "rerank_nDCG@10": 0.18927,
+  "rerank_MRR": 0.21543,
+  "rerank_R@10": 0.29412,
+  "rerank_R@100": 0.9021,
+  "first_stage_nDCG@10": 0.48684,
+  "first_stage_MRR": 0.50585,
+  "first_stage_R@10": 0.64848,
+  "first_stage_R@100": 0.9021,
+  "delta_nDCG@10": -0.29757,
+  "ci95": [
+   -0.34833,
+   -0.23903
+  ],
+  "p": 0.0001,
+  "fused_nDCG@10": 0.36844,
+  "fused_delta": -0.1184,
+  "fused_ci95": [
+   -0.15739,
+   -0.07402
+  ],
+  "cost": {
+   "train_s": null,
+   "infer_s": 374.7,
+   "steps": null,
+   "n_groups": null,
+   "infer_pairs": 44400,
+   "train_peak_mem_mib": null,
+   "infer_peak_mem_mib": 1855,
+   "model": "BAAI/bge-reranker-base",
+   "rep": "budget",
+   "arm": "zeroshot"
+  }
+ },
+ "mini_A_f0": {
+  "topics": 444,
+  "rerank_nDCG@10": 0.45449,
+  "rerank_MRR": 0.47026,
+  "rerank_R@10": 0.61677,
+  "rerank_R@100": 0.9021,
+  "first_stage_nDCG@10": 0.48684,
+  "first_stage_MRR": 0.50585,
+  "first_stage_R@10": 0.64848,
+  "first_stage_R@100": 0.9021,
+  "delta_nDCG@10": -0.03235,
+  "ci95": [
+   -0.08198,
+   0.02403
+  ],
+  "p": 0.2915,
+  "fused_nDCG@10": 0.5553,
+  "fused_delta": 0.06846,
+  "fused_ci95": [
+   0.04018,
+   0.10004
+  ],
+  "cost": {
+   "train_s": 336.9,
+   "infer_s": 102.2,
+   "steps": 834,
+   "n_groups": 3330,
+   "infer_pairs": 44400,
+   "train_peak_mem_mib": 2203,
+   "infer_peak_mem_mib": 646,
+   "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+   "rep": "budget",
+   "arm": "A"
+  }
+ },
+ "mini_A_legacy_f0": {
+  "topics": 444,
+  "rerank_nDCG@10": 0.46194,
+  "rerank_MRR": 0.47552,
+  "rerank_R@10": 0.62152,
+  "rerank_R@100": 0.9021,
+  "first_stage_nDCG@10": 0.48684,
+  "first_stage_MRR": 0.50585,
+  "first_stage_R@10": 0.64848,
+  "first_stage_R@100": 0.9021,
+  "delta_nDCG@10": -0.0249,
+  "ci95": [
+   -0.07738,
+   0.03202
+  ],
+  "p": 0.4327,
+  "fused_nDCG@10": 0.5518,
+  "fused_delta": 0.06496,
+  "fused_ci95": [
+   0.03344,
+   0.09767
+  ],
+  "cost": {
+   "train_s": 436.1,
+   "infer_s": 175.0,
+   "steps": 834,
+   "n_groups": 3330,
+   "infer_pairs": 44400,
+   "train_peak_mem_mib": 2203,
+   "infer_peak_mem_mib": 646,
+   "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+   "rep": "legacy",
+   "arm": "A"
+  }
+ },
+ "mini_zs_f0": {
+  "topics": 444,
+  "rerank_nDCG@10": 0.3155,
+  "rerank_MRR": 0.34783,
+  "rerank_R@10": 0.43748,
+  "rerank_R@100": 0.9021,
+  "first_stage_nDCG@10": 0.48684,
+  "first_stage_MRR": 0.50585,
+  "first_stage_R@10": 0.64848,
+  "first_stage_R@100": 0.9021,
+  "delta_nDCG@10": -0.17134,
+  "ci95": [
+   -0.21636,
+   -0.12141
+  ],
+  "p": 0.0001,
+  "fused_nDCG@10": 0.40794,
+  "fused_delta": -0.0789,
+  "fused_ci95": [
+   -0.11226,
+   -0.04285
+  ],
+  "cost": {
+   "train_s": null,
+   "infer_s": 100.5,
+   "steps": null,
+   "n_groups": null,
+   "infer_pairs": 44400,
+   "train_peak_mem_mib": null,
+   "infer_peak_mem_mib": 439,
+   "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+   "rep": "budget",
+   "arm": "zeroshot"
+  }
+ },
+ "mini_zs_legacy_f0": {
+  "topics": 444,
+  "rerank_nDCG@10": 0.31586,
+  "rerank_MRR": 0.35624,
+  "rerank_R@10": 0.43149,
+  "rerank_R@100": 0.9021,
+  "first_stage_nDCG@10": 0.48684,
+  "first_stage_MRR": 0.50585,
+  "first_stage_R@10": 0.64848,
+  "first_stage_R@100": 0.9021,
+  "delta_nDCG@10": -0.17098,
+  "ci95": [
+   -0.2144,
+   -0.1222
+  ],
+  "p": 0.0001,
+  "fused_nDCG@10": 0.40033,
+  "fused_delta": -0.08651,
+  "fused_ci95": [
+   -0.1187,
+   -0.0498
+  ],
+  "cost": {
+   "train_s": null,
+   "infer_s": 176.2,
+   "steps": null,
+   "n_groups": null,
+   "infer_pairs": 44400,
+   "train_peak_mem_mib": null,
+   "infer_peak_mem_mib": 439,
+   "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+   "rep": "legacy",
+   "arm": "zeroshot"
+  }
+ }
+}

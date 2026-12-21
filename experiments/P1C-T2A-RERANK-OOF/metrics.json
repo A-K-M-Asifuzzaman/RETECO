@@ -1,0 +1,10 @@
+{
+ "source_eval_file": "results/phase1c/registry_evals/rerank.json",
+ "subtrack": "2a",
+ "domain_macro": {
+  "nDCG@10": 0.44977,
+  "MRR": 0.46101,
+  "R@10": 0.62003,
+  "R@100": 0.90502
+ }
+}

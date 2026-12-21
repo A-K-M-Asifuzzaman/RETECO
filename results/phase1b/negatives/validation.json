@@ -1,0 +1,114 @@
+{
+ "f0": {
+  "groups": 3330,
+  "topics": 1669,
+  "B_C_doc_overlap_mean": 0.18,
+  "B_rank_mean_in_pool": 67.0,
+  "C_rank_mean_in_pool": 78.0,
+  "B_rank_median": 26.0,
+  "C_rank_median": 26.0,
+  "C_type_share": {
+   "none": 0.245,
+   "NM": 0.602,
+   "CTX": 0.101,
+   "QH": 0.05,
+   "SIB": 0.002
+  },
+  "A_type_share": {
+   "NM": 0.713,
+   "CTX": 0.141,
+   "QH": 0.143,
+   "SIB": 0.003
+  }
+ },
+ "f1": {
+  "groups": 3420,
+  "topics": 1674,
+  "B_C_doc_overlap_mean": 0.183,
+  "B_rank_mean_in_pool": 66.0,
+  "C_rank_mean_in_pool": 77.3,
+  "B_rank_median": 26.0,
+  "C_rank_median": 26.0,
+  "C_type_share": {
+   "NM": 0.606,
+   "none": 0.232,
+   "CTX": 0.107,
+   "QH": 0.052,
+   "SIB": 0.003
+  },
+  "A_type_share": {
+   "NM": 0.718,
+   "CTX": 0.142,
+   "QH": 0.137,
+   "SIB": 0.003
+  }
+ },
+ "f2": {
+  "groups": 3459,
+  "topics": 1683,
+  "B_C_doc_overlap_mean": 0.181,
+  "B_rank_mean_in_pool": 67.4,
+  "C_rank_mean_in_pool": 78.5,
+  "B_rank_median": 26.0,
+  "C_rank_median": 26.0,
+  "C_type_share": {
+   "CTX": 0.103,
+   "NM": 0.596,
+   "none": 0.246,
+   "QH": 0.053,
+   "SIB": 0.002
+  },
+  "A_type_share": {
+   "NM": 0.701,
+   "CTX": 0.146,
+   "QH": 0.15,
+   "SIB": 0.003
+  }
+ },
+ "f3": {
+  "groups": 3421,
+  "topics": 1710,
+  "B_C_doc_overlap_mean": 0.176,
+  "B_rank_mean_in_pool": 69.3,
+  "C_rank_mean_in_pool": 79.9,
+  "B_rank_median": 26.0,
+  "C_rank_median": 26.0,
+  "C_type_share": {
+   "CTX": 0.104,
+   "NM": 0.581,
+   "none": 0.256,
+   "SIB": 0.002,
+   "QH": 0.056
+  },
+  "A_type_share": {
+   "NM": 0.697,
+   "CTX": 0.145,
+   "QH": 0.155,
+   "SIB": 0.003
+  }
+ },
+ "f4": {
+  "groups": 3554,
+  "topics": 1716,
+  "B_C_doc_overlap_mean": 0.177,
+  "B_rank_mean_in_pool": 67.4,
+  "C_rank_mean_in_pool": 77.6,
+  "B_rank_median": 26.0,
+  "C_rank_median": 26.0,
+  "C_type_share": {
+   "NM": 0.592,
+   "none": 0.249,
+   "CTX": 0.105,
+   "QH": 0.05,
+   "SIB": 0.003
+  },
+  "A_type_share": {
+   "NM": 0.711,
+   "CTX": 0.139,
+   "QH": 0.148,
+   "SIB": 0.003
+  }
+ },
+ "old_vs_new_QH_jaccard_mean": 0.762,
+ "old_vs_new_topics": 2113
+}

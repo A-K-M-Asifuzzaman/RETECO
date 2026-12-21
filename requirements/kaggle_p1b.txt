@@ -1,0 +1,2 @@
+transformers==5.17.0
+pytrec_eval-terrier==0.5.11

@@ -1,116 +1,121 @@
-"""Train a cross-encoder reranker on mined negatives (TRAIN folds only) and evaluate out-of-fold.
+"""Phase 1B: train one cross-encoder for Track 2a on one held-out fold and score that fold out of fold (TRAIN split only).
 
-Arms (equal negative budget n per positive):
-  std   : QH only
-  typed : constraint-typed mixture (NM / TEMP / SIB / CTX / QH / RND), empty types fall back to QH
-Loss: listwise softmax CE over (1 positive + n negatives) groups (LCE). Out-of-fold evaluation reranks the
-first-stage top-K of held-out-fold topics; writes run files + a metrics JSON.
-"""
-import argparse, json, os, random, sys, time
-import numpy as np, torch
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+Every arm reads the same selection file (scripts/build_arms.py): identical positives, group order, backbone, checkpoint,
+steps, batch, optimizer, schedule, seed, input budget and inference depth. Only the 7 negatives per positive differ.
+Loss: listwise softmax cross-entropy over (1 positive + 7 negatives). Gradient accumulation over micro-batches is exact
+(per-group losses are independent). Inference: rerank the first-stage top-k of every held-out-fold topic; the tail keeps
+first-stage order. Writes into <out>/<unit>/: run files, raw scores, train log, meta.json, optional fp16 model, DONE last.
+Document ids never reach the model (text only; reteco.xenc guards the query side)."""
+import argparse, gzip, json, os, random, sys, time
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{HERE}/../src")
 from reteco import data as D
-from reteco.evaluation import per_topic, read_qrels, read_run, write_run
-
-MIX = {"1b": {"NM": 3, "TEMP": 1, "SIB": 1, "QH": 1, "RND": 1},
-       "2a": {"NM": 3, "CTX": 2, "SIB": 1, "QH": 1},
-       "1a": {"NM": 4, "TEMP": 2, "QH": 1}}
-MODE = {"1a": "query", "1b": "query_step", "2a": "history"}
-VIEW = {"1a": "1a_hyb", "1b": "1b_hyb", "2a": "2a_hist_hyb"}
+from reteco.evaluation import read_run, write_run
+from reteco.xenc import Encoder, legacy_pair
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--data", required=True); ap.add_argument("--negs", required=True); ap.add_argument("--cands", required=True)
-ap.add_argument("--sub", required=True, choices=list(MIX)); ap.add_argument("--arm", required=True, choices=["std", "typed", "zeroshot"])
-ap.add_argument("--fold", type=int, required=True); ap.add_argument("--folds", default="configs/folds_train_v1.json")
-ap.add_argument("--model", default="cross-encoder/ms-marco-MiniLM-L-6-v2"); ap.add_argument("--n_neg", type=int, default=7)
+ap.add_argument("--data", required=True); ap.add_argument("--inputs", required=True, help="dir with negatives/ and first_stage_oof/")
+ap.add_argument("--arm", required=True, choices=["A", "B", "C", "zeroshot"]); ap.add_argument("--fold", type=int, required=True)
+ap.add_argument("--model", required=True); ap.add_argument("--revision", required=True); ap.add_argument("--rep", default="budget", choices=["budget", "legacy"])
 ap.add_argument("--epochs", type=int, default=2); ap.add_argument("--lr", type=float, default=3e-5); ap.add_argument("--bs", type=int, default=8)
-ap.add_argument("--max_len", type=int, default=384); ap.add_argument("--k", type=int, default=100)
-ap.add_argument("--seed", type=int, default=20270101); ap.add_argument("--device", default="mps"); ap.add_argument("--out", required=True)
+ap.add_argument("--micro", type=int, default=8, help="groups per forward pass"); ap.add_argument("--max_len", type=int, default=512)
+ap.add_argument("--q_max", type=int, default=64); ap.add_argument("--p_min", type=int, default=256); ap.add_argument("--k", type=int, default=100)
+ap.add_argument("--seed", type=int, default=20270101); ap.add_argument("--save_model", action="store_true")
+ap.add_argument("--limit", type=int, default=0, help="smoke test: first N groups and N held-out topics")
+ap.add_argument("--out", required=True); ap.add_argument("--unit", required=True)
 a = ap.parse_args()
-random.seed(a.seed); np.random.seed(a.seed); torch.manual_seed(a.seed)
-track = "track1_tempo" if a.sub.startswith("1") else "track2_recor"
-folds = json.load(open(a.folds))[track]
+U = f"{a.out}/{a.unit}"
+if os.path.exists(f"{U}/DONE"):
+    print("skip, done:", a.unit); sys.exit(0)
+os.makedirs(U, exist_ok=True)
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+import torch
+random.seed(a.seed); np.random.seed(a.seed); torch.manual_seed(a.seed); torch.cuda.manual_seed_all(a.seed)
+torch.backends.cudnn.deterministic, torch.backends.cudnn.benchmark = True, False
+dev = "cuda" if torch.cuda.is_available() else "cpu"
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
-tok = AutoTokenizer.from_pretrained(a.model)
-model = AutoModelForSequenceClassification.from_pretrained(a.model, num_labels=1).to(a.device)
+import transformers
+tok = AutoTokenizer.from_pretrained(a.model, revision=a.revision)
+model = AutoModelForSequenceClassification.from_pretrained(a.model, revision=a.revision, num_labels=1).to(dev)
+E = Encoder(tok, a.max_len, a.q_max, a.p_min)
+TR = "track2_recor"; folds = json.load(open(f"{HERE}/../configs/folds_train_v1.json"))[TR]
+topics, text = {}, {}
+for dom in sorted(os.listdir(f"{a.data}/{TR}")):
+    ids, tx = D.corpus(a.data, TR, dom); text[dom] = dict(zip(ids, tx))
+    for t in D.track2(a.data, dom, "train"): topics[(dom, t.tid)] = t
+held = sorted(k for k, t in topics.items() if folds[t.domain][t.group] == a.fold)
+held = held[: a.limit] if a.limit else held
+qcache, pcache = {}, {}
 
-texts, topics = {}, {}
-for dom in sorted(os.listdir(f"{a.data}/{track}")):
-    ids, tx = D.corpus(a.data, track, dom); texts[dom] = dict(zip(ids, tx))
-    ts = D.track1(a.data, dom, "train", steps=(a.sub == "1b")) if track == "track1_tempo" else D.track2(a.data, dom, "train")
-    for t in ts: topics[(dom, t.tid)] = t
-held = {k for k, t in topics.items() if folds[t.domain][t.group] == a.fold}
-rng = random.Random(a.seed)
 
-def batches_of(pairs_groups):
-    for i in range(0, len(pairs_groups), a.bs):
-        yield pairs_groups[i:i + a.bs]
+def feats(key, doc):
+    dom = key[0]; t = topics[key]
+    if a.rep == "legacy":
+        return legacy_pair(tok, t.query, t.history_text, text[dom][doc], a.max_len)
+    if key not in qcache: qcache[key] = E.query_side(t.query, t.history_text)
+    if (dom, doc) not in pcache: pcache[(dom, doc)] = E.passage(text[dom][doc])
+    return E.pair(qcache[key], pcache[(dom, doc)])
 
-def score(pairs):
-    enc = tok([q for q, _ in pairs], [d for _, d in pairs], truncation="longest_first", max_length=a.max_len,
-              padding=True, return_tensors="pt").to(a.device)
-    with torch.autocast("cuda", dtype=torch.float16, enabled=a.device == "cuda"):
-        return model(**enc).logits.squeeze(-1)
 
-t_train = 0.0
+def logits(pairs):
+    b = {k: v.to(dev) for k, v in tok.pad(pairs, return_tensors="pt").items()}
+    with torch.autocast("cuda", dtype=torch.float16, enabled=dev == "cuda"):
+        return model(**b).logits.squeeze(-1).float()
+
+
+meta = {"limit": a.limit, "unit": a.unit, "arm": a.arm, "fold": a.fold, "model": a.model, "revision": a.revision, "rep": a.rep, "epochs": a.epochs, "lr": a.lr,
+        "bs_groups": a.bs, "micro_groups": a.micro, "max_len": a.max_len, "q_max": a.q_max, "p_min": a.p_min, "k": a.k, "seed": a.seed,
+        "torch": torch.__version__, "transformers": transformers.__version__, "gpu": torch.cuda.get_device_name(0) if dev == "cuda" else "cpu"}
+log = open(f"{U}/train_log.jsonl", "w")
 if a.arm != "zeroshot":
-    groups = []
-    for l in open(a.negs):
-        r = json.loads(l)
-        if r["sub"] != a.sub or (r["domain"], r["tid"]) in held: continue
-        t = topics[(r["domain"], r["tid"])]; q = D.render(t, MODE[a.sub]); neg = r["neg"]
-        for p in r["gold"]:
-            if p not in texts[t.domain]: continue
-            if a.arm == "std":
-                chosen = rng.sample(neg["QH"], min(a.n_neg, len(neg["QH"])))
-            else:
-                chosen = []
-                for typ, c in MIX[a.sub].items():
-                    pool = [d for d in neg.get(typ, []) if d not in chosen]
-                    chosen += rng.sample(pool, min(c, len(pool)))
-                fill = [d for d in neg["QH"] if d not in chosen]
-                chosen += fill[: a.n_neg - len(chosen)]
-            if len(chosen) < a.n_neg: continue
-            groups.append((q, [texts[t.domain][p]] + [texts[t.domain][d] for d in chosen[: a.n_neg]]))
-    opt = torch.optim.AdamW(model.parameters(), lr=a.lr)
-    steps = a.epochs * ((len(groups) + a.bs - 1) // a.bs)
-    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / max(1, 0.1 * steps)) * max(0.0, 1 - s / steps))
-    scaler = torch.amp.GradScaler("cuda", enabled=a.device == "cuda")
+    rows = [json.loads(l) for l in open(f"{a.inputs}/negatives/arms_2a_f{a.fold}.jsonl")]
+    assert not {(r["domain"], r["tid"]) for r in rows} & {k for k, t in topics.items() if folds[t.domain][t.group] == a.fold}, "held-out topic in training"
+    groups = [((r["domain"], r["tid"]), [r["pos"]] + r[a.arm]) for r in rows][: a.limit or None]
+    n_neg = len(groups[0][1]) - 1
+    rng = random.Random(a.seed)                     # same permutation for every arm: identical positive order
+    steps = a.epochs * ((len(groups) + a.bs - 1) // a.bs); warm = max(1, int(0.1 * steps))
+    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01)
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: (s + 1) / warm if s < warm else max(0.0, (steps - s) / max(1, steps - warm)))
+    scaler = torch.amp.GradScaler("cuda", enabled=dev == "cuda")
     model.train(); t0 = time.time(); step = 0
     for ep in range(a.epochs):
-        rng.shuffle(groups)
-        for b in batches_of(groups):
-            pairs = [(q, d) for q, docs in b for d in docs]
-            logits = score(pairs).float().view(len(b), a.n_neg + 1)
-            loss = torch.nn.functional.cross_entropy(logits, torch.zeros(len(b), dtype=torch.long, device=a.device))
-            scaler.scale(loss).backward(); scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            scaler.step(opt); scaler.update(); sched.step(); opt.zero_grad(); step += 1
-            if step % 50 == 0: print(f"step {step}/{steps} loss {loss.item():.4f} {time.time() - t0:.0f}s", flush=True)
-    t_train = time.time() - t0
-    print(f"trained on {len(groups)} groups in {t_train:.0f}s", flush=True)
+        order = list(range(len(groups))); rng.shuffle(order)
+        for i in range(0, len(order), a.bs):
+            batch = [groups[j] for j in order[i:i + a.bs]]; tot = 0.0
+            for m in range(0, len(batch), a.micro):
+                mb = batch[m:m + a.micro]
+                lg = logits([feats(k, d) for k, docs in mb for d in docs]).view(len(mb), n_neg + 1)
+                loss = torch.nn.functional.cross_entropy(lg, torch.zeros(len(mb), dtype=torch.long, device=dev), reduction="sum") / len(batch)
+                scaler.scale(loss).backward(); tot += loss.item()
+            scaler.unscale_(opt); gn = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            scaler.step(opt); scaler.update(); sched.step(); opt.zero_grad(set_to_none=True); step += 1
+            if step % 25 == 0 or step == steps:
+                log.write(json.dumps({"step": step, "loss": round(tot, 4), "grad_norm": round(float(gn), 3), "lr": sched.get_last_lr()[0],
+                                      "s": round(time.time() - t0, 1)}) + "\n"); log.flush()
+            if step % 100 == 0: print(f"[{a.unit}] step {step}/{steps} loss {tot:.4f} {time.time() - t0:.0f}s", flush=True)
+    meta |= {"n_groups": len(groups), "n_neg": n_neg, "steps": steps, "train_s": round(time.time() - t0, 1),
+             "train_peak_mem_mib": round(torch.cuda.max_memory_allocated() / 2 ** 20) if dev == "cuda" else None}
+    if a.save_model:
+        # fp16 copy of the weights; the live model stays fp32, so inference is identical with or without --save_model
+        model.save_pretrained(f"{U}/model", state_dict={k: v.detach().half().cpu() for k, v in model.state_dict().items()}, safe_serialization=True)
+        tok.save_pretrained(f"{U}/model")
 
-model.eval(); t0 = time.time(); per_dom = {}
+model.eval(); t0 = time.time(); scores, n_pairs = {}, 0
+if dev == "cuda": torch.cuda.reset_peak_memory_stats()
 with torch.no_grad():
-    for dom in sorted(texts):
-        cp = f"{a.cands}/{track}/{dom}/run_{VIEW[a.sub]}_train.trec"
-        cand = read_run(cp); ranked = {}
-        for (d, tid) in [k for k in held if k[0] == dom]:
-            t = topics[(d, tid)]; order = sorted(cand.get(tid, {}), key=cand[tid].get, reverse=True)
-            head, tail = order[: a.k], order[a.k:]
-            q = D.render(t, MODE[a.sub]); s = []
-            for i in range(0, len(head), 32):
-                s += score([(q, texts[dom][x]) for x in head[i:i + 32]]).float().cpu().tolist()
+    for dom in sorted({k[0] for k in held}):
+        cand = read_run(f"{a.inputs}/first_stage_oof/{TR}/{dom}/run_2a_fs_oof_train.trec"); ranked = {}
+        for key in [k for k in held if k[0] == dom]:
+            tid = key[1]; order = sorted(cand[tid], key=cand[tid].get, reverse=True); head, tail = order[:a.k], order[a.k:]
+            s = []
+            for i in range(0, len(head), 50):
+                s += logits([feats(key, d) for d in head[i:i + 50]]).cpu().tolist()
+            n_pairs += len(head); scores[f"{dom}|{tid}"] = dict(zip(head, [round(x, 4) for x in s]))
             ranked[tid] = [head[i] for i in np.argsort(-np.array(s), kind="stable")] + tail
-        if not ranked: continue
-        od = f"{a.out}/{track}/{dom}"; os.makedirs(od, exist_ok=True)
-        write_run(f"{od}/run_{a.sub}_{a.arm}_f{a.fold}_train.trec", ranked, f"{a.arm}_f{a.fold}")
-        qf = "qrels_steps_train.txt" if a.sub == "1b" else "qrels_train.txt"
-        q = read_qrels(f"{a.data}/{track}/{dom}/{qf}")
-        m = per_topic({t: q[t] for t in ranked}, {t: {d: -i for i, d in enumerate(r)} for t, r in ranked.items()})
-        per_dom[dom] = {t: v["nDCG@10"] for t, v in m.items()}
-dm = float(np.mean([np.mean(list(v.values())) for v in per_dom.values()]))
-res = {"sub": a.sub, "arm": a.arm, "fold": a.fold, "model": a.model, "n_neg": a.n_neg, "epochs": a.epochs, "lr": a.lr,
-       "seed": a.seed, "train_s": round(t_train), "infer_s": round(time.time() - t0), "oof_nDCG@10_domain_macro": round(dm, 4),
-       "n_topics": sum(len(v) for v in per_dom.values()), "per_topic": {f"{d}|{t}": s for d, v in per_dom.items() for t, s in v.items()}}
-json.dump(res, open(f"{a.out}/metrics_{a.sub}_{a.arm}_f{a.fold}.json", "w"))
-print(json.dumps({k: v for k, v in res.items() if k != "per_topic"}), flush=True)
+        os.makedirs(f"{U}/{TR}/{dom}", exist_ok=True); write_run(f"{U}/{TR}/{dom}/run_2a_{a.unit}_train.trec", ranked, a.unit)
+meta |= {"held_topics": len(held), "infer_pairs": n_pairs, "infer_s": round(time.time() - t0, 1),
+         "infer_peak_mem_mib": round(torch.cuda.max_memory_allocated() / 2 ** 20) if dev == "cuda" else None}
+with gzip.open(f"{U}/scores.json.gz", "wt") as f: json.dump(scores, f)
+json.dump(meta, open(f"{U}/meta.json", "w"), indent=1); log.close()
+open(f"{U}/DONE", "w").write(str(len(held)))
+print(json.dumps(meta), flush=True)
