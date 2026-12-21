@@ -1,5 +1,7 @@
 """Build the Phase 1B Kaggle training job: private inputs dataset + a notebook that runs a queue of units on both T4s.
-usage: make_train_kernel.py UNITS.json [--done DIR]
+usage: make_train_kernel.py UNITS.json [--done DIR] [--max_session_s S]
+With --max_session_s, no unit starts after S minus the slowest unit wall time seen so far (or 2,400 s before any),
+and running units are killed at S, so the session cannot run past the budget.
 UNITS.json: [{"unit": "mini_A_f0", "args": ["--arm", "A", "--fold", "0", ...]}, ...], longest first.
 Resume: units whose DONE marker exists under --done (outputs downloaded from earlier sessions) are shipped in the
 inputs dataset and skipped. Each unit is a subprocess pinned to one GPU; two workers pull from one queue.
@@ -9,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{HERE}/.
 from reteco.evaluation import read_run, write_run
 OWNER, SLUG, DS, K = "asifzaman2743", "reteco-p1b-train", "reteco-p1b-inputs", 100
 units = json.load(open(sys.argv[1])); done = sys.argv[sys.argv.index("--done") + 1] if "--done" in sys.argv else None
+MAX_S = int(sys.argv[sys.argv.index("--max_session_s") + 1]) if "--max_session_s" in sys.argv else 10 ** 9
 d = f"dist/{DS}"; shutil.rmtree(d, ignore_errors=True); os.makedirs(f"{d}/negatives")
 for f in glob.glob("results/phase1b/negatives/arms_2a_*"): shutil.copy(f, f"{d}/negatives/")
 TR = "track2_recor"
@@ -41,7 +44,7 @@ st = json.load(open(f'{NEG}/arms_2a_stats.json'))
 for f, h in st['sha256'].items():
     assert hashlib.sha256(open(f'{NEG}/{f}', 'rb').read()).hexdigest() == h, f
 print('dataset and selections verified', flush=True)
-UNITS = json.load(open(f'{INP}/units.json'))
+UNITS = json.load(open(f'{INP}/units.json')); MAX_S = """ + str(MAX_S) + """
 os.makedirs(OUT, exist_ok=True)
 for u in glob.glob('/kaggle/input/**/done/*/DONE', recursive=True):
     shutil.copytree(os.path.dirname(u), f'{OUT}/{os.path.basename(os.path.dirname(u))}', dirs_exist_ok=True)
@@ -50,20 +53,24 @@ meta = {'code_commit': open(f'{CODE}/GIT_COMMIT').read().strip(), 'data_revision
         'torch': torch.__version__, 'transformers': transformers.__version__, 'gpus': [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())],
         'units': [u['unit'] for u in UNITS], 'resumed': sorted(os.listdir(OUT)), 'setup_s': round(time.time() - T0)}
 print(meta, flush=True)"""),
-code("""t1 = time.time(); q = queue.Queue(); [q.put(u) for u in UNITS]; fail, timing, mem = [], {}, [0, 0]
+code("""t1 = time.time(); q = queue.Queue(); [q.put(u) for u in UNITS]; fail, timing, mem, skipped = [], {}, [0, 0], []
 def worker(g):
     while True:
         try: u = q.get_nowait()
         except queue.Empty: return
         if os.path.exists(f"{OUT}/{u['unit']}/DONE"): continue
+        if time.time() - T0 + max([v['wall_s'] for v in timing.values()] or [2400]) > MAX_S:
+            print(f'[gpu{g}] budget: not starting', u['unit'], flush=True); skipped.append(u['unit']); continue
         t = time.time()
         c = [sys.executable, '-u', f'{CODE}/scripts/train_reranker.py', '--data', DATA, '--inputs', IN, '--out', OUT, '--unit', u['unit'], *u['args']]
         p = subprocess.Popen(c, env={**os.environ, 'CUDA_VISIBLE_DEVICES': str(g)}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        killer = threading.Timer(max(1, MAX_S - (time.time() - T0)), p.kill); killer.daemon = True; killer.start()
         tail = []
         for l in p.stdout:
             tail = (tail + [l])[-30:]
             if 'step' in l or 'rror' in l or '"unit"' in l: print(f'[gpu{g}]', l, end='', flush=True)
-        if p.wait(): fail.append(u['unit']); print(f'[gpu{g}] FAILED', u['unit'], ''.join(tail), flush=True)
+        rc = p.wait(); killer.cancel()
+        if rc: fail.append(u['unit']); print(f'[gpu{g}] FAILED', u['unit'], ''.join(tail), flush=True)
         timing[u['unit']] = {'gpu': g, 'wall_s': round(time.time() - t)}
 def watch():
     while not stop.is_set():
@@ -79,9 +86,9 @@ for u in UNITS:
     ok = os.path.exists(f'{U}/DONE') and os.path.exists(f'{U}/meta.json') and os.path.exists(f'{U}/scores.json.gz')
     if ok:
         m = json.load(open(f'{U}/meta.json')); ok = int(open(f'{U}/DONE').read()) == m['held_topics'] > 0
-    if not ok: bad.append(u['unit'])
+    if not ok and u['unit'] not in skipped: bad.append(u['unit'])
 meta |= {'queue_wall_s': round(time.time() - t1), 'total_wall_s': round(time.time() - T0), 'peak_gpu_mem_mib': mem, 'unit_timing': timing,
-         'failed': fail, 'invalid': bad}
+         'failed': fail, 'invalid': bad, 'skipped_for_budget': skipped, 'max_session_s': MAX_S}
 json.dump(meta, open(f'{OUT}/session_meta_{int(T0)}.json', 'w'), indent=1); print(meta, flush=True)
 assert not fail and not bad""")]
 k = f"notebooks/kaggle/{SLUG}"; os.makedirs(k, exist_ok=True)

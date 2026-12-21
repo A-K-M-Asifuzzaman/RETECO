@@ -45,7 +45,7 @@ nd = lambda m: {k: v["nDCG@10"] for k, v in m.items()}
 FSM = score_lists({(d, t): l for d in DOMS for t, l in fs[d].items()})
 sub = lambda m, keys: {k: m[k] for k in keys}
 
-if sys.argv[1] == "diag": pass
+if __name__ != "__main__" or sys.argv[1] == "diag": pass
 elif sys.argv[1] == "probe":
     res = {}
     for u in sorted(p for a in sys.argv[2:] for p in glob.glob(f"{a}/*") if os.path.exists(f"{p}/DONE")):
@@ -79,7 +79,7 @@ else:
     json.dump(res, open(f"results/phase1b/controlled_{P}.json", "w"), indent=1)
     print(json.dumps(res["metrics"], indent=1)); print({k: (round(v["delta"], 4), [round(x, 4) for x in v["ci95"]], round(v["p_randomization"], 4), v.get("holm_reject")) for k, v in tests.items()}); print(rule)
 
-if sys.argv[1] == "diag":   # diag DIR UNIT [UNIT ...]: why the trained reranker trails the first stage (fold-0 probe)
+if __name__ == "__main__" and sys.argv[1] == "diag":   # diag DIR UNIT [UNIT ...]: why the trained reranker trails the first stage (fold-0 probe)
     from reteco import data as Dm
     turn, reuse = {}, {}
     for d in DOMS:

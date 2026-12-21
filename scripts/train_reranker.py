@@ -96,7 +96,9 @@ if a.arm != "zeroshot":
     meta |= {"n_groups": len(groups), "n_neg": n_neg, "steps": steps, "train_s": round(time.time() - t0, 1),
              "train_peak_mem_mib": round(torch.cuda.max_memory_allocated() / 2 ** 20) if dev == "cuda" else None}
     if a.save_model:
-        model.half().save_pretrained(f"{U}/model", safe_serialization=True); tok.save_pretrained(f"{U}/model"); model.float()
+        # fp16 copy of the weights; the live model stays fp32, so inference is identical with or without --save_model
+        model.save_pretrained(f"{U}/model", state_dict={k: v.detach().half().cpu() for k, v in model.state_dict().items()}, safe_serialization=True)
+        tok.save_pretrained(f"{U}/model")
 
 model.eval(); t0 = time.time(); scores, n_pairs = {}, 0
 if dev == "cuda": torch.cuda.reset_peak_memory_stats()
