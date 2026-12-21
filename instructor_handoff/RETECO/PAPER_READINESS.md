@@ -23,7 +23,7 @@ Checked 21 December 2026 against [semeval.github.io/paper-requirements.html](htt
 | Style files of the co-located *ACL conference | official `acl.sty` in `preprint` mode: non-anonymous, page numbers shown for review |
 | Not anonymous (SemEval papers carry author names) | author: A K M Asifuzzaman, East Delta University, Bangladesh |
 | At most 5 pages for a single-task system paper; references and appendices not counted | the body ends on page 4 |
-| Title "Team Name at SemEval-2027 Task 1: …" | **open:** no team name is registered, so the prefix is left out on purpose |
+| Title "Team Name at SemEval-2027 Task 1: …" | **done:** team name `edu_retecode` (given by the instructor) is in the title; its spelling must match the name registered with the organizers |
 | Cite the task description paper (placeholder allowed until the official BibTeX is released) | placeholder `reteco2027task`, clearly labelled |
 | State the data language | "English", in the abstract and introduction |
 | Code URL if released | the repository URL is in the introduction |

@@ -120,7 +120,7 @@ Method: paired bootstrap, 10,000 resamples, stratified by domain and clustered b
 
 - **Conversation history at test time:** the organizers must confirm that the test release provides each turn's `conversation_history`. System E depends on it.
 - **Test data:** not yet released.
-- **Team name:** none registered yet.
+- **Team name:** `edu_retecode`, given by the instructor and used in the paper title; still to be registered with the organizers under that exact spelling.
 - **Task citation:** the task-paper citation is a placeholder.
 
 ## 13. Status
