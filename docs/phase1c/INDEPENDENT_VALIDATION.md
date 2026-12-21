@@ -73,3 +73,28 @@ Whether E beats B is reported separately (E − B, Holm-corrected) and does not 
 
 - **Budget:** at most 2 Kaggle GPU hours. The job refuses to start a unit that could not finish by 6,900 s and kills any unit still running then.
 - **Out of scope:** dev, the hidden test set, OpenAI, the typed-negative A/B/C experiment and temporal TRACE.
+
+---
+
+## Results (added after the run; the plan above is unchanged)
+
+- **Provenance.** Folds 1–4 were trained at the frozen commit `f6200db` (Kaggle `reteco-p1b-train` version 3), with 0 failed units and 0 skipped for budget. Fold 0 is reused from Phase 1B (version 2, code `0cd043c`). The analysis ran with `scripts/p1c_analyze.py` exactly as committed.
+- **Primary population:** folds 1–4, 1,669 topics, 393 conversations.
+
+| | System | nDCG@10 | MRR | R@10 | R@100 |
+|---|---|---:|---:|---:|---:|
+| A | BM25 + history | 0.4602 | 0.4747 | 0.5936 | 0.8357 |
+| B | Global first stage | 0.4786 | 0.4903 | 0.6367 | 0.9066 |
+| C | Domain-aware fusion | 0.5109 | 0.5285 | 0.6636 | 0.9035 |
+| D | Trained reranker alone | 0.4463 | 0.4561 | 0.6173 | 0.9066 |
+| E | **Reranker + first stage (RRF)** | **0.5658** | **0.5823** | **0.7230** | 0.9066 |
+
+**Primary comparison:** E − C = **+0.0549 [+0.0361, +0.0738]**, p < 0.001, or +10.7% relative.
+
+### Gate: PASS
+
+The interval lies entirely above zero. Recommendation: freeze E as the Track 2a candidate configuration.
+
+E also beats the global first stage on its own: E − B = +0.0872 [+0.0687, +0.1052], significant after Holm correction.
+
+Details: `FIVE_FOLD_RESULTS.md`, `STATISTICAL_COMPARISONS.md`.

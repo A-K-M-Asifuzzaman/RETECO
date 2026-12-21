@@ -1,18 +1,20 @@
 # Research execution status
 
-Updated 21 December 2026. **Phase 1B is complete and stopped after its precondition gate**, waiting for review. Phase 1A was stopped at its gate, and its pull request (#1) is still open.
+Updated 21 December 2026. **Phase 1C is complete: its gate passed, and it stopped before any dev evaluation.** Phase 1A (PR #1) and Phase 1B (PR #2) are still open; nothing has been merged.
 
 ## Where things are
 
 - **Branches:**
   - `research/reteco-phase1a` (PR #1);
-  - `research/reteco-phase1b`, which stacks on Phase 1A and has its own PR.
+  - `research/reteco-phase1b`, which stacks on Phase 1A (PR #2);
+  - `research/reteco-phase1c`, which stacks on Phase 1B and has its own PR.
   - `main` is untouched.
 - **Data:** RETECO v1.1 at Hugging Face revision `c21e10b`. `data/reteco_v1.1` is a symlink to the verified copy.
 - **Caches** (ignored by git): `embeddings/`, `indexes/bm25/`, `results/**/*.trec`, `results/phase1b/negatives/arms_2a_f*.jsonl` (rebuilt by `scripts/build_arms.py`; hashes in `arms_2a_stats.json`), and `results/phase1b/kaggle/`.
 - **GPU:** Kaggle only, never the Mac's GPU.
-  - Phase 1B used 0.56 GPU hours.
-  - The weekly quota stands at 3.61 of 30 h and resets on 26 December.
+  - Phase 1B used 0.56 GPU hours, Phase 1C 1.20.
+  - The weekly quota stands at 4.81 of 30 h and resets on 26 December.
+  - The four Phase 1C fold checkpoints are in `results/phase1c/kaggle/` (not in git) and in the Kaggle notebook output.
 - **OpenAI API:** not used. No key is configured.
 
 ## Strongest validated systems
@@ -22,11 +24,12 @@ Updated 21 December 2026. **Phase 1B is complete and stopped after its precondit
 | 1a | `P1A-T1A-FINAL` (hybrid + zero-shot reranker) | dev 0.2937, scored once (BM25 0.1147) |
 | 1b | `P1A-T1B-FINAL` | dev 0.3067, scored once (BM25 0.1177) |
 | 2a, dev | official BM25 + history | dev 0.4379; the Phase 1A first stage scored 0.4228 on dev, not significantly different |
-| 2a, train out of fold | `P1B-T2A-DOMFUSE` domain-aware fusion | 0.5091, vs first stage +0.028 [0.018, 0.039]; never evaluated on dev |
+| 2a, train out of fold | **`P1C-T2A-FUSION-OOF`: first stage + trained bge-reranker-base, RRF** | 0.5708 over five folds; confirmatory folds 1–4 +0.055 [0.036, 0.074] over domain-aware fusion (`P1B-T2A-DOMFUSE`, 0.5091); not yet on dev |
 
-## Phase 1B in one paragraph
+## Phases 1B and 1C in brief
 
-The question was whether constraint-typed hard negatives help a Track 2a reranker beyond negatives of matched rank. That question was **not tested**. The pre-registered precondition failed: a reranker trained on standard hard negatives did not beat the first stage on fold 0 (MiniLM −0.032 [−0.082, +0.024]; bge-reranker-base −0.027). The diagnosis is that the reranker loses on later turns, where gold was already used earlier in the conversation and the first stage can read the whole conversation. Fused with the first stage, the trained reranker gains +0.07 to +0.10 on fold 0 (exploratory). Read `docs/phase1b/RESEARCH_VERDICT.md` first.
+- **Phase 1B:** the typed-negative hypothesis was not tested, because a reranker trained on standard hard negatives did not beat the first stage on its own.
+- **Phase 1C:** a pre-registered five-fold check confirmed the exploratory finding that fusing that reranker with the first stage helps. Read `docs/phase1c/INSTRUCTOR_SUMMARY.md` first, then `docs/phase1c/FINAL_RETECO_RECOMMENDATION.md`.
 
 ## Rules this project keeps
 
@@ -44,4 +47,10 @@ for t in tests/test_*.py; do .venv/bin/python $t; done
 .venv/bin/python scripts/p1b_analyze.py probe results/phase1b/kaggle/probe/p1b   # needs the Kaggle outputs
 ```
 
-Next step, after review and approval: `docs/phase1b/NEXT_PHASE_RECOMMENDATION.md`, a five-fold run of bge-reranker-base Arm A fused with the first stage, about 1 Kaggle GPU hour.
+To re-run the Phase 1C analysis (needs the Kaggle outputs):
+
+```bash
+.venv/bin/python scripts/p1c_analyze.py --units results/phase1b/kaggle/probe/p1b results/phase1c/kaggle/p1b
+```
+
+Next step, after approval: retrain the Track 2a reranker on all train data, then run one pre-registered dev evaluation of the fused system (`docs/phase1c/FINAL_RETECO_RECOMMENDATION.md`).

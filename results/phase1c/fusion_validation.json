@@ -1,0 +1,918 @@
+{
+ "units": {
+  "0": "results/phase1b/kaggle/probe/p1b/base_A_f0",
+  "1": "results/phase1c/kaggle/p1b/base_A_f1",
+  "2": "results/phase1c/kaggle/p1b/base_A_f2",
+  "3": "results/phase1c/kaggle/p1b/base_A_f3",
+  "4": "results/phase1c/kaggle/p1b/base_A_f4"
+ },
+ "folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "primary_folds": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "primary_confirmatory": {
+  "topics": 1669,
+  "conversations": 393,
+  "metrics": {
+   "bm25_hist": {
+    "nDCG@10": 0.46019,
+    "MRR": 0.47471,
+    "R@10": 0.5936,
+    "R@100": 0.83568
+   },
+   "first_stage": {
+    "nDCG@10": 0.47862,
+    "MRR": 0.4903,
+    "R@10": 0.63669,
+    "R@100": 0.9066
+   },
+   "domain_fusion": {
+    "nDCG@10": 0.51094,
+    "MRR": 0.52847,
+    "R@10": 0.66355,
+    "R@100": 0.90353
+   },
+   "rerank": {
+    "nDCG@10": 0.44625,
+    "MRR": 0.45607,
+    "R@10": 0.61734,
+    "R@100": 0.9066
+   },
+   "rerank+fs": {
+    "nDCG@10": 0.56582,
+    "MRR": 0.58227,
+    "R@10": 0.72298,
+    "R@100": 0.9066
+   }
+  },
+  "tests": {
+   "E-C": {
+    "delta": 0.0548795665501786,
+    "ci95": [
+     0.03609418553970894,
+     0.07384669241461439
+    ],
+    "p_randomization": 9.999000099990002e-05,
+    "cohens_dz": 0.14181863809735082,
+    "n_topics": 1669,
+    "n_clusters": 393,
+    "macro": "domain",
+    "relative": 0.1074,
+    "delta_other_metrics": {
+     "MRR": 0.0538,
+     "R@10": 0.05943,
+     "R@100": 0.00307
+    }
+   },
+   "E-B": {
+    "delta": 0.08719788591452567,
+    "ci95": [
+     0.0687303146706761,
+     0.10524549962293439
+    ],
+    "p_randomization": 9.999000099990002e-05,
+    "cohens_dz": 0.28210691140098665,
+    "n_topics": 1669,
+    "n_clusters": 393,
+    "macro": "domain",
+    "holm_reject": true,
+    "relative": 0.1822,
+    "delta_other_metrics": {
+     "MRR": 0.09197,
+     "R@10": 0.08629,
+     "R@100": 0.0
+    }
+   },
+   "E-A": {
+    "delta": 0.10562876099091963,
+    "ci95": [
+     0.08345057754303112,
+     0.12781641371857283
+    ],
+    "p_randomization": 9.999000099990002e-05,
+    "cohens_dz": 0.22567111725654257,
+    "n_topics": 1669,
+    "n_clusters": 393,
+    "macro": "domain",
+    "holm_reject": true,
+    "relative": 0.2295,
+    "delta_other_metrics": {
+     "MRR": 0.10756,
+     "R@10": 0.12938,
+     "R@100": 0.07092
+    }
+   },
+   "D-B": {
+    "delta": -0.032375352980376186,
+    "ci95": [
+     -0.062413829978900964,
+     -0.002013140263263957
+    ],
+    "p_randomization": 0.0542945705429457,
+    "cohens_dz": -0.10597895616174031,
+    "n_topics": 1669,
+    "n_clusters": 393,
+    "macro": "domain",
+    "holm_reject": false,
+    "relative": -0.0676,
+    "delta_other_metrics": {
+     "MRR": -0.03423,
+     "R@10": -0.01935,
+     "R@100": 0.0
+    }
+   },
+   "D-C": {
+    "delta": -0.06469367234472326,
+    "ci95": [
+     -0.09339625884809338,
+     -0.03619344986900683
+    ],
+    "p_randomization": 9.999000099990002e-05,
+    "cohens_dz": -0.19366837350888516,
+    "n_topics": 1669,
+    "n_clusters": 393,
+    "macro": "domain",
+    "holm_reject": true,
+    "relative": -0.1266,
+    "delta_other_metrics": {
+     "MRR": -0.0724,
+     "R@10": -0.04621,
+     "R@100": 0.00307
+    }
+   },
+   "C-B": {
+    "delta": 0.032318319364347065,
+    "ci95": [
+     0.02068467947767414,
+     0.04367522914968024
+    ],
+    "p_randomization": 9.999000099990002e-05,
+    "cohens_dz": 0.17891982245122454,
+    "n_topics": 1669,
+    "n_clusters": 393,
+    "macro": "domain",
+    "holm_reject": true,
+    "relative": 0.0675,
+    "delta_other_metrics": {
+     "MRR": 0.03817,
+     "R@10": 0.02686,
+     "R@100": -0.00307
+    }
+   }
+  },
+  "per_domain_nDCG@10": {
+   "biology": {
+    "topics": 196,
+    "bm25_hist": 0.6517,
+    "first_stage": 0.5677,
+    "domain_fusion": 0.634,
+    "rerank": 0.6764,
+    "rerank+fs": 0.6839
+   },
+   "drones": {
+    "topics": 81,
+    "bm25_hist": 0.3194,
+    "first_stage": 0.4215,
+    "domain_fusion": 0.4421,
+    "rerank": 0.4552,
+    "rerank+fs": 0.5614
+   },
+   "earth_science": {
+    "topics": 249,
+    "bm25_hist": 0.6452,
+    "first_stage": 0.557,
+    "domain_fusion": 0.6452,
+    "rerank": 0.4855,
+    "rerank+fs": 0.6406
+   },
+   "economics": {
+    "topics": 151,
+    "bm25_hist": 0.4788,
+    "first_stage": 0.5017,
+    "domain_fusion": 0.5093,
+    "rerank": 0.4095,
+    "rerank+fs": 0.5495
+   },
+   "hardware": {
+    "topics": 104,
+    "bm25_hist": 0.2894,
+    "first_stage": 0.3464,
+    "domain_fusion": 0.3142,
+    "rerank": 0.275,
+    "rerank+fs": 0.4252
+   },
+   "law": {
+    "topics": 131,
+    "bm25_hist": 0.2756,
+    "first_stage": 0.3545,
+    "domain_fusion": 0.3863,
+    "rerank": 0.4142,
+    "rerank+fs": 0.5212
+   },
+   "medicalsciences": {
+    "topics": 106,
+    "bm25_hist": 0.1776,
+    "first_stage": 0.2883,
+    "domain_fusion": 0.4064,
+    "rerank": 0.4754,
+    "rerank+fs": 0.5122
+   },
+   "politics": {
+    "topics": 135,
+    "bm25_hist": 0.4327,
+    "first_stage": 0.4795,
+    "domain_fusion": 0.4839,
+    "rerank": 0.449,
+    "rerank+fs": 0.6143
+   },
+   "psychology": {
+    "topics": 185,
+    "bm25_hist": 0.5736,
+    "first_stage": 0.5918,
+    "domain_fusion": 0.5889,
+    "rerank": 0.4544,
+    "rerank+fs": 0.5777
+   },
+   "robotics": {
+    "topics": 147,
+    "bm25_hist": 0.5962,
+    "first_stage": 0.532,
+    "domain_fusion": 0.5782,
+    "rerank": 0.3729,
+    "rerank+fs": 0.5302
+   },
+   "sustainable_living": {
+    "topics": 184,
+    "bm25_hist": 0.6219,
+    "first_stage": 0.6246,
+    "domain_fusion": 0.6319,
+    "rerank": 0.4411,
+    "rerank+fs": 0.6079
+   }
+  },
+  "by_turn": {
+   "1": {
+    "topics": 393,
+    "bm25_hist": 0.2691,
+    "first_stage": 0.3349,
+    "domain_fusion": 0.3572,
+    "rerank": 0.3369,
+    "rerank+fs": 0.4499,
+    "E-C_delta": 0.0928,
+    "E-C_ci95": [
+     0.0667,
+     0.1191
+    ],
+    "E-B_delta": 0.1151,
+    "E-B_ci95": [
+     0.0911,
+     0.1404
+    ],
+    "D-B_delta": 0.002,
+    "D-B_ci95": [
+     -0.0321,
+     0.0383
+    ]
+   },
+   "2": {
+    "topics": 393,
+    "bm25_hist": 0.5047,
+    "first_stage": 0.51,
+    "domain_fusion": 0.5458,
+    "rerank": 0.515,
+    "rerank+fs": 0.6158,
+    "E-C_delta": 0.0699,
+    "E-C_ci95": [
+     0.0424,
+     0.0971
+    ],
+    "E-B_delta": 0.1058,
+    "E-B_ci95": [
+     0.0798,
+     0.1318
+    ],
+    "D-B_delta": 0.005,
+    "D-B_ci95": [
+     -0.0347,
+     0.0441
+    ]
+   },
+   "3": {
+    "topics": 393,
+    "bm25_hist": 0.5189,
+    "first_stage": 0.5248,
+    "domain_fusion": 0.556,
+    "rerank": 0.4484,
+    "rerank+fs": 0.5823,
+    "E-C_delta": 0.0263,
+    "E-C_ci95": [
+     -0.0035,
+     0.0555
+    ],
+    "E-B_delta": 0.0575,
+    "E-B_ci95": [
+     0.0282,
+     0.0871
+    ],
+    "D-B_delta": -0.0764,
+    "D-B_ci95": [
+     -0.1197,
+     -0.0337
+    ]
+   },
+   "4": {
+    "topics": 227,
+    "bm25_hist": 0.5329,
+    "first_stage": 0.5351,
+    "domain_fusion": 0.5648,
+    "rerank": 0.4654,
+    "rerank+fs": 0.5842,
+    "E-C_delta": 0.0194,
+    "E-C_ci95": [
+     -0.0186,
+     0.0567
+    ],
+    "E-B_delta": 0.0491,
+    "E-B_ci95": [
+     0.0153,
+     0.0823
+    ],
+    "D-B_delta": -0.0698,
+    "D-B_ci95": [
+     -0.1239,
+     -0.0157
+    ]
+   },
+   "5+": {
+    "topics": 263,
+    "bm25_hist": 0.5261,
+    "first_stage": 0.5379,
+    "domain_fusion": 0.5812,
+    "rerank": 0.5124,
+    "rerank+fs": 0.6381,
+    "E-C_delta": 0.0569,
+    "E-C_ci95": [
+     0.0155,
+     0.1033
+    ],
+    "E-B_delta": 0.1002,
+    "E-B_ci95": [
+     0.0619,
+     0.1457
+    ],
+    "D-B_delta": -0.0254,
+    "D-B_ci95": [
+     -0.1022,
+     0.0574
+    ]
+   }
+  },
+  "by_evidence": {
+   "first turn": {
+    "topics": 393,
+    "bm25_hist": 0.2691,
+    "first_stage": 0.3349,
+    "domain_fusion": 0.3572,
+    "rerank": 0.3369,
+    "rerank+fs": 0.4499,
+    "E-C_delta": 0.0928,
+    "E-C_ci95": [
+     0.0667,
+     0.1191
+    ],
+    "E-B_delta": 0.1151,
+    "E-B_ci95": [
+     0.0911,
+     0.1404
+    ],
+    "D-B_delta": 0.002,
+    "D-B_ci95": [
+     -0.0321,
+     0.0383
+    ]
+   },
+   "gold reused from earlier turns": {
+    "topics": 1154,
+    "bm25_hist": 0.5587,
+    "first_stage": 0.5602,
+    "domain_fusion": 0.5976,
+    "rerank": 0.5007,
+    "rerank+fs": 0.6367,
+    "E-C_delta": 0.039,
+    "E-C_ci95": [
+     0.0144,
+     0.0614
+    ],
+    "E-B_delta": 0.0765,
+    "E-B_ci95": [
+     0.0522,
+     0.0991
+    ],
+    "D-B_delta": -0.0595,
+    "D-B_ci95": [
+     -0.0984,
+     -0.0233
+    ]
+   },
+   "only new gold": {
+    "topics": 122,
+    "bm25_hist": 0.1842,
+    "first_stage": 0.2219,
+    "domain_fusion": 0.2334,
+    "rerank": 0.3102,
+    "rerank+fs": 0.3279,
+    "E-C_delta": 0.0945,
+    "E-C_ci95": [
+     0.0521,
+     0.1405
+    ],
+    "E-B_delta": 0.106,
+    "E-B_ci95": [
+     0.0682,
+     0.1445
+    ],
+    "D-B_delta": 0.0883,
+    "D-B_ci95": [
+     0.0347,
+     0.1404
+    ]
+   }
+  }
+ },
+ "descriptive_all_folds": {
+  "topics": 2113,
+  "conversations": 496,
+  "metrics": {
+   "bm25_hist": {
+    "nDCG@10": 0.45409,
+    "MRR": 0.46956,
+    "R@10": 0.59089,
+    "R@100": 0.82928
+   },
+   "first_stage": {
+    "nDCG@10": 0.48086,
+    "MRR": 0.49489,
+    "R@10": 0.63919,
+    "R@100": 0.90502
+   },
+   "domain_fusion": {
+    "nDCG@10": 0.50907,
+    "MRR": 0.52606,
+    "R@10": 0.66042,
+    "R@100": 0.89735
+   },
+   "rerank": {
+    "nDCG@10": 0.44977,
+    "MRR": 0.46101,
+    "R@10": 0.62003,
+    "R@100": 0.90502
+   },
+   "rerank+fs": {
+    "nDCG@10": 0.57075,
+    "MRR": 0.58914,
+    "R@10": 0.7276,
+    "R@100": 0.90502
+   }
+  },
+  "tests": {
+   "E-C": {
+    "delta": 0.06167919582964261,
+    "ci95": [
+     0.04477288506920884,
+     0.07791582546012857
+    ],
+    "p_randomization": 9.999000099990002e-05,
+    "cohens_dz": 0.1656669818646048,
+    "n_topics": 2113,
+    "n_clusters": 496,
+    "macro": "domain",
+    "relative": 0.1212,
+    "delta_other_metrics": {
+     "MRR": 0.06308,
+     "R@10": 0.06718,
+     "R@100": 0.00767
+    }
+   },
+   "E-B": {
+    "delta": 0.08988724754001041,
+    "ci95": [
+     0.07354523616835006,
+     0.10555382049544128
+    ],
+    "p_randomization": 9.999000099990002e-05,
+    "cohens_dz": 0.3019097861091572,
+    "n_topics": 2113,
+    "n_clusters": 496,
+    "macro": "domain",
+    "holm_reject": true,
+    "relative": 0.1869,
+    "delta_other_metrics": {
+     "MRR": 0.09425,
+     "R@10": 0.08841,
+     "R@100": 0.0
+    }
+   },
+   "E-A": {
+    "delta": 0.11666640242661623,
+    "ci95": [
+     0.09712006620437082,
+     0.13580610724972061
+    ],
+    "p_randomization": 9.999000099990002e-05,
+    "cohens_dz": 0.2599414981248749,
+    "n_topics": 2113,
+    "n_clusters": 496,
+    "macro": "domain",
+    "holm_reject": true,
+    "relative": 0.2569,
+    "delta_other_metrics": {
+     "MRR": 0.11958,
+     "R@10": 0.13671,
+     "R@100": 0.07574
+    }
+   },
+   "D-B": {
+    "delta": -0.031089922666240884,
+    "ci95": [
+     -0.05788320937422337,
+     -0.004489051826634976
+    ],
+    "p_randomization": 0.0347965203479652,
+    "cohens_dz": -0.09951324141449,
+    "n_topics": 2113,
+    "n_clusters": 496,
+    "macro": "domain",
+    "holm_reject": true,
+    "relative": -0.0647,
+    "delta_other_metrics": {
+     "MRR": -0.03388,
+     "R@10": -0.01916,
+     "R@100": 0.0
+    }
+   },
+   "D-C": {
+    "delta": -0.059297974376608685,
+    "ci95": [
+     -0.08514105730106389,
+     -0.034031952035520334
+    ],
+    "p_randomization": 9.999000099990002e-05,
+    "cohens_dz": -0.1794533206423712,
+    "n_topics": 2113,
+    "n_clusters": 496,
+    "macro": "domain",
+    "holm_reject": true,
+    "relative": -0.1165,
+    "delta_other_metrics": {
+     "MRR": -0.06505,
+     "R@10": -0.04039,
+     "R@100": 0.00767
+    }
+   },
+   "C-B": {
+    "delta": 0.0282080517103678,
+    "ci95": [
+     0.018218204947296143,
+     0.038468022074644295
+    ],
+    "p_randomization": 9.999000099990002e-05,
+    "cohens_dz": 0.16349346751487243,
+    "n_topics": 2113,
+    "n_clusters": 496,
+    "macro": "domain",
+    "holm_reject": true,
+    "relative": 0.0587,
+    "delta_other_metrics": {
+     "MRR": 0.03117,
+     "R@10": 0.02123,
+     "R@100": -0.00767
+    }
+   }
+  },
+  "per_domain_nDCG@10": {
+   "biology": {
+    "topics": 247,
+    "bm25_hist": 0.6337,
+    "first_stage": 0.5493,
+    "domain_fusion": 0.6196,
+    "rerank": 0.6704,
+    "rerank+fs": 0.6767
+   },
+   "drones": {
+    "topics": 104,
+    "bm25_hist": 0.3162,
+    "first_stage": 0.4407,
+    "domain_fusion": 0.4553,
+    "rerank": 0.4691,
+    "rerank+fs": 0.5765
+   },
+   "earth_science": {
+    "topics": 321,
+    "bm25_hist": 0.635,
+    "first_stage": 0.5557,
+    "domain_fusion": 0.635,
+    "rerank": 0.4868,
+    "rerank+fs": 0.6366
+   },
+   "economics": {
+    "topics": 196,
+    "bm25_hist": 0.4593,
+    "first_stage": 0.4912,
+    "domain_fusion": 0.4944,
+    "rerank": 0.385,
+    "rerank+fs": 0.5316
+   },
+   "hardware": {
+    "topics": 130,
+    "bm25_hist": 0.2935,
+    "first_stage": 0.3418,
+    "domain_fusion": 0.3161,
+    "rerank": 0.2991,
+    "rerank+fs": 0.4454
+   },
+   "law": {
+    "topics": 164,
+    "bm25_hist": 0.2721,
+    "first_stage": 0.3572,
+    "domain_fusion": 0.391,
+    "rerank": 0.4344,
+    "rerank+fs": 0.5394
+   },
+   "medicalsciences": {
+    "topics": 139,
+    "bm25_hist": 0.2267,
+    "first_stage": 0.3722,
+    "domain_fusion": 0.4547,
+    "rerank": 0.5045,
+    "rerank+fs": 0.5708
+   },
+   "politics": {
+    "topics": 159,
+    "bm25_hist": 0.4423,
+    "first_stage": 0.4893,
+    "domain_fusion": 0.4935,
+    "rerank": 0.4319,
+    "rerank+fs": 0.6146
+   },
+   "psychology": {
+    "topics": 234,
+    "bm25_hist": 0.5558,
+    "first_stage": 0.5875,
+    "domain_fusion": 0.5826,
+    "rerank": 0.4425,
+    "rerank+fs": 0.5768
+   },
+   "robotics": {
+    "topics": 184,
+    "bm25_hist": 0.5803,
+    "first_stage": 0.5181,
+    "domain_fusion": 0.566,
+    "rerank": 0.3657,
+    "rerank+fs": 0.5153
+   },
+   "sustainable_living": {
+    "topics": 235,
+    "bm25_hist": 0.5801,
+    "first_stage": 0.5867,
+    "domain_fusion": 0.5916,
+    "rerank": 0.4582,
+    "rerank+fs": 0.5946
+   }
+  },
+  "by_turn": {
+   "1": {
+    "topics": 496,
+    "bm25_hist": 0.2636,
+    "first_stage": 0.3371,
+    "domain_fusion": 0.3577,
+    "rerank": 0.3436,
+    "rerank+fs": 0.4611,
+    "E-C_delta": 0.1034,
+    "E-C_ci95": [
+     0.0811,
+     0.1255
+    ],
+    "E-B_delta": 0.1239,
+    "E-B_ci95": [
+     0.1034,
+     0.1449
+    ],
+    "D-B_delta": 0.0065,
+    "D-B_ci95": [
+     -0.025,
+     0.0377
+    ]
+   },
+   "2": {
+    "topics": 496,
+    "bm25_hist": 0.5043,
+    "first_stage": 0.5131,
+    "domain_fusion": 0.5426,
+    "rerank": 0.5175,
+    "rerank+fs": 0.623,
+    "E-C_delta": 0.0804,
+    "E-C_ci95": [
+     0.0553,
+     0.104
+    ],
+    "E-B_delta": 0.1099,
+    "E-B_ci95": [
+     0.0876,
+     0.1317
+    ],
+    "D-B_delta": 0.0044,
+    "D-B_ci95": [
+     -0.0308,
+     0.0378
+    ]
+   },
+   "3": {
+    "topics": 496,
+    "bm25_hist": 0.5165,
+    "first_stage": 0.525,
+    "domain_fusion": 0.5536,
+    "rerank": 0.4587,
+    "rerank+fs": 0.5904,
+    "E-C_delta": 0.0368,
+    "E-C_ci95": [
+     0.0112,
+     0.0618
+    ],
+    "E-B_delta": 0.0654,
+    "E-B_ci95": [
+     0.0401,
+     0.0902
+    ],
+    "D-B_delta": -0.0663,
+    "D-B_ci95": [
+     -0.1069,
+     -0.0279
+    ]
+   },
+   "4": {
+    "topics": 290,
+    "bm25_hist": 0.5209,
+    "first_stage": 0.5359,
+    "domain_fusion": 0.5578,
+    "rerank": 0.4667,
+    "rerank+fs": 0.5878,
+    "E-C_delta": 0.0299,
+    "E-C_ci95": [
+     -0.0011,
+     0.0597
+    ],
+    "E-B_delta": 0.0518,
+    "E-B_ci95": [
+     0.0221,
+     0.0795
+    ],
+    "D-B_delta": -0.0693,
+    "D-B_ci95": [
+     -0.1157,
+     -0.0254
+    ]
+   },
+   "5+": {
+    "topics": 335,
+    "bm25_hist": 0.5112,
+    "first_stage": 0.5412,
+    "domain_fusion": 0.5788,
+    "rerank": 0.5053,
+    "rerank+fs": 0.6307,
+    "E-C_delta": 0.0519,
+    "E-C_ci95": [
+     0.013,
+     0.0949
+    ],
+    "E-B_delta": 0.0895,
+    "E-B_ci95": [
+     0.0528,
+     0.1307
+    ],
+    "D-B_delta": -0.0358,
+    "D-B_ci95": [
+     -0.1048,
+     0.0404
+    ]
+   }
+  },
+  "by_evidence": {
+   "first turn": {
+    "topics": 496,
+    "bm25_hist": 0.2636,
+    "first_stage": 0.3371,
+    "domain_fusion": 0.3577,
+    "rerank": 0.3436,
+    "rerank+fs": 0.4611,
+    "E-C_delta": 0.1034,
+    "E-C_ci95": [
+     0.0811,
+     0.1255
+    ],
+    "E-B_delta": 0.1239,
+    "E-B_ci95": [
+     0.1034,
+     0.1449
+    ],
+    "D-B_delta": 0.0065,
+    "D-B_ci95": [
+     -0.025,
+     0.0377
+    ]
+   },
+   "gold reused from earlier turns": {
+    "topics": 1455,
+    "bm25_hist": 0.5533,
+    "first_stage": 0.5623,
+    "domain_fusion": 0.5944,
+    "rerank": 0.5049,
+    "rerank+fs": 0.641,
+    "E-C_delta": 0.0466,
+    "E-C_ci95": [
+     0.0252,
+     0.0687
+    ],
+    "E-B_delta": 0.0787,
+    "E-B_ci95": [
+     0.0567,
+     0.099
+    ],
+    "D-B_delta": -0.0574,
+    "D-B_ci95": [
+     -0.0906,
+     -0.0257
+    ]
+   },
+   "only new gold": {
+    "topics": 162,
+    "bm25_hist": 0.1915,
+    "first_stage": 0.2313,
+    "domain_fusion": 0.2414,
+    "rerank": 0.3049,
+    "rerank+fs": 0.3229,
+    "E-C_delta": 0.0815,
+    "E-C_ci95": [
+     0.0399,
+     0.1266
+    ],
+    "E-B_delta": 0.0916,
+    "E-B_ci95": [
+     0.0611,
+     0.1264
+    ],
+    "D-B_delta": 0.0735,
+    "D-B_ci95": [
+     0.0272,
+     0.1234
+    ]
+   }
+  }
+ },
+ "per_fold_descriptive": {
+  "0": {
+   "bm25_hist": 0.43151,
+   "first_stage": 0.48684,
+   "domain_fusion": 0.50215,
+   "rerank": 0.45973,
+   "rerank+fs": 0.5875
+  },
+  "1": {
+   "bm25_hist": 0.46365,
+   "first_stage": 0.50664,
+   "domain_fusion": 0.52974,
+   "rerank": 0.48648,
+   "rerank+fs": 0.61528
+  },
+  "2": {
+   "bm25_hist": 0.47373,
+   "first_stage": 0.46063,
+   "domain_fusion": 0.49755,
+   "rerank": 0.41485,
+   "rerank+fs": 0.53242
+  },
+  "3": {
+   "bm25_hist": 0.43154,
+   "first_stage": 0.47701,
+   "domain_fusion": 0.50603,
+   "rerank": 0.41501,
+   "rerank+fs": 0.53298
+  },
+  "4": {
+   "bm25_hist": 0.47125,
+   "first_stage": 0.47103,
+   "domain_fusion": 0.5122,
+   "rerank": 0.46646,
+   "rerank+fs": 0.57901
+  }
+ },
+ "gate": "PASS"
+}

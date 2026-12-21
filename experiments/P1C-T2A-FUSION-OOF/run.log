@@ -1,0 +1,69 @@
+[{"stream_name":"stderr","time":5.496618221,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.496657042,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.248111569,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.248137391,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.248142081,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.248145845,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":6.783113858,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.783152372,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.783158123,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.783162095,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":24.925302194,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":24.925329124,"data":"\n"}
+,{"stream_name":"stderr","time":24.925333644,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":54.752156532,"data":"dataset and selections verified\n"}
+,{"stream_name":"stdout","time":67.160743094,"data":"{'code_commit': 'f6200dbdb0e431e931fc491f130ba60c1d1f4542', 'data_revision': 'c21e10ba8aa60eaa201f60fc4604364469c5ec17', 'python': '3.13.16', 'torch': '2.11.0+cu130', 'transformers': '5.17.0', 'gpus': ['Tesla T4', 'Tesla T4'], 'units': ['base_A_f1', 'base_A_f2', 'base_A_f3', 'base_A_f4'], 'resumed': [], 'setup_s': 59}\n"}
+,{"stream_name":"stdout","time":101.298953629,"data":"[gpu0][gpu1] /kaggle/input/datasets/asifzaman2743/reteco-code/scripts/train_reranker.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stdout","time":101.298989282,"data":" /kaggle/input/datasets/asifzaman2743/reteco-code/scripts/train_reranker.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stdout","time":101.30001267,"data":"[gpu0]   scaler.step(opt); scaler.update(); sched.step(); opt.zero_grad(set_to_none=True); step += 1\n"}
+,{"stream_name":"stdout","time":101.30002957,"data":"[gpu1]   scaler.step(opt); scaler.update(); sched.step(); opt.zero_grad(set_to_none=True); step += 1\n"}
+,{"stream_name":"stdout","time":269.352641087,"data":"[gpu1] [base_A_f2] step 100/866 loss 2.1058 171s\n"}
+,{"stream_name":"stdout","time":275.352627544,"data":"[gpu0] [base_A_f1] step 100/856 loss 1.2193 177s\n"}
+,{"stream_name":"stdout","time":453.956938619,"data":"[gpu1] [base_A_f2] step 200/866 loss 1.4220 356s\n"}
+,{"stream_name":"stdout","time":474.35500229,"data":"[gpu0] [base_A_f1] step 200/856 loss 1.1948 376s\n"}
+,{"stream_name":"stdout","time":638.48426109,"data":"[gpu1] [base_A_f2] step 300/866 loss 1.7725 540s\n"}
+,{"stream_name":"stdout","time":671.868100204,"data":"[gpu0] [base_A_f1] step 300/856 loss 0.9896 573s\n"}
+,{"stream_name":"stdout","time":822.006760307,"data":"[gpu1] [base_A_f2] step 400/866 loss 1.0602 724s\n"}
+,{"stream_name":"stdout","time":869.730347892,"data":"[gpu0] [base_A_f1] step 400/856 loss 1.8133 771s\n"}
+,{"stream_name":"stdout","time":1003.312285203,"data":"[gpu1] [base_A_f2] step 500/866 loss 0.8461 905s\n"}
+,{"stream_name":"stdout","time":1065.364727758,"data":"[gpu0] [base_A_f1] step 500/856 loss 0.2245 967s\n"}
+,{"stream_name":"stdout","time":1185.326682216,"data":"[gpu1] [base_A_f2] step 600/866 loss 0.1472 1087s\n"}
+,{"stream_name":"stdout","time":1261.266082495,"data":"[gpu0] [base_A_f1] step 600/856 loss 0.1779 1163s\n"}
+,{"stream_name":"stdout","time":1366.440321146,"data":"[gpu1] [base_A_f2] step 700/866 loss 0.7296 1268s\n"}
+,{"stream_name":"stdout","time":1456.587705166,"data":"[gpu0] [base_A_f1] step 700/856 loss 0.6049 1358s\n"}
+,{"stream_name":"stdout","time":1548.307240124,"data":"[gpu1] [base_A_f2] step 800/866 loss 1.2232 1450s\n"}
+,{"stream_name":"stdout","time":1651.194615564,"data":"[gpu0] [base_A_f1] step 800/856 loss 0.8996 1553s\n"}
+,{"stream_name":"stdout","time":2033.235694246,"data":"[gpu1] {\"limit\": 0, \"unit\": \"base_A_f2\", \"arm\": \"A\", \"fold\": 2, \"model\": \"BAAI/bge-reranker-base\", \"revision\": \"2cfc18c9415c912f9d8155881c133215df768a70\", \"rep\": \"budget\", \"epochs\": 2, \"lr\": 2e-05, \"bs_groups\": 8, \"micro_groups\": 2, \"max_len\": 512, \"q_max\": 64, \"p_min\": 256, \"k\": 100, \"seed\": 20270101, \"torch\": \"2.11.0+cu130\", \"transformers\": \"5.17.0\", \"gpu\": \"Tesla T4\", \"n_groups\": 3459, \"n_neg\": 7, \"steps\": 866, \"train_s\": 1568.3, \"train_peak_mem_mib\": 7810, \"held_topics\": 430, \"infer_pairs\": 43000, \"infer_s\": 365.5, \"infer_peak_mem_mib\": 4041}\n"}
+,{"stream_name":"stdout","time":2053.279505561,"data":"[gpu1] /kaggle/input/datasets/asifzaman2743/reteco-code/scripts/train_reranker.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stdout","time":2053.280695634,"data":"[gpu1]   scaler.step(opt); scaler.update(); sched.step(); opt.zero_grad(set_to_none=True); step += 1\n"}
+,{"stream_name":"stdout","time":2165.906894291,"data":"[gpu0] {\"limit\": 0, \"unit\": \"base_A_f1\", \"arm\": \"A\", \"fold\": 1, \"model\": \"BAAI/bge-reranker-base\", \"revision\": \"2cfc18c9415c912f9d8155881c133215df768a70\", \"rep\": \"budget\", \"epochs\": 2, \"lr\": 2e-05, \"bs_groups\": 8, \"micro_groups\": 2, \"max_len\": 512, \"q_max\": 64, \"p_min\": 256, \"k\": 100, \"seed\": 20270101, \"torch\": \"2.11.0+cu130\", \"transformers\": \"5.17.0\", \"gpu\": \"Tesla T4\", \"n_groups\": 3420, \"n_neg\": 7, \"steps\": 856, \"train_s\": 1661.0, \"train_peak_mem_mib\": 7820, \"held_topics\": 439, \"infer_pairs\": 43900, \"infer_s\": 405.5, \"infer_peak_mem_mib\": 4041}\n"}
+,{"stream_name":"stdout","time":2184.745806279,"data":"[gpu0] /kaggle/input/datasets/asifzaman2743/reteco-code/scripts/train_reranker.py:91: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stdout","time":2184.745883709,"data":"[gpu0]   scaler.step(opt); scaler.update(); sched.step(); opt.zero_grad(set_to_none=True); step += 1\n"}
+,{"stream_name":"stdout","time":2239.54213012,"data":"[gpu1] [base_A_f3] step 100/856 loss 1.6191 188s\n"}
+,{"stream_name":"stdout","time":2383.506720328,"data":"[gpu0] [base_A_f4] step 100/890 loss 1.4653 201s\n"}
+,{"stream_name":"stdout","time":2425.13154722,"data":"[gpu1] [base_A_f3] step 200/856 loss 1.1768 374s\n"}
+,{"stream_name":"stdout","time":2582.429021568,"data":"[gpu0] [base_A_f4] step 200/890 loss 1.4998 400s\n"}
+,{"stream_name":"stdout","time":2610.905242023,"data":"[gpu1] [base_A_f3] step 300/856 loss 0.8425 560s\n"}
+,{"stream_name":"stdout","time":2781.454724974,"data":"[gpu0] [base_A_f4] step 300/890 loss 1.4337 599s\n"}
+,{"stream_name":"stdout","time":2795.228055656,"data":"[gpu1] [base_A_f3] step 400/856 loss 1.0728 744s\n"}
+,{"stream_name":"stdout","time":2977.134069964,"data":"[gpu1] [base_A_f3] step 500/856 loss 0.4752 926s\n"}
+,{"stream_name":"stdout","time":2979.563747627,"data":"[gpu0] [base_A_f4] step 400/890 loss 0.9403 797s\n"}
+,{"stream_name":"stdout","time":3158.205754101,"data":"[gpu1] [base_A_f3] step 600/856 loss 0.5814 1107s\n"}
+,{"stream_name":"stdout","time":3175.678700849,"data":"[gpu0] [base_A_f4] step 500/890 loss 0.4044 993s\n"}
+,{"stream_name":"stdout","time":3339.328667212,"data":"[gpu1] [base_A_f3] step 700/856 loss 0.3157 1288s\n"}
+,{"stream_name":"stdout","time":3371.044108653,"data":"[gpu0] [base_A_f4] step 600/890 loss 0.8242 1189s\n"}
+,{"stream_name":"stdout","time":3520.969019703,"data":"[gpu1] [base_A_f3] step 800/856 loss 0.4377 1470s\n"}
+,{"stream_name":"stdout","time":3566.934352515,"data":"[gpu0] [base_A_f4] step 700/890 loss 0.5097 1385s\n"}
+,{"stream_name":"stdout","time":3762.830532643,"data":"[gpu0] [base_A_f4] step 800/890 loss 1.6082 1580s\n"}
+,{"stream_name":"stdout","time":3966.081588548,"data":"[gpu1] {\"limit\": 0, \"unit\": \"base_A_f3\", \"arm\": \"A\", \"fold\": 3, \"model\": \"BAAI/bge-reranker-base\", \"revision\": \"2cfc18c9415c912f9d8155881c133215df768a70\", \"rep\": \"budget\", \"epochs\": 2, \"lr\": 2e-05, \"bs_groups\": 8, \"micro_groups\": 2, \"max_len\": 512, \"q_max\": 64, \"p_min\": 256, \"k\": 100, \"seed\": 20270101, \"torch\": \"2.11.0+cu130\", \"transformers\": \"5.17.0\", \"gpu\": \"Tesla T4\", \"n_groups\": 3421, \"n_neg\": 7, \"steps\": 856, \"train_s\": 1570.5, \"train_peak_mem_mib\": 7810, \"held_topics\": 403, \"infer_pairs\": 40300, \"infer_s\": 343.5, \"infer_peak_mem_mib\": 4041}\n"}
+,{"stream_name":"stdout","time":4299.778801239,"data":"[gpu0] {\"limit\": 0, \"unit\": \"base_A_f4\", \"arm\": \"A\", \"fold\": 4, \"model\": \"BAAI/bge-reranker-base\", \"revision\": \"2cfc18c9415c912f9d8155881c133215df768a70\", \"rep\": \"budget\", \"epochs\": 2, \"lr\": 2e-05, \"bs_groups\": 8, \"micro_groups\": 2, \"max_len\": 512, \"q_max\": 64, \"p_min\": 256, \"k\": 100, \"seed\": 20270101, \"torch\": \"2.11.0+cu130\", \"transformers\": \"5.17.0\", \"gpu\": \"Tesla T4\", \"n_groups\": 3554, \"n_neg\": 7, \"steps\": 890, \"train_s\": 1754.9, \"train_peak_mem_mib\": 7820, \"held_topics\": 397, \"infer_pairs\": 39700, \"infer_s\": 361.5, \"infer_peak_mem_mib\": 4041}\n"}
+,{"stream_name":"stdout","time":4301.804283891,"data":"{'code_commit': 'f6200dbdb0e431e931fc491f130ba60c1d1f4542', 'data_revision': 'c21e10ba8aa60eaa201f60fc4604364469c5ec17', 'python': '3.13.16', 'torch': '2.11.0+cu130', 'transformers': '5.17.0', 'gpus': ['Tesla T4', 'Tesla T4'], 'units': ['base_A_f1', 'base_A_f2', 'base_A_f3', 'base_A_f4'], 'resumed': [], 'setup_s': 59, 'queue_wall_s': 4235, 'total_wall_s': 4294, 'peak_gpu_mem_mib': [8913, 8913], 'unit_timing': {'base_A_f2': {'gpu': 1, 'wall_s': 1969}, 'base_A_f1': {'gpu': 0, 'wall_s': 2101}, 'base_A_f3': {'gpu': 1, 'wall_s': 1931}, 'base_A_f4': {'gpu': 0, 'wall_s': 2134}}, 'failed': [], 'invalid': [], 'skipped_for_budget': [], 'max_session_s': 6900}\n"}
+,{"stream_name":"stderr","time":4304.853705228,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4304.853744177,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4304.994594075,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4304.99462349,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4305.713590224,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4305.792741097,"data":"[NbConvertApp] Writing 50688 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4308.270834109,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4308.770708923,"data":"[NbConvertApp] Writing 345929 bytes to __results__.html\n"}
+]

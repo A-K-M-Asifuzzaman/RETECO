@@ -1,0 +1,10 @@
+{
+ "source_eval_file": "results/phase1c/registry_evals/rerank_fs.json",
+ "subtrack": "2a",
+ "domain_macro": {
+  "nDCG@10": 0.57075,
+  "MRR": 0.58914,
+  "R@10": 0.7276,
+  "R@100": 0.90502
+ }
+}
