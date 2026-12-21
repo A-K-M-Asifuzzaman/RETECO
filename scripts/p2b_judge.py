@@ -31,15 +31,10 @@ def main():
     turns = {(t.domain, t.tid): t for d in sorted({d for d, _ in need}) for t in load_turns(a.data, d, a.split) if (t.domain, t.tid) in need}
     import vllm
     from huggingface_hub import model_info
-    from vllm import LLM, SamplingParams
+    from vllm import SamplingParams
+    from reteco.llm import make_llm
     rev = model_info(a.judge).sha
-    kw = dict(model=a.judge, revision=rev, dtype="float16", tensor_parallel_size=a.tp, max_model_len=a.max_model_len,
-              gpu_memory_utilization=0.90, seed=0, enable_prefix_caching=True)
-    try:
-        llm = LLM(**kw, limit_mm_per_prompt={"image": 0, "video": 0, "audio": 0})
-    except Exception:
-        llm = LLM(**kw)
-    tok = llm.get_tokenizer()
+    llm = make_llm(a.judge, rev, a.tp, a.max_model_len)
     digit = {str(k): k for k in range(1, 6)}
     sp = SamplingParams(temperature=0.0, max_tokens=3, logprobs=20)
     os.makedirs(a.out, exist_ok=True)

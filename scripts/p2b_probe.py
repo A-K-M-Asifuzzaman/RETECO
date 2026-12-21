@@ -11,20 +11,19 @@ CANDIDATES = {
     "Qwen/Qwen3-4B-Instruct-2507": 1, "Qwen/Qwen3.5-4B": 1, "Qwen/Qwen3.5-9B": 2, "google/gemma-4-E4B-it": 1,
     "google/gemma-4-12B-it": 2, "mistralai/Ministral-3-8B-Instruct-2512-BF16": 2, "ibm-granite/granite-4.2-8b": 2,
     "allenai/Olmo-3-7B-Instruct": 2, "microsoft/Phi-4-mini-instruct": 1,
+    # judge candidates: official first-party 4-bit checkpoints of larger models
+    "Qwen/Qwen3.5-35B-A3B-GPTQ-Int4": 2, "Qwen/Qwen3.5-27B-GPTQ-Int4": 2, "google/gemma-4-31B-it-qat-w4a16-ct": 2,
 }
 
 CHILD = r'''
 import json, sys, time, os
 sys.path.insert(0, sys.argv[4])
-from vllm import LLM, SamplingParams
+from reteco.llm import make_llm
+from vllm import SamplingParams
 model, tp, msgs_path = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 msgs = json.load(open(msgs_path))
 t0 = time.time()
-kw = dict(model=model, dtype="float16", tensor_parallel_size=tp, max_model_len=16384, gpu_memory_utilization=0.88, seed=0)
-try:
-    llm = LLM(**kw, limit_mm_per_prompt={"image": 0, "video": 0, "audio": 0})
-except Exception:
-    llm = LLM(**kw)
+llm = make_llm(model, None, tp, 32768)
 load = time.time() - t0
 sp = SamplingParams(temperature=0.0, max_tokens=300)
 t1 = time.time()
@@ -46,7 +45,7 @@ def main():
     pick = sorted(turns, key=lambda t: (t.turn_id, t.tid))  # deterministic mix: first turns and later turns
     pick = pick[::max(1, len(pick) // 16)][:16]
     os.makedirs(a.out, exist_ok=True)
-    mp = f"{a.out}/probe_messages.json"; json.dump([prompt(t, "P0", 9000) for t in pick], open(mp, "w"))
+    mp = f"{a.out}/probe_messages.json"; json.dump([prompt(t, "P0", 20000) for t in pick], open(mp, "w"))
     json.dump([{"tid": t.tid, "domain": t.domain, "turn_id": t.turn_id} for t in pick], open(f"{a.out}/probe_turns.json", "w"))
     import vllm, torch
     env = {"vllm": vllm.__version__, "torch": torch.__version__, "cuda": torch.version.cuda,
@@ -54,12 +53,23 @@ def main():
     print(env, flush=True)
     cand = {m: CANDIDATES[m] for m in (a.models.split(",") if a.models else CANDIDATES)}
     report = {"env": env, "models": {}}
+    import shutil
+    from reteco.llm import HF_HOME, wipe_cache
+    os.makedirs(f"{a.out}/logs", exist_ok=True)
     for m, tp in cand.items():
-        t0 = time.time()
-        p = subprocess.run([sys.executable, "-c", CHILD, m, str(tp), mp, f"{HERE}/../src"], capture_output=True, text=True, timeout=2400)
-        line = [ln for ln in p.stdout.splitlines() if ln.startswith("RESULT")]
-        r = json.loads(line[-1][6:]) if line else {"error": (p.stderr or p.stdout)[-2500:]}
-        r.update(model=m, tp=tp, wall_s=round(time.time() - t0, 1))
+        t0 = time.time(); wipe_cache()
+        free0 = shutil.disk_usage(os.path.dirname(HF_HOME) or "/").free / 2**30
+        try:
+            p = subprocess.run([sys.executable, "-c", CHILD, m, str(tp), mp, f"{HERE}/../src"], capture_output=True, text=True, timeout=1500,
+                               env={**os.environ, "HF_HOME": HF_HOME})
+            out, err = p.stdout, p.stderr
+        except subprocess.TimeoutExpired as e:
+            out, err = str(e.stdout or ""), "TIMEOUT\n" + str(e.stderr or "")
+        open(f"{a.out}/logs/{m.replace('/', '__')}.log", "w").write(out + "\n----- stderr -----\n" + err)
+        line = [ln for ln in out.splitlines() if ln.startswith("RESULT")]
+        roots = [ln for ln in err.splitlines() if any(x in ln for x in ("Error", "error:", "not supported", "Unsupported", "capability"))]
+        r = json.loads(line[-1][6:]) if line else {"error": "\n".join(roots[:12]) + "\n...\n" + err[-1500:]}
+        r.update(model=m, tp=tp, wall_s=round(time.time() - t0, 1), disk_free_gib_before=round(free0, 1))
         if "outputs" in r:
             o = r["outputs"]
             r["summary"] = {"empty": sum(not x["text"].strip() for x in o), "hit_max": sum(x["finish"] == "length" for x in o),
@@ -68,7 +78,7 @@ def main():
         report["models"][m] = r
         print(m, json.dumps(r.get("summary") or r.get("error", "")[-600:]), flush=True)
         json.dump(report, open(f"{a.out}/probe_report.json", "w"), indent=1)
-        subprocess.run("rm -rf /root/.cache/huggingface/hub/models--*", shell=True)  # keep disk free
+        wipe_cache()  # hub and Xet chunk cache, so downloads never accumulate
 
 
 if __name__ == "__main__":

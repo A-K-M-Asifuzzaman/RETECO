@@ -51,18 +51,13 @@ def main():
     allt = [t for d in sorted(os.listdir(f"{a.data}/track2_recor")) for t in load_turns(a.data, d, a.split)]
     import vllm
     from huggingface_hub import model_info
-    from vllm import LLM, SamplingParams
+    from vllm import SamplingParams
+    from reteco.llm import make_llm
     for (model, tp), js in [list(groups.items())[a.group]]:
         rev = model_info(model).sha
         t0 = time.time()
-        kw = dict(model=model, revision=rev, dtype="float16", tensor_parallel_size=tp, max_model_len=a.max_model_len,
-                  gpu_memory_utilization=0.90, seed=0, enable_prefix_caching=True)
-        try:
-            llm = LLM(**kw, limit_mm_per_prompt={"image": 0, "video": 0, "audio": 0})
-        except Exception:
-            llm = LLM(**kw)
+        llm = make_llm(model, rev, tp, a.max_model_len)
         load_s = time.time() - t0
-        tok = llm.get_tokenizer()
         for j in js:
             turns = [t for t in allt if a.split != "train" or fold_of(folds, t) in j["folds"]]
             sp = SamplingParams(temperature=0.0, max_tokens=j.get("max_tokens", 400))
