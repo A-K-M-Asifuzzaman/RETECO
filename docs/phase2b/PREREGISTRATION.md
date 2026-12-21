@@ -156,3 +156,16 @@ Both probes failed for every model. Their logs fixed the following engineering f
      - screening generation and metrics on D: ≤2.5 h;
      - judging on D: ≤2.5 h;
      - selection and methods on S: ≤8 h, including judging.
+
+### A2 (22 December 2026, before any judge output existed, while screening generation was running)
+
+1. **The J2 of A1 (Gemma-4-31B-w4a16, 8k context) is infeasible.**
+   - At an 8k context it has about 2 GiB of KV cache, which holds roughly one prompt, so prefix reuse is impossible.
+   - About 33k judge prompts of about 2k tokens each would cost on the order of 37 GPU-hours on T4s.
+2. **J2 is chosen by validation accuracy alone, by a rule fixed now:**
+   - Two non-Qwen candidates that fit with a 32k context in fp16 are run on the judge-validation set only (REF and the six perturbations on D): `google/gemma-4-E4B-it` and `mistralai/Ministral-3-8B-Instruct-2512-BF16`.
+   - J2 is the candidate with the higher mean pairwise accuracy over the targeted (perturbation, dimension) cells.
+   - J2 has not seen any system output when it is chosen.
+   - The J2 candidates are also generator candidates. The resulting same-model scores are reported separately, and the A1 cross-judge agreement rule still applies.
+3. **Order of judging:** J1 runs on the validation set first, then on the generator outputs. Wall-clock time is logged per step.
+4. **J1's acceptance per dimension** follows section 4: pairwise accuracy of at least 0.75 on every targeted perturbation.

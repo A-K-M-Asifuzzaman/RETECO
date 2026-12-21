@@ -44,7 +44,8 @@ def main():
     import vllm
     from huggingface_hub import model_info
     from vllm import SamplingParams
-    from reteco.llm import chat_kwargs, fit, make_llm
+    from reteco.llm import chat_kwargs, fit, make_llm, wipe_cache
+    wipe_cache()  # the previous step's model files
     rev = model_info(a.judge).sha
     llm = make_llm(a.judge, rev, a.tp, a.max_model_len)
     digit = {str(k): k for k in range(1, 6)}
