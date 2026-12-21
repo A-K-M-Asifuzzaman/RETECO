@@ -1,0 +1,116 @@
+{
+ "by_turn": {
+  "1": {
+   "topics": 103,
+   "mini_A_f0": 0.4372,
+   "mini_A_f0+fs": 0.468,
+   "base_A_f0": 0.3926,
+   "base_A_f0+fs": 0.5065,
+   "mini_zs_f0": 0.3466,
+   "mini_zs_f0+fs": 0.3701,
+   "first_stage": 0.3528
+  },
+  "2": {
+   "topics": 103,
+   "mini_A_f0": 0.5232,
+   "mini_A_f0+fs": 0.6132,
+   "base_A_f0": 0.5369,
+   "base_A_f0+fs": 0.6462,
+   "mini_zs_f0": 0.3394,
+   "mini_zs_f0+fs": 0.4524,
+   "first_stage": 0.5307
+  },
+  "3": {
+   "topics": 103,
+   "mini_A_f0": 0.4686,
+   "mini_A_f0+fs": 0.5676,
+   "base_A_f0": 0.4873,
+   "base_A_f0+fs": 0.6047,
+   "mini_zs_f0": 0.3125,
+   "mini_zs_f0+fs": 0.4162,
+   "first_stage": 0.5319
+  },
+  "4": {
+   "topics": 63,
+   "mini_A_f0": 0.4395,
+   "mini_A_f0+fs": 0.5967,
+   "base_A_f0": 0.4747,
+   "base_A_f0+fs": 0.5928,
+   "mini_zs_f0": 0.3399,
+   "mini_zs_f0+fs": 0.4283,
+   "first_stage": 0.5383
+  },
+  "5+": {
+   "topics": 72,
+   "mini_A_f0": 0.3805,
+   "mini_A_f0+fs": 0.5291,
+   "base_A_f0": 0.4385,
+   "base_A_f0+fs": 0.5812,
+   "mini_zs_f0": 0.3081,
+   "mini_zs_f0+fs": 0.4296,
+   "first_stage": 0.5478
+  }
+ },
+ "by_gold_reuse": {
+  "first turn": {
+   "topics": 103,
+   "mini_A_f0": 0.4372,
+   "mini_A_f0+fs": 0.468,
+   "base_A_f0": 0.3926,
+   "base_A_f0+fs": 0.5065,
+   "mini_zs_f0": 0.3466,
+   "mini_zs_f0+fs": 0.3701,
+   "first_stage": 0.3528
+  },
+  "gold reused from earlier turns": {
+   "topics": 301,
+   "mini_A_f0": 0.4884,
+   "mini_A_f0+fs": 0.6162,
+   "base_A_f0": 0.5118,
+   "base_A_f0+fs": 0.6448,
+   "mini_zs_f0": 0.329,
+   "mini_zs_f0+fs": 0.4471,
+   "first_stage": 0.5698
+  },
+  "only new gold": {
+   "topics": 40,
+   "mini_A_f0": 0.2561,
+   "mini_A_f0+fs": 0.296,
+   "base_A_f0": 0.323,
+   "base_A_f0+fs": 0.349,
+   "mini_zs_f0": 0.2928,
+   "mini_zs_f0+fs": 0.3199,
+   "first_stage": 0.2825
+  }
+ },
+ "mini_A_f0_vs_first_stage_topics": {
+  "better": 156,
+  "worse": 170,
+  "tied": 118,
+  "per_topic_oracle_max": 0.6056
+ },
+ "mini_A_f0_loss": {
+  "first": 3.2127,
+  "mid": 0.692,
+  "last": 0.334,
+  "steps": 834
+ },
+ "base_A_f0_vs_first_stage_topics": {
+  "better": 168,
+  "worse": 165,
+  "tied": 111,
+  "per_topic_oracle_max": 0.612
+ },
+ "base_A_f0_loss": {
+  "first": 3.6793,
+  "mid": 0.5962,
+  "last": 0.0674,
+  "steps": 834
+ },
+ "mini_zs_f0_vs_first_stage_topics": {
+  "better": 91,
+  "worse": 218,
+  "tied": 135,
+  "per_topic_oracle_max": 0.5402
+ }
+}

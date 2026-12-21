@@ -105,3 +105,14 @@ All GPU work runs on Kaggle (`scripts/make_train_kernel.py`).
 - **Inputs:** the same four as the Phase 1A first stage, weights on the same grid.
 - **Weights per domain:** chosen on training folds and shrunk toward the global weights by a prior of n0 topics. n0 is chosen by nested cross-validation from {0, 10, 30, 100, ∞}; ∞ is the frozen global first stage.
 - **Comparisons:** scored out of fold on train against BM25 + history and against the frozen first stage. No dev evaluation.
+
+## Outcome (added after the probe; nothing above was changed)
+
+The gate failed:
+
+| Fold-0 unit | Δ nDCG@10 vs first stage [95% CI] |
+|---|---|
+| MiniLM Arm A | −0.032 [−0.082, +0.024] |
+| bge-reranker-base Arm A | −0.027 [−0.076, +0.029] |
+
+The five-fold A/B/C experiment was not run. See `CONTROLLED_RESULTS.md` and `RESEARCH_VERDICT.md`.

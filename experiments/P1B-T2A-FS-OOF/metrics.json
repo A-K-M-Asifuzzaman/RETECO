@@ -1,0 +1,10 @@
+{
+ "source_eval_file": "results/phase1b/registry_evals/first_stage.json",
+ "subtrack": "2a",
+ "domain_macro": {
+  "nDCG@10": 0.48086,
+  "MRR": 0.49489,
+  "R@10": 0.63919,
+  "R@100": 0.90502
+ }
+}

@@ -14,7 +14,7 @@ DOMS = sorted(os.listdir(f"{R}/{TR}"))
 qrels = {d: read_qrels(f"{R}/{TR}/{d}/qrels_train.txt") for d in DOMS}
 fs = {d: {t: sorted(s, key=s.get, reverse=True) for t, s in read_run(f"{FS}/{TR}/{d}/run_2a_fs_oof_train.trec").items()} for d in DOMS}
 cl = lambda d, t: t.rsplit("_turn_", 1)[0]
-M = ("nDCG@10", "MRR", "R@10")
+M = ("nDCG@10", "MRR", "R@10", "R@100")
 
 
 def score_lists(lists):
@@ -45,7 +45,8 @@ nd = lambda m: {k: v["nDCG@10"] for k, v in m.items()}
 FSM = score_lists({(d, t): l for d in DOMS for t, l in fs[d].items()})
 sub = lambda m, keys: {k: m[k] for k in keys}
 
-if sys.argv[1] == "probe":
+if sys.argv[1] == "diag": pass
+elif sys.argv[1] == "probe":
     res = {}
     for u in sorted(p for a in sys.argv[2:] for p in glob.glob(f"{a}/*") if os.path.exists(f"{p}/DONE")):
         rr, fu = unit_lists(u); A, F = score_lists(rr), score_lists(fu); B = sub(FSM, A.keys()); meta = json.load(open(f"{u}/meta.json"))
@@ -77,3 +78,33 @@ else:
            "cost": {k: {c: v.get(c) for c in ("train_s", "infer_s", "steps", "n_groups", "infer_pairs", "train_peak_mem_mib")} for k, v in cost.items()}}
     json.dump(res, open(f"results/phase1b/controlled_{P}.json", "w"), indent=1)
     print(json.dumps(res["metrics"], indent=1)); print({k: (round(v["delta"], 4), [round(x, 4) for x in v["ci95"]], round(v["p_randomization"], 4), v.get("holm_reject")) for k, v in tests.items()}); print(rule)
+
+if sys.argv[1] == "diag":   # diag DIR UNIT [UNIT ...]: why the trained reranker trails the first stage (fold-0 probe)
+    from reteco import data as Dm
+    turn, reuse = {}, {}
+    for d in DOMS:
+        conv = {}
+        for t in Dm.track2(R, d, "train"): conv.setdefault(t.group, []).append(t)
+        for ts in conv.values():
+            seen = set()
+            for t in sorted(ts, key=lambda x: int(x.tid.rsplit("_turn_", 1)[1])):
+                n = int(t.tid.rsplit("_turn_", 1)[1]); turn[(d, t.tid)] = str(n) if n < 5 else "5+"
+                reuse[(d, t.tid)] = "first turn" if n == 1 else ("gold reused from earlier turns" if t.gold & seen else "only new gold")
+                seen |= t.gold
+    out, S = {}, {}
+    for u in sys.argv[3:]:
+        rr, fu = unit_lists(f"{sys.argv[2]}/{u}"); S[u], S[u + "+fs"] = nd(score_lists(rr)), nd(score_lists(fu))
+    keys = next(iter(S.values())).keys(); S["first_stage"] = {k: FSM[k]["nDCG@10"] for k in keys}
+    for name, lab in (("by_turn", turn), ("by_gold_reuse", reuse)):
+        out[name] = {}
+        for g in sorted({lab[k] for k in keys}):
+            ks = [k for k in keys if lab[k] == g]
+            out[name][g] = {"topics": len(ks), **{s: round(float(np.mean([v[k] for k in ks])), 4) for s, v in S.items()}}
+    for u in sys.argv[3:]:
+        a, b = S[u], S["first_stage"]
+        out[f"{u}_vs_first_stage_topics"] = {"better": sum(a[k] > b[k] + 1e-9 for k in keys), "worse": sum(a[k] < b[k] - 1e-9 for k in keys),
+                                             "tied": sum(abs(a[k] - b[k]) <= 1e-9 for k in keys),
+                                             "per_topic_oracle_max": round(float(np.mean([max(a[k], b[k]) for k in keys])), 4)}
+        lg = [json.loads(l) for l in open(f"{sys.argv[2]}/{u}/train_log.jsonl")]
+        if lg: out[f"{u}_loss"] = {"first": lg[0]["loss"], "mid": lg[len(lg) // 2]["loss"], "last": lg[-1]["loss"], "steps": lg[-1]["step"]}
+    json.dump(out, open("results/phase1b/probe_diagnostics.json", "w"), indent=1); print(json.dumps(out, indent=1))

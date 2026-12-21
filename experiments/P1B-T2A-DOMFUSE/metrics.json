@@ -1,0 +1,10 @@
+{
+ "source_eval_file": "results/phase1b/registry_evals/domain_fusion.json",
+ "subtrack": "2a",
+ "domain_macro": {
+  "nDCG@10": 0.50907,
+  "MRR": 0.52606,
+  "R@10": 0.66042,
+  "R@100": 0.89735
+ }
+}
