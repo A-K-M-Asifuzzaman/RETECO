@@ -1,0 +1,89 @@
+{
+ "unit": "final_A_all",
+ "model_files_sha256": {
+  "config.json": "9f4129578f188bd90d9272def719100063934286dd0216efca6ba700d5037ab5",
+  "model.safetensors": "95945928be2db51f145b10e144758a21b893fc23755f05cd2d03b5405343141c",
+  "tokenizer.json": "7abee70b2700e60d34aa914cb9b33bff4d0aad1cc028ec1a8587ecfe16e32ca2",
+  "tokenizer_config.json": "33b75086cc783ee5d78cab4dae0762d9cab1c40a8e0feb6e65d60c8d69a6afc1"
+ },
+ "model_bytes": 556112978,
+ "locations": [
+  "local SSD: results/phase1d/kaggle_train/p1b/final_A_all/model/ (git-ignored)",
+  "Kaggle notebook output: asifzaman2743/reteco-p1d-train, version 1 (private), path p1b/final_A_all/model/"
+ ],
+ "train_meta": {
+  "limit": 0,
+  "unit": "final_A_all",
+  "arm": "A",
+  "fold": -1,
+  "model": "BAAI/bge-reranker-base",
+  "revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+  "rep": "budget",
+  "epochs": 2,
+  "lr": 2e-05,
+  "bs_groups": 8,
+  "micro_groups": 2,
+  "max_len": 512,
+  "q_max": 64,
+  "p_min": 256,
+  "k": 100,
+  "seed": 20270101,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.17.0",
+  "gpu": "Tesla T4",
+  "n_groups": 4296,
+  "n_neg": 7,
+  "steps": 1074,
+  "train_s": 1752.4,
+  "train_peak_mem_mib": 7810,
+  "held_topics": 0,
+  "infer_pairs": 0,
+  "infer_s": 0.0,
+  "infer_peak_mem_mib": 3267
+ },
+ "session": {
+  "code_commit": "cbd333c9f608aed59e39a282c8d768d699d9771e",
+  "data_revision": "c21e10ba8aa60eaa201f60fc4604364469c5ec17",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.17.0",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "units": [
+   "final_A_all"
+  ],
+  "resumed": [],
+  "setup_s": 99,
+  "queue_wall_s": 1800,
+  "total_wall_s": 1899,
+  "peak_gpu_mem_mib": [
+   8913,
+   3
+  ],
+  "unit_timing": {
+   "final_A_all": {
+    "gpu": 0,
+    "wall_s": 1800
+   }
+  },
+  "failed": [],
+  "invalid": [],
+  "skipped_for_budget": [],
+  "max_session_s": 3300
+ },
+ "kaggle_gpu_hours": {
+  "quota_before": 4.81,
+  "quota_after": 5.34,
+  "this_run": 0.53
+ },
+ "selection_file_sha256": "030a1c6e503e2731eb0e607a99469bc308f5d9129ef261104235dc276a58b3b8",
+ "final_train_loss": {
+  "step": 1074,
+  "loss": 0.7014,
+  "grad_norm": 40.96,
+  "lr": 0.0,
+  "s": 1752.4
+ }
+}

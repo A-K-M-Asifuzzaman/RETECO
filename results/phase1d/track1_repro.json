@@ -1,0 +1,16 @@
+{
+ "purpose": "Phase 1D re-scoring of the frozen Phase 1A Track 1 dev runs with the official scorer (no model rerun, no new system)",
+ "scorer": "external/RETECO/starter_kit/score_runs.py --subtrack {1a,1b} --split dev",
+ "1a": {
+  "official_macro_ndcg_cut_10": 0.2936927241061095,
+  "registry": "P1A-T1A-FINAL 0.29369"
+ },
+ "1b": {
+  "official_macro_ndcg_cut_10": 0.3066776730083128,
+  "registry": "P1A-T1B-FINAL 0.30668"
+ },
+ "run_sha256": {
+  "1a": "cb441e05b76725088cd30c980bd42cc2583fbda9ae57907eaf0b8a7d3a7c8cc7",
+  "1b": "ff4cf1868e29b69fda35cf6ff123110422504dca6c29f928e4afc861305e117f"
+ }
+}

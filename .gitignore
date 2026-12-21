@@ -19,3 +19,7 @@ results/negatives/train_v1.jsonl
 results/phase1b/negatives/arms_2a_f*.jsonl
 results/phase1b/kaggle/
 results/phase1c/kaggle/
+results/phase1d/kaggle_train/
+results/phase1d/kaggle_dev/
+results/phase1d/dev_runs/
+results/phase1b/negatives/arms_2a_all.jsonl
