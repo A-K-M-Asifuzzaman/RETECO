@@ -67,13 +67,16 @@ def track1(root: str, domain: str, split: str, steps: bool = False) -> list[Topi
             for r in map(json.loads, open(f"{d}/steps_{split}.jsonl")) for s in r["steps"]]
 
 
-def track2(root: str, domain: str, split: str) -> list[Topic]:
+def track2(root: str, domain: str, split: str, labeled: bool | None = None) -> list[Topic]:
+    """labeled (default: split != "test"): keep only turns with gold, as the official qrels do. Unseen questions
+    (labeled=False) keep every turn and never need gold_doc_ids."""
+    labeled = split != "test" if labeled is None else labeled
     out = []
     for c in json.load(open(os.path.join(root, "track2_recor", domain, f"benchmark_{split}.json"))):
         for i, t in enumerate(c["turns"]):
-            if t["gold_doc_ids"]:
+            if t.get("gold_doc_ids") or not labeled:
                 h = t.get("conversation_history") or ""
-                out.append(Topic(domain, f"{c['id']}_turn_{t['turn_id']}", c["id"], t["query"], set(t["gold_doc_ids"]),
+                out.append(Topic(domain, f"{c['id']}_turn_{t['turn_id']}", c["id"], t["query"], set(t.get("gold_doc_ids") or []),
                                  history=[(p["query"], p["answer"]) for p in c["turns"][:i]],
                                  history_text="" if h == "No previous conversation." else h))
     return out

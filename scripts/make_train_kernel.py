@@ -9,7 +9,8 @@ The kernel validates every unit (DONE count = held-out topics, meta, run files) 
 import glob, json, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{HERE}/../src")
 from reteco.evaluation import read_run, write_run
-OWNER, SLUG, DS, K = "asifzaman2743", "reteco-p1b-train", "reteco-p1b-inputs", 100
+OWNER, DS, K = "asifzaman2743", "reteco-p1b-inputs", 100
+SLUG = sys.argv[sys.argv.index("--slug") + 1] if "--slug" in sys.argv else "reteco-p1b-train"
 units = json.load(open(sys.argv[1])); done = sys.argv[sys.argv.index("--done") + 1] if "--done" in sys.argv else None
 MAX_S = int(sys.argv[sys.argv.index("--max_session_s") + 1]) if "--max_session_s" in sys.argv else 10 ** 9
 d = f"dist/{DS}"; shutil.rmtree(d, ignore_errors=True); os.makedirs(f"{d}/negatives")
@@ -85,7 +86,7 @@ for u in UNITS:
     U = f"{OUT}/{u['unit']}"
     ok = os.path.exists(f'{U}/DONE') and os.path.exists(f'{U}/meta.json') and os.path.exists(f'{U}/scores.json.gz')
     if ok:
-        m = json.load(open(f'{U}/meta.json')); ok = int(open(f'{U}/DONE').read()) == m['held_topics'] > 0
+        m = json.load(open(f'{U}/meta.json')); ok = int(open(f'{U}/DONE').read()) == m['held_topics'] and (m['held_topics'] > 0 or os.path.exists(f'{U}/model/model.safetensors'))
     if not ok and u['unit'] not in skipped: bad.append(u['unit'])
 meta |= {'queue_wall_s': round(time.time() - t1), 'total_wall_s': round(time.time() - T0), 'peak_gpu_mem_mib': mem, 'unit_timing': timing,
          'failed': fail, 'invalid': bad, 'skipped_for_budget': skipped, 'max_session_s': MAX_S}

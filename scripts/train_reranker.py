@@ -43,7 +43,7 @@ topics, text = {}, {}
 for dom in sorted(os.listdir(f"{a.data}/{TR}")):
     ids, tx = D.corpus(a.data, TR, dom); text[dom] = dict(zip(ids, tx))
     for t in D.track2(a.data, dom, "train"): topics[(dom, t.tid)] = t
-held = sorted(k for k, t in topics.items() if folds[t.domain][t.group] == a.fold)
+held = sorted(k for k, t in topics.items() if folds[t.domain][t.group] == a.fold)          # --fold -1: final model, no held-out fold
 held = held[: a.limit] if a.limit else held
 qcache, pcache = {}, {}
 
@@ -68,7 +68,8 @@ meta = {"limit": a.limit, "unit": a.unit, "arm": a.arm, "fold": a.fold, "model":
         "torch": torch.__version__, "transformers": transformers.__version__, "gpu": torch.cuda.get_device_name(0) if dev == "cuda" else "cpu"}
 log = open(f"{U}/train_log.jsonl", "w")
 if a.arm != "zeroshot":
-    rows = [json.loads(l) for l in open(f"{a.inputs}/negatives/arms_2a_f{a.fold}.jsonl")]
+    rows = [json.loads(l) for l in open(f"{a.inputs}/negatives/arms_2a_{'all' if a.fold == -1 else f'f{a.fold}'}.jsonl")]
+    if a.fold == -1: assert len({(r["domain"], r["tid"]) for r in rows}) == len(topics), "final model must see every training topic"
     assert not {(r["domain"], r["tid"]) for r in rows} & {k for k, t in topics.items() if folds[t.domain][t.group] == a.fold}, "held-out topic in training"
     groups = [((r["domain"], r["tid"]), [r["pos"]] + r[a.arm]) for r in rows][: a.limit or None]
     n_neg = len(groups[0][1]) - 1

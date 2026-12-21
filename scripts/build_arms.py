@@ -34,7 +34,8 @@ binof = lambda r: next(i for i, (lo, hi) in enumerate(BINS) if lo <= r <= hi)
 ap = argparse.ArgumentParser(); ap.add_argument("--seed", type=int, default=20270101); a = ap.parse_args()
 folds = json.load(open("configs/folds_train_v1.json"))[TR]
 os.makedirs(OUT, exist_ok=True)
-outs = [open(f"{OUT}/arms_2a_f{f}.jsonl", "w") for f in range(5)]
+FOLDS_ = [0, 1, 2, 3, 4, "all"]                                                              # "all": final model, nothing held out
+outs = {f: open(f"{OUT}/arms_2a_{'all' if f == 'all' else f'f{f}'}.jsonl", "w") for f in FOLDS_}
 st = collections.Counter(); rank_hist = {arm: collections.Counter() for arm in "ABC"}; type_count = collections.Counter()
 norm = lambda s: " ".join(s.split())
 for dom in sorted(os.listdir(f"{R}/{TR}")):
@@ -45,7 +46,7 @@ for dom in sorted(os.listdir(f"{R}/{TR}")):
     assert len(E) == len(ids), (dom, len(E), len(ids))
     topics = D.track2(R, dom, "train"); pool = read_run(f"{POOL}/{TR}/{dom}/run_2a_fs_oof_train.trec")
     ctx = read_run(f"{CTX}/{TR}/{dom}/run_2a_hyb_train.trec")
-    rho = {f: calibrate_rho(E, [[pos[g] for g in t.gold if g in pos] for t in topics if folds[dom][t.group] != f]) for f in range(5)}
+    rho = {f: calibrate_rho(E, [[pos[g] for g in t.gold if g in pos] for t in topics if folds[dom][t.group] != f]) for f in FOLDS_}
     conv = collections.defaultdict(set)
     for t in topics: conv[t.group] |= t.gold
     for t in topics:
@@ -62,7 +63,7 @@ for dom in sorted(os.listdir(f"{R}/{TR}")):
         ctx_all = [d for d in c_order if d not in bad and d in pos]
         sib = sorted((conv[t.group] - t.gold) & set(pos) - bad)
         my_fold = folds[dom][t.group]
-        for f in range(5):
+        for f in FOLDS_:
             if f == my_fold: continue                                                      # held-out topics never train
             nm_all = sorted((d for d, p in prox.items() if p >= rho[f]), key=lambda d: -prox[d])
             typed = {"NM": nm_all[:30], "CTX": ctx_all[:30], "SIB": sib, "QH": qh}
@@ -106,12 +107,12 @@ for dom in sorted(os.listdir(f"{R}/{TR}")):
                                           "B_types": Bt, "C": C, "C_types": [tag(x) for x in C], "A_types": [tag(x) for x in A], "rank": {x: rank.get(x) for x in A + B + C}}) + "\n")
     st[f"rho|{dom}"] = [round(rho[f], 4) for f in range(5)]
     print("built", dom, flush=True)
-for o in outs: o.close()
+for o in outs.values(): o.close()
 labels = [f"{lo}-{hi}" if hi < 10 ** 9 else ">1000" for lo, hi in BINS]
 res = {"seed": a.seed, "n_neg": N_NEG, "mix_B": MIX, "bins": labels, "counts": dict(st),
        "rank_bins": {arm: {f"f{f}": [h[f"f{f}|{i}"] for i in range(len(BINS))] for f in range(5)} for arm, h in rank_hist.items()},
        "B_types": {f"f{f}": {ty: type_count[f"f{f}|{ty}"] for ty in ("NM", "CTX", "SIB", "QH", "QH_fill")} for f in range(5)},
-       "sha256": {f"arms_2a_f{f}.jsonl": hashlib.sha256(open(f"{OUT}/arms_2a_f{f}.jsonl", "rb").read()).hexdigest() for f in range(5)}}
+       "sha256": {n: hashlib.sha256(open(f"{OUT}/{n}", "rb").read()).hexdigest() for n in [f"arms_2a_f{f}.jsonl" for f in range(5)] + ["arms_2a_all.jsonl"]}}
 json.dump(res, open(f"{OUT}/arms_2a_stats.json", "w"), indent=1)
 print(json.dumps({k: v for k, v in res.items() if k != "counts"}, indent=0)[:3000])
 print({k: v for k, v in st.items() if not k.startswith("rho")})
