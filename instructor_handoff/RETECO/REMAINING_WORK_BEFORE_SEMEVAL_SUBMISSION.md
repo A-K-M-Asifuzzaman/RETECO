@@ -14,7 +14,7 @@ Per the SemEval-2027 call for task proposals, system papers are due in February 
 
 ## Paper (after test results)
 
-5. **Team name.** Register it and complete the title: "<Team Name> at SemEval-2027 Task 1: …".
+5. **Team name.** `edu_retecode` (given by the instructor) is already in the title. Register it with the organizers under exactly that spelling.
 6. **Task citation.** Replace the placeholder `reteco2027task` with the organizers' official BibTeX.
 7. **Results.** Add the official test scores and rank, then regenerate `paper/numbers.tex` with `scripts/p1d_numbers.py`.
 8. **Earlier manuscript.** Reconcile with `paper/main.tex`: keep any of its prose that agrees with the evidence, and drop the TRACE and typed-constraint claims and the untraceable "0.84" figure.
