@@ -7,9 +7,10 @@
 \input{../paper/numbers.tex}
 \newcommand{\src}[1]{\par\vfill{\tiny\color{gray}Source: \texttt{#1}}}
 \newcommand{\todo}[1]{\textcolor{red}{[#1]}}
-\title{RETECO at SemEval-2027 Task 1}
-\subtitle{Hybrid retrieval and a fused fine-tuned reranker for temporal and multi-turn retrieval}
-\date{Research handoff, December 2026}
+\title{SemEval-2027 Task 1 (RETECO)}
+\subtitle{History-aware hybrid retrieval with a fused fine-tuned cross-encoder}
+\author{A K M Asifuzzaman\\{\small East Delta University, Bangladesh}}
+\date{Instructor review, 21 December 2026\\{\footnotesize All scores are development-set or train cross-validation results; no hidden-test result exists yet.}}
 \begin{document}
 \frame{\titlepage}
 
@@ -43,20 +44,20 @@ Subtrack & Input & Domains & Dev size \\\midrule
 \begin{itemize}
 \item BM25 rebuilt from raw text matches the organizers' numbers in every domain.
 \item Dev nDCG@10: 1a \devTOneBM, 1b \devTTwoBM, 2a with history \devA{} (0.1827 without history).
-\item Conversation history is the single biggest lever in Track 2a.
+\item Adding the official conversation history more than doubles BM25 on Track 2a (0.1827 $\to$ \devA).
 \end{itemize}
 \src{experiments/registry.csv rows P1A-*-BM25REPRO}
 \end{frame}
 
 \begin{frame}{Hybrid retrieval (Track 1)}
-\begin{columns}\column{0.55\textwidth}
+\begin{columns}[T]\column{0.6\textwidth}\small
 \begin{tabular}{@{}lccc@{}}\toprule
- & BM25 & Hybrid + rerank & $\Delta$ [95\% CI] \\\midrule
+ & BM25 & Final & $\Delta$ [95\% CI] \\\midrule
 1a & \devTOneBM & \devTOneFinal & \devTOneGain \\
 1b & \devTTwoBM & \devTTwoFinal & \devTTwoGain \\\bottomrule
 \end{tabular}
-\column{0.42\textwidth}
-\begin{itemize}\item BM25 + bge-base dense, weighted RRF
+\column{0.37\textwidth}
+\begin{itemize}\item Final = BM25 + bge-base dense, weighted RRF, plus a light zero-shot reranker
 \item zero-shot bge-reranker-v2-m3 adds +0.019 (1a) and nothing measurable (1b)
 \item the temporal re-scoring idea (TRACE) was falsified on train and dropped\end{itemize}
 \end{columns}
@@ -118,7 +119,7 @@ D reranker alone & \devD & \devDMRR \\
 \end{frame}
 
 \begin{frame}{Where the gain comes from (dev, exploratory)}
-\centering\scriptsize
+\centering\scriptsize\setlength\tabcolsep{3.5pt}
 \begin{tabular}{@{}lrccccll@{}}\toprule
 Group & $n$ & A & B & D & E & E$-$A & E$-$B \\\midrule
 \devTurnRows \midrule
@@ -142,18 +143,18 @@ Domain & $n$ & A & B & D & E & E$-$A \\\midrule
 \item Track 1: hybrid retrieval gives +0.18 to +0.19 nDCG@10 over BM25 on dev.
 \item Standard cross-encoder packing silently drops the most recent history; fixed, though the fix showed no measurable score gain on fold 0.
 \item Track 2a: a fine-tuned reranker that loses on its own adds +0.087 out of fold when fused with its first stage; on dev the frozen fused system gains \devGainEA{} over BM25 + history.
-\item The complementarity depends on turn position, evidence reuse and domain.
+\item The complementarity varies with turn position, evidence reuse and domain (exploratory subgroup analyses).
 \item The limit is ranking, not recall: E cannot exceed the first stage's R@100 ($\approx$ 0.91).
 \end{enumerate}
 \end{frame}
 
 \begin{frame}{Contribution and limitations}
-\begin{columns}\column{0.48\textwidth}\textbf{Contribution}
+\begin{columns}[T]\column{0.48\textwidth}\textbf{Contribution}
 \begin{itemize}\item a system-description paper: standard components, controlled evidence
 \item no novel method (RRF, cross-encoders and post-rerank fusion are all documented)
 \item possible analysis contribution: \emph{where} reranker--retriever fusion helps in multi-turn retrieval (needs a broader literature search)\end{itemize}
 \column{0.48\textwidth}\textbf{Limitations}
-\begin{itemize}\item no hidden-test result; dev seen twice
+\begin{itemize}\item development-set evidence only: no hidden-test result; dev seen twice, so not an untouched holdout; CIs do not cover a dev--test shift
 \item Track 2a design emerged on one exploratory fold
 \item single seed; exploratory subgroups
 \item needs \texttt{conversation\_history} at test time\end{itemize}
@@ -165,8 +166,8 @@ Domain & $n$ & A & B & D & E & E$-$A \\\midrule
 \begin{enumerate}
 \item Confirm with the organizers that the test release includes \texttt{conversation\_history}.
 \item On test release: run the frozen chain (DEMO\_GUIDE.md section 3) for 1a, 1b and 2a; validate format; submit.
-\item No retuning on dev or test; fallback for 2a is BM25 + history if history is missing.
-\item Paper: move the draft into the ACL/SemEval template; reconcile with the existing manuscript; insert test scores and rank.
+\item No retuning on dev or test. If history is not provided, no validated 2a system exists; only the history-free BM25 baseline (dev 0.1827) remains.
+\item Paper (already in the ACL template): add the registered team name, replace the placeholder task citation, insert test scores and rank; reconcile with the earlier manuscript.
 \item Scoped literature search before any novelty claim.
 \end{enumerate}
 \end{frame}

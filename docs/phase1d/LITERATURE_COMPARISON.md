@@ -4,7 +4,7 @@
 
 **Sources:**
 - `references/papers.bib` (entries verified in Phase 1A with `scripts/verify_refs.py`);
-- two papers added in Phase 1D, in `instructor_handoff/RETECO/paper/extra.bib`, each checked by reading the paper's own text (arXiv HTML and CEUR PDF).
+- two papers added in Phase 1D, now in `instructor_handoff/RETECO/paper/reteco_refs.bib`, each checked by reading the paper's own text (arXiv HTML and CEUR PDF).
 
 ## Component by component
 

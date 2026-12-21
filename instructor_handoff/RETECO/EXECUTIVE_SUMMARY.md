@@ -47,8 +47,8 @@ All of these are standard components. This is a **system-description** contribut
 |---|---|
 | Final models | Frozen. Track 2a checkpoint SHA-256 `95945928…141c` is stored outside git, on the local SSD and in the Kaggle output. |
 | Submission pipeline | Exact commands documented (`DEMO_GUIDE.md`). |
-| Paper | System-description draft compiled (`paper/`). Must be moved into the ACL template; the existing manuscript's typed-constraint framing contradicts the evidence (`PAPER_READINESS.md`). |
-| Slides | Compiled (`slides/reteco_slides.pdf`). |
+| Paper | Instructor-review version in the official ACL format: `RETECO_SemEval2027_Task1_Paper_InstructorReview.pdf` (6 pages; body on pages 1–4). The earlier manuscript's typed-constraint framing contradicts the evidence (`PAPER_READINESS.md`). |
+| Slides | `RETECO_Instructor_Presentation.pdf` (14 slides). |
 | Compute | All GPU work on Kaggle: 5.48 GPU hours in total across all phases. Phase 1D used 0.67 of its 1.5 h budget. No OpenAI spend. |
 
 ## External blocker

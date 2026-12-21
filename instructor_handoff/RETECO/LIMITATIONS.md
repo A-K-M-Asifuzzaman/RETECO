@@ -26,4 +26,4 @@
 
 12. **The literature check was focused, not systematic** (`docs/phase1d/LITERATURE_COMPARISON.md`).
 13. **Dev query encoding device (Phase 1A).** Dense query embeddings for dev were computed on Apple MPS, before the Kaggle-only GPU rule was set. All model training and reranking ran on Kaggle.
-14. **The paper draft is not yet in the official ACL/SemEval template,** and it has not been merged with the user's own manuscript edits in `paper/main.tex`.
+14. **The paper is an instructor-review version.** It lacks a registered team name and the official task-paper citation, and it has not been reconciled with the earlier manuscript in `paper/main.tex`.
