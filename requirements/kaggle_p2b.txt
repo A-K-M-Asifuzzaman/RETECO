@@ -1,0 +1,2 @@
+# Phase 2B Kaggle GPU jobs. The probe installs the newest vLLM and logs its version; later jobs pin that version here.
+vllm
