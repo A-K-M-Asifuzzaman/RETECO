@@ -5,7 +5,9 @@ by domain, domain-macro statistic, 10,000 resamples) with Holm correction within
 usage:
   p2b_analyze.py summary  --judges J1=dir [J2=dir] --metrics dir --systems a b c --out file.json
   p2b_analyze.py compare  --judges J1=dir [J2=dir] --metrics dir --pairs a:b c:b --out file.json
-  p2b_analyze.py validate --judges J1=dir [J2=dir] --metrics dir --out file.json      (perturbation sets)"""
+  p2b_analyze.py validate --judges J1=dir [J2=dir] --metrics dir --out file.json      (perturbation sets)
+  p2b_analyze.py breakdown --judges J1=dir --metrics dir --systems a b --data DIR --out file.json
+      (per domain, per turn depth T1..T5+, and per evidence-length decile: the compression trigger in the pre-registration)"""
 import argparse, collections, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{HERE}/../src")
@@ -118,15 +120,42 @@ def validate(a, judges):
     return out
 
 
+def breakdown(a, judges):
+    def turn_bucket(tid):  # same buckets as reteco.evaluation.turn_bucket (T1..T4, T5+)
+        n = int(tid.rsplit("_turn_", 1)[1]); return "T5+" if n >= 5 else f"T{n}"
+    from reteco.gen import evidence_words, load_turns
+    ev = {}
+    for d in sorted(os.listdir(f"{a.data}/track2_recor")):
+        for t in load_turns(a.data, d, "train"):
+            ev[(t.domain, t.tid)] = evidence_words(t)
+    out = {}
+    for s in a.systems:
+        out[s] = {}
+        qs = [(True, "macro", jn, jd) for jn, jd in judges.items()] + [(True, d, jn, jd) for jn, jd in judges.items() for d in DIMS] + \
+             [(False, "nli_support", "", None), (False, "words", "", None)]
+        for is_j, q, jn, jd in qs:
+            v = per_turn(is_j, q, s, jd, a.metrics)
+            if not v:
+                continue
+            keys = sorted(v, key=lambda k: ev[k]); cut = [keys[int(i * len(keys) / 10)] for i in range(10)]
+            dec = {k: max(i for i, c in enumerate(cut) if ev[k] >= ev[c]) for k in keys}
+            groups = {"domain": lambda k: k[0], "turn": lambda k: turn_bucket(k[1]), "evidence_decile": lambda k: dec[k]}
+            name = f"{jn}:{q}" if jn else q
+            out[s][name] = {g: {str(b): round(sum(v[k] for k in v if f(k) == b) / sum(1 for k in v if f(k) == b), 4)
+                                for b in sorted({f(k) for k in v})} for g, f in groups.items()}
+            out[s][name]["evidence_decile_min_words"] = {str(i): ev[c] for i, c in enumerate(cut)}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["summary", "compare", "validate"])
+    ap.add_argument("mode", choices=["summary", "compare", "validate", "breakdown"])
     ap.add_argument("--judges", nargs="+", default=[]); ap.add_argument("--metrics", default="")
     ap.add_argument("--systems", nargs="*", default=[]); ap.add_argument("--pairs", nargs="*", default=[])
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out", required=True); ap.add_argument("--data", default="data/reteco_v1.1")
     a = ap.parse_args()
     judges = dict(j.split("=", 1) for j in a.judges)
-    res = {"summary": summary, "compare": compare, "validate": validate}[a.mode](a, judges)
+    res = {"summary": summary, "compare": compare, "validate": validate, "breakdown": breakdown}[a.mode](a, judges)
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     json.dump(res, open(a.out, "w"), indent=1, default=float)
     print(json.dumps(res, indent=1, default=float)[:4000])

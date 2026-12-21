@@ -38,39 +38,45 @@ def main():
     digit = {str(k): k for k in range(1, 6)}
     sp = SamplingParams(temperature=0.0, max_tokens=3, logprobs=20)
     os.makedirs(a.out, exist_ok=True)
-    for name, ans in systems.items():
-        t0 = time.time(); keys = sorted(ans); msgs, idx = [], []
-        for k in keys:
+    from copy import copy
+    # one batch ordered turn -> system -> dimension: all prompts of a turn share the long prefix (history, passages,
+    # question, reference) and the five dimension prompts of a response share everything up to the criterion
+    t0 = time.time(); msgs, idx = [], []
+    for k in sorted({k for v in systems.values() for k in v}):
+        for name, ans in systems.items():
+            if k not in ans:
+                continue
             t = turns[k]
             if name in evid:  # 2c: the system's own top-5 passages
-                from copy import copy
                 t = copy(t); t.doc_ids = evid[name][t.tid]; attach(a.data, t.domain, [t])
             for d in DIMENSIONS:
-                msgs.append(judge_messages(t, t.passages, ans[k], d)); idx.append((k, d))
-        outs = llm.chat(msgs, sp, chat_template_kwargs={"enable_thinking": False})
-        res, bad = {}, 0
-        for (k, d), o in zip(idx, outs):
-            txt = o.outputs[0].text.strip(); m = re.search(r"[1-5]", txt)
-            lp = o.outputs[0].logprobs[0] if o.outputs[0].logprobs else {}
-            probs = {}
-            for tid_, l in lp.items():
-                s = (l.decoded_token or "").strip()
-                if s in digit:
-                    probs[digit[s]] = probs.get(digit[s], 0.0) + math.exp(l.logprob)
-            z = sum(probs.values())
-            r = res.setdefault(k, {"turn_id": k[1], "domain": k[0], "score": {}, "expected": {}, "p_digits": {}})
-            r["score"][d] = int(m.group(0)) if m else None
-            r["expected"][d] = sum(s * p for s, p in probs.items()) / z if z > 0 else None
-            r["p_digits"][d] = round(z, 4)
-            bad += m is None
+                msgs.append(judge_messages(t, t.passages, ans[k], d)); idx.append((name, k, d))
+    outs = llm.chat(msgs, sp, chat_template_kwargs={"enable_thinking": False})
+    wall = time.time() - t0
+    res, bad = {n: {} for n in systems}, {n: 0 for n in systems}
+    for (name, k, d), o in zip(idx, outs):
+        txt = o.outputs[0].text.strip(); m = re.search(r"[1-5]", txt)
+        lp = o.outputs[0].logprobs[0] if o.outputs[0].logprobs else {}
+        probs = {}
+        for l in lp.values():
+            s_ = (l.decoded_token or "").strip()
+            if s_ in digit:
+                probs[digit[s_]] = probs.get(digit[s_], 0.0) + math.exp(l.logprob)
+        z = sum(probs.values())
+        r = res[name].setdefault(k, {"turn_id": k[1], "domain": k[0], "score": {}, "expected": {}, "p_digits": {}})
+        r["score"][d] = int(m.group(0)) if m else None
+        r["expected"][d] = sum(s_ * p for s_, p in probs.items()) / z if z > 0 else None
+        r["p_digits"][d] = round(z, 4)
+        bad[name] += m is None
+    for name in systems:
         with open(f"{a.out}/{name}.scores.jsonl", "w") as f:
-            for k in keys:
-                f.write(json.dumps(res[k]) + "\n")
-        meta = {"system": name, "judge": a.judge, "judge_revision": rev, "vllm": vllm.__version__, "n": len(keys),
-                "invalid": bad, "wall_s": round(time.time() - t0, 1), "decoding": {"temperature": 0.0, "max_tokens": 3, "enable_thinking": False}}
+            for k in sorted(res[name]):
+                f.write(json.dumps(res[name][k]) + "\n")
+        meta = {"system": name, "judge": a.judge, "judge_revision": rev, "vllm": vllm.__version__, "n": len(res[name]),
+                "invalid": bad[name], "batch_wall_s": round(wall, 1), "batch_prompts": len(msgs),
+                "decoding": {"temperature": 0.0, "max_tokens": 3, "logprobs": 20, "enable_thinking": False}}
         json.dump(meta, open(f"{a.out}/{name}.meta.json", "w"), indent=1)
         print(meta, flush=True)
-
 
 if __name__ == "__main__":
     main()
