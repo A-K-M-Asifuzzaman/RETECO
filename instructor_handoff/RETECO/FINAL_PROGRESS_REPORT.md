@@ -15,11 +15,9 @@ The paper has since been converted to the official ACL format. No experimental r
 
 ## 1. Code and review history
 
-The work was developed on stacked research branches:
-- `research/reteco-phase1a` through `research/reteco-phase1d`;
-- `research/reteco-final-editorial` for this final package.
+Each phase was developed on its own research branch and reviewed as a GitHub pull request (#1–#5). All were merged into `main` on 21 December 2026.
 
-Each branch was reviewed through GitHub pull requests #1–#5. Key Phase 1D commits:
+Key Phase 1D commits:
 
 | Commit | What it fixed |
 |---|---|

@@ -1,19 +1,20 @@
 # Research execution status
 
-Updated 21 December 2026. **Phase 1D is complete.** The final Track 2a reranker was trained once, frozen and evaluated on dev once; the RETECO handoff is in `instructor_handoff/RETECO/`. No PR has been merged.
+Updated 21 December 2026. **Phase 1D is complete.** The final Track 2a reranker was trained once, frozen and evaluated on dev once; the RETECO handoff is in `instructor_handoff/RETECO/`. All work is merged into `main`.
 
 ## Where things are
 
-**Branches**
+**Branches:** every phase was developed on its own research branch, reviewed as a pull request, and merged into `main` on 21 December 2026:
 
-| Branch | PR | Base |
-|---|---|---|
-| `research/reteco-phase1a` | #1 | — |
-| `research/reteco-phase1b` | #2 | phase1a |
-| `research/reteco-phase1c` | #3 | phase1b |
-| `research/reteco-phase1d` | #4 | phase1c |
+| PR | Phase |
+|---|---|
+| #1 | Phase 1A |
+| #2 | Phase 1B |
+| #3 | Phase 1C |
+| #4 | Phase 1D |
+| #5 | final instructor package |
 
-`main` is untouched.
+`main` is the only branch.
 
 **Data:** RETECO v1.1 at Hugging Face revision `c21e10b`.
 
@@ -63,7 +64,7 @@ After Phase 1D there are:
 ## Resume
 
 ```bash
-cd "/Volumes/ssd(mac)2/RETECO/RETECO" && git checkout research/reteco-phase1d && git pull
+cd "/Volumes/ssd(mac)2/RETECO/RETECO" && git checkout main && git pull
 export JAVA_HOME=/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home JVM_PATH=$JAVA_HOME/lib/server/libjvm.dylib
 .venv/bin/python scripts/p1b_first_stage_oof.py && .venv/bin/python scripts/build_arms.py   # rebuild the ignored inputs
 for t in tests/test_*.py; do .venv/bin/python $t; done
