@@ -24,23 +24,27 @@ You never need to share your Kaggle password, API token (`kaggle.json`) or any o
 
 ## Running one notebook (web browser, no tools needed)
 
+**Shortcut for the pilot:** while signed in to Kaggle, open [this import link](https://www.kaggle.com/kernels/welcome?src=https://github.com/A-K-M-Asifuzzaman/RETECO/blob/a88869ba703e4d98fac2ab5001204d199d421f3d/notebooks/kaggle/reteco-p2c-pilot/reteco-p2c-pilot.ipynb). It loads the approved notebook, and you can go straight to step 4.
+
 1. Download the notebook file Asif sends you, for example `reteco-p2c-pilot.ipynb`. It is also in the repository under `notebooks/kaggle/<name>/`.
 2. On kaggle.com, go to **Create**, then **New Notebook**.
 3. In the notebook editor, open **File** and choose **Import Notebook**. Upload the `.ipynb` file.
 4. Rename the notebook to exactly the file name without `.ipynb` (for example `reteco-p2c-pilot`).
-5. In the right-hand **Settings** panel:
-   - **Accelerator:** GPU T4 x2.
-   - **Internet:** On.
-   - **Persistence:** none needed.
-6. **Only for `reteco-p2c-eval` and `reteco-p2c-j1`:**
-   - Click **Add Input**, then **Your Work**, or search **Notebooks**.
-   - Add the output of your finished `reteco-p2c-gen` notebook.
-7. **Just before you start, read your GPU quota**, with the date and time: hours used, hours remaining, and when it refreshes.
+5. **Read your GPU quota now, before you turn the GPU on**, with the date and time: hours used, hours remaining, and when it refreshes.
    - In the browser: your quota display on Kaggle.
    - Or, if you already use the Kaggle command-line tool on your own computer: `kaggle quota` (read-only; your token stays on your machine).
    - **Do not start if fewer than 3.5 GPU-hours remain, or if the refresh time falls within the next 2 hours.** Tell Asif instead.
-8. Click **Save Version**, choose **Save & Run All (Commit)**, and confirm.
-   - The run continues on Kaggle's servers. You can close the browser.
+6. In the right-hand **Settings** panel:
+   - **Accelerator:** GPU T4 x2.
+   - **Internet:** On.
+   - **Persistence:** none needed.
+7. **Only for `reteco-p2c-eval` and `reteco-p2c-j1`:**
+   - Click **Add Input**, then **Your Work**, or search **Notebooks**.
+   - Add the output of your finished `reteco-p2c-gen` notebook.
+8. **Don't run the cell in the editor.** With the GPU on, the editor has its own session, which uses your quota and which the notebook's timer does not control.
+9. Click **Save Version**, choose **Save & Run All (Commit)**, and confirm.
+   - The run continues on Kaggle's servers.
+   - Then stop the editor session (the power button, **Stop session**) if one is running, and close the browser.
    - The pilot takes roughly 75 to 100 minutes.
    - Please don't edit the code cell. It checks that it runs the exact approved code and data, and stops if anything differs.
 
@@ -51,7 +55,7 @@ Do one of these:
 - **Send the output:** open the notebook's **Output** tab, download everything, and send the archive to Asif.
 
 Also send Asif these three things:
-- your quota reading (used, remaining, refresh time) **before** the run (step 7) and again **after** it has finished, each with its date and time. Only these numbers are needed. They show what the run really cost your quota;
+- your quota reading (used, remaining, refresh time) **before** the run (step 5) and again **after** it has finished, each with its date and time. Only these numbers are needed. They show what the run really cost your quota;
 - the `complete`, `wall_hours` and `estimated_charged_gpu_hours` values from `out/session_meta.json`;
 - whether Kaggle shows the run as Complete or Error. Kaggle can show Complete even when the pilot ran out of time, so the `complete` value above matters more.
 

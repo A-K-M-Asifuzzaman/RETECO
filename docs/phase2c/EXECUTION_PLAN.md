@@ -1,6 +1,6 @@
 # Phase 2C execution plan: Sub-track 2c, full conversational RAG
 
-**Status (23 Dec 2026):** the research lead accepted Granite-4.2-8B as the Phase 2B winner and authorized building the pilot. The pilot notebook is built and verified; it has **not** been run. It is launched only by the collaborator, after (1) the collaborator's written confirmations (section 9) and (2) the research lead's go-ahead. Stage 1 is not authorized. All numbers marked *estimate* are projections from measured Phase 2B runs, not results.
+**Status (23 Dec 2026):** the research lead accepted Granite-4.2-8B as the Phase 2B winner and authorized building the pilot. The research lead approved the launch on 23 Dec: notebook commit `a88869b`, running code commit `39601fd`. The collaborator launches it from their own Kaggle session once they have given the written confirmations in section 9; no further approval is needed. It has **not** been run yet. Stage 1 is not authorized. All numbers marked *estimate* are projections from measured Phase 2B runs, not results.
 
 **Scope:** train data only.
 - The pilot uses fold 0.
@@ -148,6 +148,16 @@ Gates, all required before Stage 1:
 5. agreement and disagreement between J1 and J2.
 
 These tables are descriptive. With 120 generated and 40 judged turns the pilot cannot decide between B and BA. The adoption rule in section 5 applies to Stage 1 only, so the report always states `decision_on_BA: none`.
+
+**Pilot verdict** (fixed 23 Dec 2026, before the pilot ran; `verdict` in the report script):
+
+| Verdict | When |
+|---|---|
+| PASS | Every gate G1–G5 passes and no planned file is missing |
+| CONDITIONAL PASS | G1–G3 pass and nothing failed, but G4 (phrase list), G5 or a metrics file is still open; the open items are named |
+| FAIL | A gate failed, or G1–G3 were not all tested. A run cut short by the guard is marked `incomplete_run`: that says the pilot did not finish, not that the method is bad |
+
+Only PASS makes Stage 1 eligible for a separate approval.
 
 ### Stage 1: controlled evaluation (folds 1–4, G* only)
 
@@ -310,7 +320,8 @@ python scripts/p2c_build.py pilot --owner <kaggle-username> --git <commit> --gen
 python tests/test_budget_guard.py && python tests/pilot_smoke.py /tmp/pilot_smoke
 
 # after the pilot has come back
-python scripts/p2c_pilot_report.py --out_dir RETURNED/out --commit <commit> --out report.json
+python scripts/p2c_fetch.py RETURNED        # shared notebook: download, compare with the approved one, report
+python scripts/p2c_pilot_report.py --out_dir RETURNED/out --commit <commit> --out report.json   # if files were sent instead
 
 # Stage 1 (locked in the builder until it is approved)
 python scripts/p2c_build.py gen   --owner <kaggle-username> --git <commit> --generator granite42_8b

@@ -166,6 +166,17 @@ def tables(o, phrases):
             "note": "strata: how much of the turn's gold evidence is in the retrieved top 5; 'none' = no gold passage retrieved"}
 
 
+def verdict(gates, missing, stopped_early):
+    """Fixed 23 Dec 2026, before the pilot ran. FAIL: a gate failed, or G1-G3 were not all tested. PASS: every gate passed and
+    nothing is missing. CONDITIONAL PASS: G1-G3 passed and nothing failed, but G4, G5 or a metrics file is still open.
+    Only PASS makes Stage 1 eligible for approval; no verdict says anything about BA being better than B."""
+    if "FAIL" in gates.values() or any(gates[g] != "PASS" for g in ("G1", "G2", "G3")):
+        why = [f"{g}: {v}" for g, v in gates.items() if v != "PASS"]
+        return {"decision": "FAIL", "why": why, "incomplete_run": stopped_early}
+    open_ = [f"{g}: {v}" for g, v in gates.items() if v != "PASS"] + missing
+    return {"decision": "CONDITIONAL PASS" if open_ else "PASS", "why": open_, "incomplete_run": stopped_early}
+
+
 def main():
     ap = argparse.ArgumentParser()
     for x in ("out_dir", "commit", "out"): ap.add_argument(f"--{x}", required=True)
@@ -181,8 +192,11 @@ def main():
         problems["unreadable_lines"] = {os.path.relpath(k, a.out_dir): v for k, v in BROKEN.items()}; done = False
     res = {"status": "all gates pass" if done else "INCOMPLETE OR FAILED: Stage 1 is blocked", "gates": gates, "problems": problems,
            "rerun_needed": rerun, "decision_on_BA": "none: the adoption rule applies to Stage 1 only", "details": info, "tables": t}
+    steps = [r["rc"] for r in (info["session"]["step_results"] or [])]
+    early = len(steps) < 5 or any(r != 0 for r in steps) or os.path.exists(f"{a.out_dir}/emergency_stop.json")
+    res = {"verdict": verdict(gates, [f"missing: {x}" for x in rerun] + [f"unreadable: {os.path.relpath(k, a.out_dir)}" for k in BROKEN], early)} | res
     json.dump(res, open(a.out, "w"), indent=1)
-    print(json.dumps({k: res[k] for k in ("status", "gates", "problems", "rerun_needed")}, indent=1))
+    print(json.dumps({k: res[k] for k in ("verdict", "status", "gates", "problems", "rerun_needed")}, indent=1))
 
 
 if __name__ == "__main__":

@@ -46,6 +46,7 @@ def check_ok(r):
     assert r["rc"] == 0 and rcs(r) == [0] * 5 and r["meta"]["complete"] and r["meta"]["code_commit"] == COMMIT, (rcs(r), open(f"{d}/run.log").read()[-1500:])
     assert {k: g[k] for k in ("G1", "G2", "G3", "G5")} == dict.fromkeys(("G1", "G2", "G3", "G5"), "PASS") and g["G4"].startswith("PENDING"), (g, r["report"]["problems"])
     assert r["report"]["rerun_needed"] == [] and r["report"]["status"].startswith("INCOMPLETE")  # G4 is a human decision
+    assert r["report"]["verdict"]["decision"] == "CONDITIONAL PASS" and not r["report"]["verdict"]["incomplete_run"], r["report"]["verdict"]
     b = r["meta"]["budget"]; assert (b["work_stop_min"], b["emergency_exit_min"], b["session_cap_min"]) == (87, 95, 105)
     for f in ("session_progress.json", "pip_freeze.txt"): assert os.path.getsize(f"{d}/out/{f}") > 0
     # exact weights and engines
@@ -90,7 +91,10 @@ def check_ok(r):
              "judge_missing": (lambda q: os.remove(f"{q}/J1/{BA}.scores.jsonl"), "G3", "NOT TESTED")}
     with ThreadPoolExecutor(3) as ex:
         for (n, (_, gate, want)), x in zip(cases.items(), ex.map(lambda kv: damaged(kv[0], kv[1][0]), cases.items())):
-            assert x["gates"][gate] == want and x["status"].startswith("INCOMPLETE"), (n, x["gates"], x["problems"])
+            assert x["gates"][gate] == want and x["status"].startswith("INCOMPLETE") and x["verdict"]["decision"] == "FAIL", (n, x["gates"], x["problems"])
+    from p2c_pilot_report import verdict
+    P = dict.fromkeys(("G1", "G2", "G3", "G5", "G4"), "PASS"); D = lambda more={}, miss=[]: verdict(P | more, miss, False)["decision"]
+    assert (D(), D({"G5": "NOT TESTED"}), D({}, ["missing: x"]), D({"G4": "FAIL"}), D({"G5": "FAIL"}), D({"G3": "NOT TESTED"})) == ("PASS", "CONDITIONAL PASS", "CONDITIONAL PASS", "FAIL", "FAIL", "FAIL")
     return f"240 generation prompts rebuilt and identical, {differ} unretrieved gold passages confirmed absent, 800 judge prompts, 7 kinds of damage caught"
 
 
