@@ -1,0 +1,33 @@
+[
+ [
+  "scripts/p2b_generate.py",
+  "--data",
+  "{DATA}",
+  "--out",
+  "{OUT}/gen",
+  "--jobs",
+  "configs/phase2b_select_jobs.json"
+ ],
+ [
+  "scripts/p2b_perturb.py",
+  "--data",
+  "{DATA}",
+  "--out",
+  "{OUT}/anchors",
+  "--anchors",
+  "1,2,3,4"
+ ],
+ [
+  "scripts/p2b_metrics.py",
+  "--data",
+  "{DATA}",
+  "--out",
+  "{OUT}/metrics",
+  "--systems",
+  "S_qwen35_9b_P1={OUT}/gen/S_qwen35_9b_P1/answers.jsonl",
+  "S_granite42_8b_P1={OUT}/gen/S_granite42_8b_P1/answers.jsonl",
+  "S_qwen35_4b_P1={OUT}/gen/S_qwen35_4b_P1/answers.jsonl",
+  "REF={OUT}/anchors/REF/answers.jsonl",
+  "LEAD={OUT}/anchors/LEAD/answers.jsonl"
+ ]
+]

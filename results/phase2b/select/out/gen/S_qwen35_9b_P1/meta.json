@@ -1,0 +1,37 @@
+{
+ "name": "S_qwen35_9b_P1",
+ "model": "Qwen/Qwen3.5-9B",
+ "tp": 2,
+ "variant": "P1",
+ "method": "plain",
+ "folds": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "passage_tokens": 24000,
+ "max_tokens": 400,
+ "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+ "vllm": "0.35.0",
+ "split": "train",
+ "n_turns": 1669,
+ "max_model_len": 32768,
+ "load_s": 846.2,
+ "gen_s": 3521.1,
+ "evidence_capped": 0,
+ "refit_to_context": 0,
+ "prompt_tokens_max": 19518,
+ "prompt_tokens_mean": 1720.9,
+ "out_tokens_mean": 123.1,
+ "hit_max_tokens": 0,
+ "empty": 0,
+ "written": 1669,
+ "system_prompt": "You are a knowledgeable assistant in an ongoing conversation with a user.",
+ "instruction": "Answer the user's current question using only the information in the passages. Interpret the question in the context of the conversation: resolve references such as 'it' or 'that' to what was discussed. Reply directly and conversationally in about 3 to 5 sentences. Do not mention the passages or refer to them by number, and do not add facts that the passages do not support.",
+ "decoding": {
+  "temperature": 0.0,
+  "max_tokens": 400,
+  "enable_thinking": false
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "code_commit": "fb81bb982be1b09524e008fc115be3f4cec9af1d",
+ "steps": [
+  [
+   "scripts/p2b_generate.py",
+   "--data",
+   "{DATA}",
+   "--out",
+   "{OUT}/gen",
+   "--jobs",
+   "configs/phase2b_select_jobs.json"
+  ],
+  [
+   "scripts/p2b_perturb.py",
+   "--data",
+   "{DATA}",
+   "--out",
+   "{OUT}/anchors",
+   "--anchors",
+   "1,2,3,4"
+  ],
+  [
+   "scripts/p2b_metrics.py",
+   "--data",
+   "{DATA}",
+   "--out",
+   "{OUT}/metrics",
+   "--systems",
+   "S_qwen35_9b_P1={OUT}/gen/S_qwen35_9b_P1/answers.jsonl",
+   "S_granite42_8b_P1={OUT}/gen/S_granite42_8b_P1/answers.jsonl",
+   "S_qwen35_4b_P1={OUT}/gen/S_qwen35_4b_P1/answers.jsonl",
+   "REF={OUT}/anchors/REF/answers.jsonl",
+   "LEAD={OUT}/anchors/LEAD/answers.jsonl"
+  ]
+ ],
+ "step_results": [
+  {
+   "rc": 0,
+   "wall_s": 13603
+  },
+  {
+   "rc": 0,
+   "wall_s": 3
+  },
+  {
+   "rc": 0,
+   "wall_s": 8080
+  }
+ ],
+ "returncode": 0,
+ "run_wall_s": 21686,
+ "total_wall_s": 21986,
+ "gpu_hours": 6.107,
+ "peak_gpu_mem_mib": [
+  13869,
+  13721
+ ]
+}

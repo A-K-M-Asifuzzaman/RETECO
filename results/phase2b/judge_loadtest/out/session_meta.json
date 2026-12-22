@@ -1,0 +1,109 @@
+{
+ "code_commit": "cd743474723fa15f11a1748df39c3c14e0324cea",
+ "steps": [
+  [
+   "scripts/p2b_judge.py",
+   "--data",
+   "{DATA}",
+   "--out",
+   "{OUT}/J1_a",
+   "--judge",
+   "Qwen/Qwen3.5-35B-A3B-GPTQ-Int4",
+   "--tp",
+   "2",
+   "--max_model_len",
+   "32768",
+   "--passage_tokens",
+   "28768",
+   "--engine",
+   "{\"enforce_eager\": true, \"max_num_batched_tokens\": 4096, \"max_num_seqs\": 32}",
+   "--limit",
+   "40",
+   "--systems",
+   "REF=pert/REF/answers.jsonl"
+  ],
+  [
+   "scripts/p2b_judge.py",
+   "--data",
+   "{DATA}",
+   "--out",
+   "{OUT}/J1_b",
+   "--judge",
+   "Qwen/Qwen3.5-35B-A3B-GPTQ-Int4",
+   "--tp",
+   "2",
+   "--max_model_len",
+   "16384",
+   "--passage_tokens",
+   "12384",
+   "--engine",
+   "{\"enforce_eager\": true, \"max_num_batched_tokens\": 4096, \"max_num_seqs\": 32}",
+   "--limit",
+   "40",
+   "--systems",
+   "REF=pert/REF/answers.jsonl"
+  ],
+  [
+   "scripts/p2b_judge.py",
+   "--data",
+   "{DATA}",
+   "--out",
+   "{OUT}/J1_c",
+   "--judge",
+   "Qwen/Qwen3.5-35B-A3B-GPTQ-Int4",
+   "--tp",
+   "2",
+   "--max_model_len",
+   "32768",
+   "--passage_tokens",
+   "28768",
+   "--engine",
+   "{\"max_num_batched_tokens\": 2048, \"max_num_seqs\": 16, \"gpu_memory_utilization\": 0.95}",
+   "--limit",
+   "40",
+   "--systems",
+   "REF=pert/REF/answers.jsonl"
+  ],
+  [
+   "scripts/p2b_judge.py",
+   "--data",
+   "{DATA}",
+   "--out",
+   "{OUT}/J2_test",
+   "--judge",
+   "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+   "--tp",
+   "2",
+   "--limit",
+   "40",
+   "--systems",
+   "REF=pert/REF/answers.jsonl"
+  ]
+ ],
+ "step_results": [
+  {
+   "rc": 0,
+   "wall_s": 1056
+  },
+  {
+   "rc": 0,
+   "wall_s": 464
+  },
+  {
+   "rc": 0,
+   "wall_s": 453
+  },
+  {
+   "rc": 0,
+   "wall_s": 401
+  }
+ ],
+ "returncode": 0,
+ "run_wall_s": 2374,
+ "total_wall_s": 2674,
+ "gpu_hours": 0.743,
+ "peak_gpu_mem_mib": [
+  13573,
+  13573
+ ]
+}

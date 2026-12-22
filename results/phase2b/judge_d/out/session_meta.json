@@ -1,0 +1,68 @@
+{
+ "code_commit": "cd743474723fa15f11a1748df39c3c14e0324cea",
+ "steps": [
+  [
+   "scripts/p2b_judge.py",
+   "--data",
+   "{DATA}",
+   "--out",
+   "{OUT}/J1",
+   "--judge",
+   "Qwen/Qwen3.5-35B-A3B-GPTQ-Int4",
+   "--tp",
+   "2",
+   "--engine",
+   "{\"enforce_eager\": true, \"max_num_batched_tokens\": 4096, \"max_num_seqs\": 32}",
+   "--systems",
+   "REF=pert/REF/answers.jsonl",
+   "TRUNC=pert/TRUNC/answers.jsonl",
+   "PREV=pert/PREV/answers.jsonl",
+   "SWAP=pert/SWAP/answers.jsonl",
+   "UNSUP=pert/UNSUP/answers.jsonl",
+   "FACTERR=gen/FACTERR/answers.jsonl",
+   "S_qwen3_4b_2507_P1=gen/S_qwen3_4b_2507_P1/answers.jsonl",
+   "S_qwen35_4b_P1=gen/S_qwen35_4b_P1/answers.jsonl",
+   "S_qwen35_9b_P1=gen/S_qwen35_9b_P1/answers.jsonl",
+   "S_ministral3_8b_P1=gen/S_ministral3_8b_P1/answers.jsonl",
+   "S_granite42_8b_P1=gen/S_granite42_8b_P1/answers.jsonl",
+   "S_phi4_mini_P1=gen/S_phi4_mini_P1/answers.jsonl",
+   "LEAD=anchors/LEAD/answers.jsonl"
+  ],
+  [
+   "scripts/p2b_judge.py",
+   "--data",
+   "{DATA}",
+   "--out",
+   "{OUT}/J2",
+   "--judge",
+   "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+   "--tp",
+   "2",
+   "--systems",
+   "REF=pert/REF/answers.jsonl",
+   "TRUNC=pert/TRUNC/answers.jsonl",
+   "PREV=pert/PREV/answers.jsonl",
+   "SWAP=pert/SWAP/answers.jsonl",
+   "UNSUP=pert/UNSUP/answers.jsonl",
+   "FACTERR=gen/FACTERR/answers.jsonl"
+  ]
+ ],
+ "step_results": [
+  {
+   "rc": 0,
+   "wall_s": 13709
+  },
+  {
+   "rc": 0,
+   "wall_s": 3784
+  }
+ ],
+ "returncode": 0,
+ "run_wall_s": 17493,
+ "total_wall_s": 17777,
+ "gpu_hours": 4.938,
+ "peak_gpu_mem_mib": [
+  13573,
+  13573
+ ]
+}
