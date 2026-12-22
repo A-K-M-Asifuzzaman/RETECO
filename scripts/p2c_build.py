@@ -1,8 +1,9 @@
 """Build the Phase 2C Kaggle notebooks (docs/phase2c/EXECUTION_PLAN.md) for one Kaggle account at one pinned commit.
 
   pilot  fold 0, the registered stratified sample (results/phase2c/pilot_generate.json, 120 turns; judges on the
-         40-turn subset pilot_judge.json), all three Phase 2B finalists: feasibility, P2 wording, abstention phrase list.
-         Its scores never choose the generator. Steps in gate order (generate, J1, J2, then metrics) under a charged
+         40-turn subset pilot_judge.json), the Phase 2B winner only (--generator), B and BA only (option A, approved
+         22 Dec 2026: CL has no retrieved passages, and judging on gold passages was validated in 2B). Feasibility,
+         P2 wording, abstention phrase list. Steps in gate order (generate, J1, J2, then metrics) under a charged
          budget of 3.5 GPU-hours and an 80-minute session cap (scripts/budget_guard.py).
   gen    folds 1-4, the Phase 2B winner only (--generator): B, BA (abstention) and CL (closed book), then metrics.
   eval   metrics, J2 on B/BA, and a 100-turn J2 re-judge of the winner's Phase 2B answers (judge drift check).
@@ -19,11 +20,18 @@ EVJ = "results/phase2c/evidence/train_oof_top5.json"  # generation jobs take pat
 PJ = "{CODE}/results/phase2c/pilot_judge.json"
 # pilot budget (research lead, 22 Dec 2026): 3.5 charged GPU-hours, whole T4 x2 session at most 80 minutes
 PILOT_BUDGET_H, PILOT_CAP_MIN = 3.5, 80
-# minimum minutes for a pilot step to finish, from Phase 2B sessions on the same machine (lower bounds, not estimates):
-# generate: first model group (granite) load 253 s + 120 B turns at 3.8 s/turn; J1: load with download 926 s + 1,800
-# prompts at <= 1.5/s; J2: load 296 s + 1,200 prompts at <= 3.4/s; metrics: no 2B GPU measurement, 10 and 5 assumed.
-# Judging writes nothing until its single batch ends, so a judge that cannot finish is not started.
-PILOT_NEED_MIN = "12,35,11,10,5"
+PILOT_CONDITIONS, PILOT_TURNS, PILOT_JUDGE_PROMPTS = ("B", "BA"), 120, 40 * 2 * 5  # turns x systems x dimensions
+
+
+def pilot_need_min(load_s: float, s_per_turn: float) -> str:
+    """Minimum minutes for each pilot step to finish (lower bounds from Phase 2B sessions on the same machine):
+    generate: the winner's 2B load + its B job (120 turns at its 2B per-turn rate x 1.2 for top-5 prompts);
+    J1: load with download 926 s + 400 prompts at 7,700/h / 1.2; J2: 296 s + 400 at 12,250/h / 1.2; metrics: 10 and 5
+    assumed (no 2B GPU measurement). Judging writes nothing until its batch ends, so a judge that cannot finish is
+    not started."""
+    m = lambda sec: str(-(-int(sec) // 60))
+    return ",".join([m(load_s + PILOT_TURNS * s_per_turn * 1.2), m(926 + PILOT_JUDGE_PROMPTS * 1.2 / 7700 * 3600),
+                     m(296 + PILOT_JUDGE_PROMPTS * 1.2 / 12250 * 3600), "10", "5"])
 JUDGES = {"J1": ("Qwen/Qwen3.5-35B-A3B-GPTQ-Int4", "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
                  '{"enforce_eager": true, "max_num_batched_tokens": 4096, "max_num_seqs": 32}'),
           "J2": ("mistralai/Ministral-3-8B-Instruct-2512-BF16", "fb3313d27dd71163eb24636a1845883489b542f2", "{}")}
@@ -34,7 +42,7 @@ CONDITIONS = {"B": ("P1", EVJ), "CL": ("PC", "none"), "BA": ("P2", EVJ)}  # Stag
 def generators() -> dict:
     out = {}
     for f in sorted(glob.glob(f"{ROOT}/results/phase2b/select/out/gen/S_*_P1/meta.json")):
-        m = json.load(open(f)); out[m["name"][2:-3]] = (m["model"], m["model_revision"], m["tp"])
+        m = json.load(open(f)); out[m["name"][2:-3]] = (m["model"], m["model_revision"], m["tp"], m["load_s"], m["gen_s"] / m["n_turns"])
     return out
 
 
@@ -54,11 +62,11 @@ def main():
     assert len(gens) == 3, gens
     # Stage 1 has no approved charged-GPU budget yet: no unguarded Stage 1 notebook can be built
     assert a.stage == "pilot", "Stage 1 notebooks need a separately approved budget (EXECUTION_PLAN.md section 6)"
-    if a.stage != "pilot":
-        assert a.generator in gens, f"--generator must be the Phase 2B winner, one of {sorted(gens)}"
-    use = gens if a.stage == "pilot" else {a.generator: gens[a.generator]}
+    assert a.generator in gens, f"--generator must be the Phase 2B winner, one of {sorted(gens)}"
+    use = {a.generator: gens[a.generator]}
+    conds = PILOT_CONDITIONS if a.stage == "pilot" else CONDITIONS
     pre = "PL" if a.stage == "pilot" else "C"
-    names = {(g, c): f"{pre}_{g}_{c}" for g in use for c in CONDITIONS}
+    names = {(g, c): f"{pre}_{g}_{c}" for g in use for c in conds}
     here = a.stage in ("pilot", "gen")  # answers in this session's output, else in the gen notebook's (mounted input)
     ans = {n: f"{n}={{OUT}}/gen/{n}/answers.jsonl" if here else f"{n}=gen/{n}/answers.jsonl" for n in names.values()}
     rag = [n for (g, c), n in names.items() if c != "CL"]
@@ -90,8 +98,9 @@ def main():
     if not here:
         cmd += ["--sources", "reteco-p2c-gen"]
     if a.stage == "pilot":
-        assert len(steps) == len(PILOT_NEED_MIN.split(","))
-        cmd += ["--budget_gpu_hours", str(PILOT_BUDGET_H), "--session_cap_min", str(PILOT_CAP_MIN), "--need_min", PILOT_NEED_MIN]
+        need = pilot_need_min(*gens[a.generator][3:])
+        assert len(steps) == len(need.split(",")); print("pilot step minimum minutes:", need)
+        cmd += ["--budget_gpu_hours", str(PILOT_BUDGET_H), "--session_cap_min", str(PILOT_CAP_MIN), "--need_min", need]
     subprocess.run(cmd, check=True, cwd=ROOT)
 
 

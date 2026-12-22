@@ -82,11 +82,11 @@ Every stage is one Kaggle notebook built by `p2c_build.py`. It is pinned to one 
 
 Every notebook writes `session_meta.json`: commit, set-up and per-step return codes, `wall_hours`, `estimated_charged_gpu_hours`, `actual_charged_gpu_hours` (null until the account owner reports quota before and after), and peak GPU memory.
 
-### Stage 0: pilot (`reteco-p2c-pilot`, fold 0, 120 turns, all three finalists)
+### Stage 0: pilot (`reteco-p2c-pilot`, fold 0, 120 turns, the Phase 2B winner G*, B and BA)
 
 Approved on 22 Dec 2026 for the collaborator's account, pilot only, at most 3.5 charged GPU-hours.
 
-The pilot runs before G* is known on purpose, so whichever model wins has already been shown to run. **Its scores never choose the generator.**
+**Option A (approved by the research lead, 22 Dec 2026, after the charged-budget correction):** the pilot waits for the Phase 2B winner G* and runs only G* under B and BA. CL is left out: it has no retrieved passages, and judging on gold passages was validated in 2B. The earlier design (all three finalists × B, CL, BA) did not fit 3.5 charged GPU-h (see below). **Its scores never choose the generator.**
 
 - **Sample** (registered before any 2C output: [scripts/p2c_pilot_sample.py](../../scripts/p2c_pilot_sample.py), seed 20271222):
   - **Generation:** 120 fold-0 turns in `results/phase2c/pilot_generate.json`.
@@ -96,25 +96,25 @@ The pilot runs before G* is known on purpose, so whichever model wins has alread
     - The no-gold stratum is deliberately over-represented (37%, against 23% of fold 0), because gate G4 is tested there.
   - **Judges:** a 40-turn subset in `pilot_judge.json`, 3–4 per domain, covering all three coverage strata.
   - **Replaced:** the earlier every-k-th rule. It cut off in domain order, so robotics got 1 turn and sustainable_living none.
-- **Generation:** 3 models × {B, CL, BA} on the 120 turns.
-- **Judges:** J1 on all 9 systems and J2 on the 6 B/BA systems, on the 40 judge turns. This only shows the judges run on top-5 prompts and measures their throughput.
-- **Metrics:** all 9 systems, run last because no gate needs them.
+- **Generation:** G* × {B, BA} on the 120 turns.
+- **Judges:** J1 and J2 on both systems, on the 40 judge turns (400 prompts each). This only shows the judges run on top-5 prompts and measures their throughput.
+- **Metrics:** both systems, run last because no gate needs them; refused by the guard if they no longer fit.
 - **Charged-GPU budget guard** ([scripts/budget_guard.py](../../scripts/budget_guard.py); corrected 22 Dec after the research lead's review):
   - Kaggle charged about 2 GPU-hours per wall-clock hour of T4 ×2 on the research lead's account. The notebook cannot see container start-up before its first line or output saving after its last; 10 minutes are allowed for both.
   - Budget 3.5 charged GPU-h, whole session at most 80 minutes. In-notebook ceiling = min(80, 60 × 3.5 / 2) − 10 = **70 minutes** from the notebook's first line; commands are killed 3 minutes before it so `session_meta.json` is written.
   - `estimated_charged_gpu_hours = 2 × (wall_hours + 10/60)`, at most 2.67 at the ceiling. `actual_charged_gpu_hours` = quota used after − before, from the collaborator's quota display.
   - Clone, pip, data download and every step run in their own process group under the same deadline: SIGTERM, then SIGKILL after 30 s. Files already written stay. After a kill, nothing else starts.
-  - A step starts only if its minimum time fits (minutes: generate 12, J1 35, J2 11, metrics 10 and 5, lower bounds from 2B logs). Judging writes nothing until its batch ends, so a judge that cannot finish is not started.
+  - A step starts only if its minimum time fits (minutes: generate = G*'s 2B load + its B job at 1.2× its 2B per-turn rate, i.e. 20 / 14 / 6 for Qwen3.5-9B / Granite / Qwen3.5-4B; J1 20, J2 8, metrics 10 and 5; lower bounds from 2B logs). Judging writes nothing until its batch ends, so a judge that cannot finish is not started.
   - Tested with simulated steps ([tests/test_budget_guard.py](../../tests/test_budget_guard.py)); a mutation that signals only the step's main process leaves its child and grandchild alive and fails the test.
   - If the guard stops the pilot before all gates are tested, the pilot is reported **incomplete**. The limit is not raised and no gate is declared passed.
 
-**Feasibility under the charged budget (projection from 2B logs, not a result).** Setup 4–5 min; generation of all 9 jobs 65–91 min (loads 21 min, then the 2B per-turn rates × 1.2–1.9 for top-5 prompts, × 0.6–1.0 for CL); J1 on 40 turns × 9 systems 32–52 min; J2 on 40 × 6 systems 12–25 min. Through J2 that is 114–173 wall minutes, about 4.1–6.1 charged GPU-h. The earlier "2.5–3.1 GPU-h" was wall-clock hours, so the approved pilot never fitted 3.5 charged hours. Within the 70-minute ceiling the pilot as built generates for Granite and Qwen3.5-4B, probably not all of Qwen3.5-9B, and starts no judge: G1 and G3 cannot pass. **It is not to be launched as built.** Reduced designs await the research lead's choice.
+**Feasibility under the charged budget (projection from 2B logs, not a result).** Setup 4–5 min; generation of all 9 jobs 65–91 min (loads 21 min, then the 2B per-turn rates × 1.2–1.9 for top-5 prompts, × 0.6–1.0 for CL); J1 on 40 turns × 9 systems 32–52 min; J2 on 40 × 6 systems 12–25 min. Through J2 that is 114–173 wall minutes, about 4.1–6.1 charged GPU-h. The earlier "2.5–3.1 GPU-h" was wall-clock hours, so the approved pilot never fitted 3.5 charged hours. Within the 70-minute ceiling the pilot as built generates for Granite and Qwen3.5-4B, probably not all of Qwen3.5-9B, and starts no judge: G1 and G3 cannot pass. That design was not launched. **Option A projection** (same scaling; setup, load, B and BA, J1 and J2 on 400 prompts each): through J2 55–70 wall minutes for Qwen3.5-9B, 53–73 for Granite, 40–54 for Qwen3.5-4B, against 67 usable minutes. The slow end for Granite or Qwen3.5-9B can still be cut off; the guard then reports the pilot incomplete.
 
 Gates, all required before Stage 1:
 
 | Gate | Pass condition | If it fails |
 |---|---|---|
-| G1 setup | Commit and manifest verified; no dev file downloaded; no step killed by the cap before J2 finishes. `failed_models.json` is empty. 120 answers for each of the 9 jobs. | Diagnose from the log. At most one rerun. A second failure stops 2C until the pipeline is fixed locally. |
+| G1 setup | Commit and manifest verified; no dev file downloaded; no step killed by the cap before J2 finishes. `failed_models.json` is empty. 120 answers for each of the 2 jobs. | Diagnose from the log. At most one rerun. A second failure stops 2C until the pipeline is fixed locally. |
 | G2 context | No out-of-memory error. Turns refit to the context window ≤ 1% per job (reported either way). | Lower `passage_tokens` for 2C as an amendment, rerun the pilot once. |
 | G3 judge validity | Invalid judge outputs ≤ 1% per system for J1 and J2 on top-5 prompts. | Stop 2C judging. The judges were validated on gold-evidence prompts only. |
 | G4 abstention behaviour | The research lead reads the fold-0 BA answers and fixes the abstention phrase list before looking at any folds 1–4 output. Then: the abstention rate in the *all-gold* stratum ≤ 15%, and the rate in the *no-gold* stratum is higher than in the all-gold stratum. | One revision of the P2 wording, re-piloted on BA only (about 0.5 GPU-h). If it fails again, BA is dropped from Stage 1 and reported as a negative feasibility result. |
@@ -205,12 +205,12 @@ Known risk: the official GPT-4o judge compares every answer with a reference ans
 
 | Stage (G* = Qwen3.5-9B / Granite-4.2-8B / Qwen3.5-4B) | Estimate, **wall-clock** h on T4 ×2 (charged ≈ 2×) |
 |---|---|
-| Stage 0 pilot (all three models, through J2; see Stage 0) | 1.9–2.9 |
+| Stage 0 pilot (option A, G* × B/BA, through J2) | 0.7–1.2 |
 | Stage 1 `gen` | 3.3–5.0 / 5.4–8.6 / 2.2–3.4 |
 | Stage 1 `eval` (metrics + J2 + drift) | 3.4–4.7 |
 | Stage 1 `j1` (J1 + drift) | 4.1–5.9 |
-| **Planned total** | **12.7–18.5 / 14.8–22.1 / 11.6–16.9** |
-| Charged equivalent of the planned total (≈ 2×) | 23–44, more than the ~30 charged hours available |
+| **Planned total** | **11.5–16.8 / 13.6–20.4 / 10.4–15.2** |
+| Charged equivalent of the planned total (≈ 2×) | 21–41, more than the ~30 charged hours available |
 | Required if drift exceeds the threshold: ORACLE re-judge by J1 and J2 (held back before BA is launched) | about 2.2 |
 | Conditional: C2 | about 4–6 (only if the reserve is unused; otherwise on the research lead's account after the quota reset) |
 
