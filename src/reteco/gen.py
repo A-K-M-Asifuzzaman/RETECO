@@ -11,6 +11,7 @@ import html
 import json
 import os
 import re
+from copy import copy
 from dataclasses import dataclass, field
 
 from .data import assert_no_doc_ids
@@ -55,6 +56,18 @@ def attach(root: str, domain: str, turns: list[Turn]) -> None:
     for t in turns:
         t.doc_ids = [d for d in t.doc_ids if d in text]
         t.passages = [clean_passage(text[d]) for d in t.doc_ids]
+
+
+def with_evidence(root: str, turns: list[Turn], ev: dict[str, list[str]]) -> list[Turn]:
+    """2c: copies of `turns` carrying their own evidence. ev maps 'domain/turn_id' to doc ids in rank order (the
+    retrieved top-5; [] for the closed-book baseline). A turn missing from ev is an error, never silently empty.
+    Turn ids repeat across domains, so the key always includes the domain."""
+    out = []
+    for t in turns:
+        c = copy(t); c.doc_ids = list(ev[f"{t.domain}/{t.tid}"]); out.append(c)
+    for d in {t.domain for t in out}:
+        attach(root, d, [t for t in out if t.domain == d])
+    return out
 
 
 _PAGE = re.compile(r"<(?:!doctype|html|body|head|div|script|meta|span|p|a)\b[^>]*>", re.I)
@@ -123,6 +136,17 @@ VARIANTS = {
            "the context of the conversation: resolve references such as 'it' or 'that' to what was discussed. Reply "
            "directly and conversationally in about 3 to 5 sentences. Do not mention the passages or refer to them by number, "
            "and do not add facts that the passages do not support."),
+    # Phase 2C (docs/phase2c/EXECUTION_PLAN.md). P2 = P1 + calibrated abstention; its wording may be revised once,
+    # on the fold-0 pilot only, before folds 1-4 are generated. PC = P1 without evidence (closed-book baseline).
+    "P2": ("Answer the user's current question using only the information in the passages. Interpret the question in "
+           "the context of the conversation: resolve references such as 'it' or 'that' to what was discussed. Reply "
+           "directly and conversationally in about 3 to 5 sentences. Do not refer to the passages by number, and do not "
+           "add facts that the passages do not support. If the passages do not contain the information needed to answer, "
+           "do not guess: say plainly that you do not have enough information to answer. If they cover only part of the "
+           "question, answer that part and say what is missing."),
+    "PC": ("Answer the user's current question. Interpret the question in the context of the conversation: resolve "
+           "references such as 'it' or 'that' to what was discussed. Reply directly and conversationally in about 3 to 5 "
+           "sentences."),
 }
 
 
@@ -136,8 +160,8 @@ def prompt(t: Turn, variant: str = "P0", passage_tokens: int = 24000) -> list[di
     kept passage clipped); how often the cap binds is reported with every run."""
     blocks = evidence_blocks(t.passages, passage_tokens)
     hist = t.history.strip() or "(This is the first question of the conversation.)"
-    user = (f"Conversation so far:\n{hist}\n\nPassages:\n\n" + "\n\n".join(blocks) +
-            f"\n\nCurrent question: {t.query.strip()}\n\n{VARIANTS[variant]}")
+    ev = "Passages:\n\n" + "\n\n".join(blocks) + "\n\n" if blocks else ""  # closed book: no passage section
+    user = f"Conversation so far:\n{hist}\n\n{ev}Current question: {t.query.strip()}\n\n{VARIANTS[variant]}"
     return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": assert_no_doc_ids(user)}]
 
 

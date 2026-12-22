@@ -8,7 +8,7 @@ usage: p2b_metrics.py --data DIR --out DIR --systems name=answers.jsonl ... [--e
 import argparse, json, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{HERE}/../src")
-from reteco.gen import attach, load_turns, read_answers  # noqa: E402
+from reteco.gen import load_turns, read_answers, with_evidence  # noqa: E402
 sys.path.insert(0, HERE)
 from p2b_judge import load_systems, resolve  # noqa: E402
 
@@ -49,6 +49,7 @@ def main():
     evid = {s.split("=", 1)[0]: json.load(open(resolve(s.split("=", 1)[1]))) for s in a.evidence}
     need = {k for v in systems.values() for k in v}
     turns = {(t.domain, t.tid): t for d in sorted({d for d, _ in need}) for t in load_turns(a.data, d, a.split) if (t.domain, t.tid) in need}
+    evt = {n: {(t.domain, t.tid): t for t in with_evidence(a.data, list(turns.values()), ev)} for n, ev in evid.items()}
     os.makedirs(a.out, exist_ok=True)
     for name, ans in systems.items():
         t0 = time.time(); keys = sorted(ans)
@@ -59,10 +60,7 @@ def main():
             bs = bscore(hyps, refs, lang="en", rescale_with_baseline=True, batch_size=32, device=dev)[2].tolist()
         rows = []
         for i, k in enumerate(keys):
-            t = turns[k]
-            if name in evid:
-                from copy import copy
-                t = copy(t); t.doc_ids = evid[name][t.tid]; attach(a.data, t.domain, [t])
+            t = evt[name][k] if name in evt else turns[k]
             sents = [s for s in SENT.split(ans[k].strip()) if len(s.split()) >= 3]
             prem = windows(t.passages)
             sup, con = [], []

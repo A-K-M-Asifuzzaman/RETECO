@@ -2,6 +2,9 @@
 
 A job: {"name", "model", "tp", "variant" (prompt id in reteco.gen.VARIANTS), "method" ("plain" | "cite" | "rewrite"),
         "folds" (train folds to cover), "passage_tokens" (evidence cap, budget tokenizer), "max_tokens"}
+Optional (Phase 2C): "evidence": a scripts/p2c_evidence.py JSON (path from the repo root) whose top-5 passages replace
+the gold passages, or "none" for the closed-book baseline; "revision": pin the generator weights (default: the hub's
+current revision); "limit": keep every k-th turn so that about `limit` remain (pilots).
 - plain:   one call, prompt `variant`.
 - cite:    the model is asked to put [n] after every sentence; the markers are kept in a side file (internal evidence
            tracking) and stripped from the submitted answer.
@@ -13,7 +16,7 @@ usage: p2b_generate.py --data DIR --out DIR --jobs JOBS.json [--split train]"""
 import argparse, json, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{HERE}/../src")
-from reteco.gen import SYSTEM, VARIANTS, evidence_tokens, fold_of, load_turns, prompt, write_answers  # noqa: E402
+from reteco.gen import SYSTEM, VARIANTS, evidence_tokens, fold_of, load_turns, prompt, with_evidence, write_answers  # noqa: E402
 
 CITE = (" After every sentence, add the number of the passage that supports it in square brackets, for example [2]."
         " Every sentence must be supported by at least one passage.")
@@ -39,7 +42,8 @@ def main():
     ap.add_argument("--split", default="train"); ap.add_argument("--max_model_len", type=int, default=32768)
     ap.add_argument("--group", type=int, default=-1, help="internal: run one model group in this process")
     a = ap.parse_args()
-    jobs = json.load(open(a.jobs if os.path.isabs(a.jobs) else f"{HERE}/../{a.jobs}"))
+    jobs = (json.loads(a.jobs) if a.jobs.lstrip().startswith("[")  # inline JSON (notebooks pinned to a commit)
+            else json.load(open(a.jobs if os.path.isabs(a.jobs) else f"{HERE}/../{a.jobs}")))
     groups = {}
     for j in jobs:
         groups.setdefault((j["model"], j["tp"]), []).append(j)
@@ -62,12 +66,18 @@ def main():
     from vllm import SamplingParams
     from reteco.llm import chat_kwargs, fit, make_llm
     for (model, tp), js in [list(groups.items())[a.group]]:
-        rev = model_info(model).sha
+        rev = js[0].get("revision") or model_info(model).sha
         t0 = time.time()
         llm = make_llm(model, rev, tp, a.max_model_len)
         load_s = time.time() - t0
         for j in js:
             turns = [t for t in allt if a.split != "train" or fold_of(folds, t) in j["folds"]]
+            if j.get("limit"):
+                turns = turns[::max(1, len(turns) // j["limit"])][:j["limit"]]
+            if j.get("evidence"):  # 2c: retrieved top-5 (or no passages at all) instead of the gold passages
+                ev = ({f"{t.domain}/{t.tid}": [] for t in turns} if j["evidence"] == "none"
+                      else json.load(open(f"{HERE}/../{j['evidence']}")))
+                turns = with_evidence(a.data, turns, ev)
             sp = SamplingParams(temperature=0.0, max_tokens=j.get("max_tokens", 400))
             ck = chat_kwargs(model)
             cap = j.get("passage_tokens", 24000)

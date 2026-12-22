@@ -2,6 +2,14 @@
 
 Status: **draft, not started.** Phase 2C begins only after the Phase 2B results have been reviewed. The generator slot (`G*`) is filled by the Phase 2B selection.
 
+**22 Dec 2026:** amended and made executable by [EXECUTION_PLAN.md](EXECUTION_PLAN.md), which takes precedence where the two differ:
+- B-filt is dropped, because the stored runs keep no fused scores.
+- Evidence is keyed by `domain/turn_id`.
+- ORACLE comes from the Phase 2B outputs, with a judge-drift check.
+- CL is checked against the gold passages.
+- Generator and judge revisions are pinned.
+- The pilot runs on fold 0 with stop gates.
+
 ## 1. Pipeline
 
 ```

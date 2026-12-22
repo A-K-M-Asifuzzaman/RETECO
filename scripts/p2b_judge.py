@@ -1,11 +1,11 @@
 """Score answer files with the local proxy judge (reteco.judge). One vLLM model, all systems, five dimensions each.
 Passages shown to the judge are the passages the system was given: gold for 2b; for 2c pass --evidence with a
-JSON {turn_id: [doc ids]} per system (name=path).
+JSON {"domain/turn_id": [doc ids]} per system (name=path), as written by scripts/p2c_evidence.py.
 usage: p2b_judge.py --data DIR --out DIR --judge MODEL --tp N --systems name=answers.jsonl ... [--evidence name=ev.json ...]"""
 import argparse, glob, json, math, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{HERE}/../src")
-from reteco.gen import attach, load_turns, read_answers  # noqa: E402
+from reteco.gen import load_turns, read_answers, with_evidence  # noqa: E402
 from reteco.judge import DIMENSIONS, judge_messages  # noqa: E402
 
 
@@ -33,6 +33,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--judge", required=True); ap.add_argument("--tp", type=int, default=2)
+    ap.add_argument("--revision", default="", help="pin the judge weights (default: the hub's current revision)")
     ap.add_argument("--systems", nargs="+", required=True); ap.add_argument("--evidence", nargs="*", default=[])
     ap.add_argument("--split", default="train"); ap.add_argument("--max_model_len", type=int, default=32768)
     ap.add_argument("--passage_tokens", type=int, default=24000, help="evidence budget shown to the judge (lower for short-context judges)")
@@ -48,12 +49,12 @@ def main():
     from vllm import SamplingParams
     from reteco.llm import chat_kwargs, fit, make_llm, wipe_cache
     wipe_cache()  # the previous step's model files
-    rev = model_info(a.judge).sha
+    rev = a.revision or model_info(a.judge).sha
     llm = make_llm(a.judge, rev, a.tp, a.max_model_len, **json.loads(a.engine))
     digit = {str(k): k for k in range(1, 6)}
     sp = SamplingParams(temperature=0.0, max_tokens=3, logprobs=20)
     os.makedirs(a.out, exist_ok=True)
-    from copy import copy
+    evt = {n: {(t.domain, t.tid): t for t in with_evidence(a.data, list(turns.values()), ev)} for n, ev in evid.items()}
     # one batch ordered turn -> system -> dimension: all prompts of a turn share the long prefix (history, passages,
     # question, reference) and the five dimension prompts of a response share everything up to the criterion
     t0 = time.time(); msgs, idx = [], []; tok = llm.get_tokenizer(); refit = 0
@@ -64,9 +65,7 @@ def main():
         for name, ans in systems.items():
             if k not in ans:
                 continue
-            t = turns[k]
-            if name in evid:  # 2c: the system's own top-5 passages
-                t = copy(t); t.doc_ids = evid[name][t.tid]; attach(a.data, t.domain, [t])
+            t = evt[name][k] if name in evt else turns[k]  # 2c: the system's own top-5 passages
             for d in DIMENSIONS:
                 m, b = fit(lambda bud, t=t, d=d: judge_messages(t, t.passages, ans[k], d, bud), a.passage_tokens, tok, a.max_model_len - 16)
                 msgs.append(m); idx.append((name, k, d)); refit += b < a.passage_tokens
