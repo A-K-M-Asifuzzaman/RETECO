@@ -191,3 +191,16 @@ Both probes failed for every model. Their logs fixed the following engineering f
    - On D, J1 scores the validation set and all screened generators. J2 scores the validation set only, which is all its selection and acceptance need.
    - On S, model selection uses all of folds 1–4 as registered. The method ablations (P0, CITE, REWRITE against P1, with the selected model) use folds 1–2, about 870 turns.
 3. **The screening outcome is already fixed by the NLI exclusion rule.** After the section 5 rule (NLI support more than 0.10 below the best candidate), exactly three candidates remain: Qwen3.5-9B (0.715), Granite-4.2-8B (0.696) and Qwen3.5-4B (0.662). J1 screening on D is still run and reported, but it can no longer change the shortlist.
+
+### A5 (23 December 2026, after judging on S finished, before any S judge mean or comparison was computed)
+
+1. **Problem.** On S, J2 gave no valid digit for three of its 25,035 prompts: turn `earth_science/78_turn_1`, dimension completeness, once for each finalist. J1 is fully valid. The locked selector (`scripts/p2b_select.py`, commit 69b8b82) requires a valid score everywhere, so it stopped without selecting (`results/phase2b/analysis/select_S_decision.json`).
+2. **What was known when this amendment was written.** Record counts, validity counts, and J2's digit probabilities and expected score for these three prompts only. No mean, difference, p-value or judge agreement on S had been computed. The digit probabilities are not used.
+3. **Procedure** (approved by the research lead; `scripts/p2b_select_sensitivity.py`):
+   - All 5 × 5 × 5 = 125 assignments of the integer scores 1–5 to the three missing values are enumerated.
+   - For each one, the J2 domain-macro differences are recomputed exactly, and the frozen decision function is applied unchanged: J1 comparisons, Holm over all three finalist pairs, J2 direction, efficiency tie-break.
+   - The procedure accepts exactly these three missing values. Any other defect in the judge outputs stops it.
+4. **Acceptance rule.**
+   - If all 125 assignments select the same model, it is the *sensitivity-stable* Phase 2B winner. This is disclosed as such, and is not equivalent to fully valid observed scores.
+   - Otherwise the selection is unresolved, and no winner is chosen by speed, convenience or token probabilities.
+5. **Also fixed before the scores were read,** because section 5 leaves them open (commits 6488660, 9e1d8ad, 69b8b82): the Holm family is all three finalist pairs, means are compared at full precision, and no turn is dropped from the selection.
