@@ -1,16 +1,21 @@
 """Phase 2B model selection on S (folds 1-4), exactly as registered (docs/phase2b/PREREGISTRATION.md section 5 + A1.5).
 Written and committed before any S judge score was available.
 
-1. Completeness gate: every finalist has all 1,669 turns from both judges, at the judge revisions validated on D and with
-   the same turns as its answers file. If anything is missing, the script reports it and selects nothing.
+1. Completeness gate: every finalist has all 1,669 turns from both judges, each with a valid 1-5 score on all five
+   dimensions, at the judge revisions validated on D and with the same turns as its answers file. One missing or invalid
+   score is enough: the script reports it and selects nothing. No turn is ever dropped.
 2. Leader = highest J1 domain-macro mean. A model is tied with the leader if the leader's J1 lead has Holm-corrected
    p >= 0.05, or if J2's difference does not have the same sign. No tie -> leader. Tie -> among the leader and its tied
    models: fewer GPU-seconds per turn (measured generation time on S), then fewer parameters.
 Fixed here because the registration leaves it open: the Holm family is all three finalist pairs (the leader is chosen
-from the data); the two leader pairs alone are reported as a sensitivity check. Turns where a judge gave no valid digit
-on some dimension have no macro; they are counted and dropped pairwise.
+from the data); the two leader pairs alone are reported as a sensitivity check. The registration does not say how to treat
+invalid judge outputs, so the strictest reading is used (gate 1).
+Implementation fixes after the research lead's pre-result audit, still before any S judge score was read (rule, thresholds
+and Holm scope unchanged): (a) means are compared at full precision and rounded only for display - before, the leader was
+taken from 4-decimal means; (b) gate 1 checks valid five-dimension scores - before, turns with an invalid score passed the
+gate and were dropped pairwise. Regression tests: tests/test_p2b_select.py.
 usage: p2b_select.py --judge_dir DIR(with J1/, J2/) --gen_dir DIR --design_dir DIR --out file.json | --self_test"""
-import argparse, glob, itertools, json, os, sys
+import argparse, collections, glob, itertools, json, os, sys
 from concurrent.futures import ProcessPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{HERE}/../src"); sys.path.insert(0, HERE)
@@ -26,6 +31,14 @@ def holm_p(ps):
     for i, k in enumerate(sorted(ps, key=ps.get)):
         prev = max(prev, min(1.0, ps[k] * (m - i))); out[k] = prev
     return out
+
+
+def domain_macro(v):
+    """Unrounded domain-macro mean of {(domain, turn): value}; the same statistic as paired_test's delta."""
+    by = collections.defaultdict(list)
+    for (d, _), x in v.items():
+        by[d].append(x)
+    return sum(sum(x) / len(x) for x in by.values()) / len(by)
 
 
 def decide(j1, p_adj, j2_delta, sec, params):
@@ -48,10 +61,17 @@ def check(a):
                 problems.append(f"{j} {s}: output missing"); continue
             m, sc = json.load(open(f + ".meta.json")), load(f + ".scores.jsonl")
             ans = {(r["domain"], r["turn_id"]) for r in map(json.loads, open(f"{a.gen_dir}/{s}/answers.jsonl"))}
-            bad = {d: sum(r["score"].get(d) is None for r in sc.values()) for d in DIMS}
-            info[f"{j} {s}"] = {"n": len(sc), "invalid_by_dim": bad, "meta_invalid": m["invalid"], "refit": m["refit_to_context_prompts"], "revision": m["judge_revision"]}
+            ok = lambda r, d: type(r["score"].get(d)) is int and 1 <= r["score"][d] <= 5
+            bad = {d: sum(not ok(r, d) for r in sc.values()) for d in DIMS}
+            lines = sum(1 for _ in open(f + ".scores.jsonl")); valid = sum(all(ok(r, d) for d in DIMS) for r in sc.values())
+            info[f"{j} {s}"] = {"records": lines, "n": len(sc), "valid_macro": valid, "required": N_TURNS, "invalid_by_dim": bad, "meta_invalid": m["invalid"], "refit": m["refit_to_context_prompts"], "revision": m["judge_revision"]}
             if len(sc) != N_TURNS or set(sc) != ans:
                 problems.append(f"{j} {s}: {len(sc)} turns, {len(ans - set(sc))} missing")
+            if lines != len(sc):
+                problems.append(f"{j} {s}: {lines - len(sc)} duplicate records")
+            if valid != len(sc):
+                ex = [f"{k[0]}/{k[1]}" for k, r in sc.items() if not all(ok(r, d) for d in DIMS)][:5]
+                problems.append(f"{j} {s}: only {valid} of {N_TURNS} turns have a valid five-dimension macro; invalid by dimension {bad}; e.g. {ex}")
             problems += [f"{j} {s}: {k} {m[k]} != {ref[k]} (design run)" for k in ("judge", "judge_revision", "engine", "decoding", "passage_tokens") if m[k] != ref[k]]
     return problems, info
 
@@ -74,13 +94,13 @@ def main():
         res["selection"] = None; print("INCOMPLETE, no selection:", *problems, sep="\n  ")
     else:
         v = {(j, s): per_turn(True, "macro", s, f"{a.judge_dir}/{j}", None) for j in ("J1", "J2") for s in FINALISTS}
-        res["macro"] = {f"{j} {s}": means(x) for (j, s), x in v.items()}
-        j1 = {s: res["macro"][f"J1 {s}"]["domain_macro"] for s in FINALISTS}
+        assert all(len(x) == N_TURNS for x in v.values()), "gate 1 let an incomplete system through"
+        res["macro"] = {f"{j} {s}": {**means(x), "domain_macro_full": domain_macro(x)} for (j, s), x in v.items()}
+        j1 = {s: domain_macro(v["J1", s]) for s in FINALISTS}  # full precision; means() rounds for display
         order = sorted(FINALISTS, key=j1.get, reverse=True); pairs = list(itertools.combinations(order, 2))
         jobs = {}
         for j, (x, y) in itertools.product(("J1", "J2"), pairs):
-            k = [i for i in v[j, x] if i in v[j, y]]  # file order, so the seeded resampling is reproducible
-            jobs[j, x, y] = ({i: v[j, x][i] for i in k}, {i: v[j, y][i] for i in k}, conv, "domain")
+            jobs[j, x, y] = (v[j, x], v[j, y], conv, "domain")  # paired_test asserts identical turns
         with ProcessPoolExecutor(3) as ex:
             t = dict(zip(jobs, ex.map(paired_test, *zip(*jobs.values()))))
         adj = {j: holm_p({p: t[(j, *p)]["p_randomization"] for p in pairs}) for j in ("J1", "J2")}
