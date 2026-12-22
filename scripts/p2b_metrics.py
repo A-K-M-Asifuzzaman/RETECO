@@ -32,6 +32,9 @@ def main():
     ap.add_argument("--split", default="train"); ap.add_argument("--no_bertscore", action="store_true")
     ap.add_argument("--batch", type=int, default=128)
     a = ap.parse_args()
+    systems = load_systems(a.systems)
+    if not systems:
+        sys.exit("no answers to score")  # before any model is loaded
     import nltk, torch
     from rouge_score import rouge_scorer
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
@@ -45,7 +48,6 @@ def main():
         nli = nli.half()
     lab = {v.lower(): k for k, v in nli.config.id2label.items()}
     rs = rouge_scorer.RougeScorer(["rougeL"], use_stemmer=True)
-    systems = load_systems(a.systems)
     evid = {s.split("=", 1)[0]: json.load(open(resolve(s.split("=", 1)[1]))) for s in a.evidence}
     need = {k for v in systems.values() for k in v}
     turns = {(t.domain, t.tid): t for d in sorted({d for d, _ in need}) for t in load_turns(a.data, d, a.split) if (t.domain, t.tid) in need}
@@ -79,7 +81,7 @@ def main():
             rows.append({"turn_id": k[1], "domain": k[0], "rougeL": rs.score(refs[i], ans[k])["rougeL"].fmeasure,
                          "meteor": meteor_score([refs[i].split()], ans[k].split()), "bertscore": bs[i],
                          "nli_support": (sum(sup) / len(sup)) if sents else None, "nli_contradicted": (sum(con) / len(con)) if sents else None,
-                         "n_sent": len(sents), "words": len(ans[k].split())})
+                         "n_sent": len(sents), "supported": sup, "contradicted": con, "words": len(ans[k].split())})  # flags follow SENT order
         with open(f"{a.out}/{name}.metrics.jsonl", "w") as f:
             for r in rows:
                 f.write(json.dumps(r) + "\n")

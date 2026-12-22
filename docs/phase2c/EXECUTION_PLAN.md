@@ -1,6 +1,6 @@
 # Phase 2C execution plan: Sub-track 2c, full conversational RAG
 
-**Status (22 Dec 2026):** prepared for review. Nothing in this plan has been run, and no GPU job is launched until (1) the collaborator confirms the setup and (2) the research lead approves this plan. All numbers marked *estimate* are projections from measured Phase 2B runs, not results.
+**Status (23 Dec 2026):** the research lead accepted Granite-4.2-8B as the Phase 2B winner and authorized building the pilot. The pilot notebook is built and verified; it has **not** been run. It is launched only by the collaborator, after (1) the collaborator's written confirmations (section 9) and (2) the research lead's go-ahead. Stage 1 is not authorized. All numbers marked *estimate* are projections from measured Phase 2B runs, not results.
 
 **Scope:** train data only.
 - The pilot uses fold 0.
@@ -30,7 +30,9 @@ conversation (official history + current question)
 | `granite42_8b` | `ibm-granite/granite-4.2-8b` | `a7042144…` |
 | `qwen35_4b` | `Qwen/Qwen3.5-4B` | `851bf6e8…` |
 
-No winner is declared here. G* is whichever model the pre-registered Phase 2B selection rule picks.
+**G* = `granite42_8b`**: `ibm-granite/granite-4.2-8b` at revision `a7042144125ce5ae64f89610e8289647fc000b9a`, prompt P1 (accepted by the research lead, 23 Dec 2026; [selection report](https://github.com/A-K-M-Asifuzzaman/RETECO/blob/research/reteco-full-task-generation/docs/phase2b/SELECTION_REPORT.md), on the Phase 2B branch).
+- **Disclosure carried over from Phase 2B:** the pre-registered rule alone made no selection, because J2 gave no valid completeness score for one turn (`earth_science/78_turn_1`), once for each of the three finalists. Amendment A5 then checked all 125 ways of filling in those three scores. Granite wins in every one, without the tie-break. The three scores remain unresolved.
+- The other two finalists are not run in the pilot.
 
 **Development rankings.** These are the Phase 1C out-of-fold System E rankings:
 - each train fold was reranked by a model trained on the other four folds;
@@ -44,7 +46,8 @@ The final checkpoint saw all of train, so its train rankings would be optimistic
 - [scripts/p2b_generate.py](../../scripts/p2b_generate.py) takes an `evidence` key per job.
 - [scripts/p2b_judge.py](../../scripts/p2b_judge.py) and [scripts/p2b_metrics.py](../../scripts/p2b_metrics.py) take `--evidence`.
 - [scripts/p2c_build.py](../../scripts/p2c_build.py) writes the Kaggle notebooks.
-- [tests/test_p2c.py](../../tests/test_p2c.py) checks all of the above.
+- [scripts/p2c_pilot_report.py](../../scripts/p2c_pilot_report.py) checks a returned pilot against the gates and writes the tables. It was written before any pilot output existed.
+- [tests/test_p2c.py](../../tests/test_p2c.py) checks the evidence, prompts and sample; [tests/pilot_smoke.py](../../tests/pilot_smoke.py) runs the built notebook end to end with stand-in models.
 
 ## 2. What the inspection found, and the changes to the draft protocol
 
@@ -86,7 +89,7 @@ Every notebook writes `session_meta.json`: commit, set-up and per-step return co
 
 Approved on 22 Dec 2026 for the collaborator's account, pilot only, at most 3.5 charged GPU-hours.
 
-**Option A (approved by the research lead, 22 Dec 2026, after the charged-budget correction):** the pilot waits for the Phase 2B winner G* and runs only G* under B and BA. CL is left out: it has no retrieved passages, and judging on gold passages was validated in 2B. The earlier design (all three finalists × B, CL, BA) did not fit 3.5 charged GPU-h (see below). **Its scores never choose the generator.**
+**Option A (approved by the research lead, 22 Dec 2026, after the charged-budget correction; build authorized 23 Dec with the Granite winner):** the pilot runs only G* under B and BA. CL is left out: it has no retrieved passages, and judging on gold passages was validated in 2B. The earlier design (all three finalists × B, CL, BA) did not fit 3.5 charged GPU-h (see below). **Its scores never choose the generator.**
 
 - **Sample** (registered before any 2C output: [scripts/p2c_pilot_sample.py](../../scripts/p2c_pilot_sample.py), seed 20271222):
   - **Generation:** 120 fold-0 turns in `results/phase2c/pilot_generate.json`.
@@ -98,17 +101,34 @@ Approved on 22 Dec 2026 for the collaborator's account, pilot only, at most 3.5 
   - **Replaced:** the earlier every-k-th rule. It cut off in domain order, so robotics got 1 turn and sustainable_living none.
 - **Generation:** G* × {B, BA} on the 120 turns.
 - **Judges:** J1 and J2 on both systems, on the 40 judge turns (400 prompts each). This only shows the judges run on top-5 prompts and measures their throughput.
-- **Metrics:** both systems, run last because no gate needs them; refused by the guard if they no longer fit.
-- **Charged-GPU budget guard** ([scripts/budget_guard.py](../../scripts/budget_guard.py); corrected 22 Dec after the research lead's review):
-  - Kaggle charged about 2 GPU-hours per wall-clock hour of T4 ×2 on the research lead's account. **Measured later the same day:** two read-only quota readings during one running T4 ×2 session (`results/phase2c/quota_log.jsonl`) show about 1.0 charged GPU-hour per wall-clock hour, not 2. The guard keeps the factor 2 and the 80-minute cap as a conservative bound unless the research lead changes them. The notebook cannot see container start-up before its first line or output saving after its last; 10 minutes are allowed for both.
-  - Budget 3.5 charged GPU-h, whole session at most 80 minutes. In-notebook ceiling = min(80, 60 × 3.5 / 2) − 10 = **70 minutes** from the notebook's first line; commands are killed 3 minutes before it so `session_meta.json` is written.
-  - `estimated_charged_gpu_hours = 2 × (wall_hours + 10/60)`, at most 2.67 at the ceiling. `actual_charged_gpu_hours` = quota used after − before, from the collaborator's quota display.
-  - Clone, pip, data download and every step run in their own process group under the same deadline: SIGTERM, then SIGKILL after 30 s. Files already written stay. After a kill, nothing else starts.
-  - A step starts only if its minimum time fits (minutes: generate = G*'s 2B load + its B job at 1.2× its 2B per-turn rate, i.e. 20 / 14 / 6 for Qwen3.5-9B / Granite / Qwen3.5-4B; J1 20, J2 8, metrics 10 and 5; lower bounds from 2B logs). Judging writes nothing until its batch ends, so a judge that cannot finish is not started.
-  - Tested with simulated steps ([tests/test_budget_guard.py](../../tests/test_budget_guard.py)); a mutation that signals only the step's main process leaves its child and grandchild alive and fails the test.
-  - If the guard stops the pilot before all gates are tested, the pilot is reported **incomplete**. The limit is not raised and no gate is declared passed.
+- **Metrics:** both systems, run last.
+  - Order: first the NLI check against the gold passages (the hallucination measure), then the metrics against the system's own top 5.
+  - G1–G4 do not need them. G5 does, for the projection of the Stage 1 `eval` session, and so do the hallucination tables. If time runs out here, G5 is NOT TESTED and the pilot is incomplete.
+- **Charged-GPU budget guard** ([scripts/budget_guard.py](../../scripts/budget_guard.py); schedule approved by the research lead, 23 Dec 2026).
+  - **Limits:** 3.5 charged GPU-hours at most. Whole session shut down within 100 minutes. 105 minutes is an emergency ceiling, not a target.
+  - **Charging assumption:** 2 charged GPU-hours per wall-clock hour. Two quota readings during one T4 ×2 session showed about 1.0 (`results/phase2c/quota_log.jsonl`). The factor 2 is kept as the cautious bound.
+  - **Unseen time:** the notebook cannot see container start-up before its first line or output saving after its last. 10 minutes are reserved for both.
 
-**Feasibility under the charged budget (projection from 2B logs, not a result).** Setup 4–5 min; generation of all 9 jobs 65–91 min (loads 21 min, then the 2B per-turn rates × 1.2–1.9 for top-5 prompts, × 0.6–1.0 for CL); J1 on 40 turns × 9 systems 32–52 min; J2 on 40 × 6 systems 12–25 min. Through J2 that is 114–173 wall minutes, about 4.1–6.1 charged GPU-h. The earlier "2.5–3.1 GPU-h" was wall-clock hours, so the approved pilot never fitted 3.5 charged hours. Within the 70-minute ceiling the pilot as built generates for Granite and Qwen3.5-4B, probably not all of Qwen3.5-9B, and starts no judge: G1 and G3 cannot pass. That design was not launched. **Option A projection** (same scaling; setup, load, B and BA, J1 and J2 on 400 prompts each): through J2 55–70 wall minutes for Qwen3.5-9B, 53–73 for Granite, 40–54 for Qwen3.5-4B, against 67 usable minutes. The slow end for Granite or Qwen3.5-9B can still be cut off; the guard then reports the pilot incomplete.
+  | Minutes from the notebook's first line | Whole session, with the 10 reserved | What happens |
+  |---|---|---|
+  | 87 | 97 | Work stop: the running step is ended, and nothing new starts (the approved latest time is 92) |
+  | 87–90 | 97–100 | Files and `session_meta.json` are written, and the notebook ends |
+  | 95 | 105 | Emergency exit from a separate timer: every process is killed, what exists is saved, and the notebook exits even if its main thread or the save hangs |
+
+  - A step starts only if its minimum time still fits (minutes: generation 14, J1 20, J2 8, metrics against gold 5, metrics with BERTScore 10; lower bounds from 2B logs, assumed for the metrics). A judge writes nothing until its batch ends, so one that cannot finish is not started.
+  - A judge does not load unless both systems have all their registered answers.
+  - Clone, pip, download and every step run in their own process group: SIGTERM, then SIGKILL after 30 s. Files already written stay, and `session_progress.json` is rewritten after every step.
+  - `estimated_charged_gpu_hours = 2 × (wall_hours + 10/60)`: 3.33 at minute 90, 3.5 at the emergency exit. `actual_charged_gpu_hours` = quota used after − before, from the collaborator's quota display.
+  - **What the guard cannot promise:** wall-clock limits do not guarantee the figure Kaggle charges. Start-up or saving could take longer than the reserve, and Kaggle's accounting is its own. The quota readings before and after the run are the measurement.
+  - **Failure handling:** if the pilot stops early, it is reported **incomplete** and the finished files are kept. The limit is not raised, no gate is declared passed, and there is no automatic resume. The report lists what a rerun would have to produce; at most one rerun, with its own approval and quota.
+  - Tested with simulated time-outs, hangs and crashes ([tests/test_budget_guard.py](../../tests/test_budget_guard.py), [tests/pilot_smoke.py](../../tests/pilot_smoke.py)).
+
+**Projection for Granite (estimate from 2B logs, not a result).** In wall minutes: setup 4.0–5.4, model load 4.2, generation 18.1–28.7, J1 load 15.6 and judging 4.2–8.2, J2 load 5.6 and judging 2.8–6.7.
+- Through J2: 54.5–74.4 minutes. With the 10 reserved minutes that is 1.1–1.4 charged GPU-hours at the measured rate, and 2.2–2.8 at the assumed factor 2.
+- The two metrics steps are assumed to need at least 15 minutes together. At the slow end the last one may be refused at the work stop.
+- Upper bound at 105 minutes: 1.75 charged GPU-hours at the measured rate, 3.5 at factor 2.
+
+**History.** The first design (all three finalists × B, CL, BA) did not fit 3.5 charged GPU-hours and was not launched. The 22 Dec schedule had an 80-minute cap; it is replaced by the one above.
 
 Gates, all required before Stage 1:
 
@@ -120,9 +140,18 @@ Gates, all required before Stage 1:
 | G4 abstention behaviour | The research lead reads the fold-0 BA answers and fixes the abstention phrase list before looking at any folds 1–4 output. Then: the abstention rate in the *all-gold* stratum ≤ 15%, and the rate in the *no-gold* stratum is higher than in the all-gold stratum. | One revision of the P2 wording, re-piloted on BA only (about 0.5 GPU-h). If it fails again, BA is dropped from Stage 1 and reported as a negative feasibility result. |
 | G5 session length | Measured pilot throughput projects each Stage 1 session at ≤ 9 h (Kaggle stops sessions at 12 h). | Split the session further before launch. |
 
+**What the pilot report contains** ([scripts/p2c_pilot_report.py](../../scripts/p2c_pilot_report.py)), each reported separately, for B and BA, negative results included:
+1. groundedness: judge faithfulness, and the share of sentences not supported by, or contradicting, the top 5 and the gold passages, with every unsupported sentence listed;
+2. the same measures on the turns where no gold passage was retrieved (also for partial and full coverage);
+3. abstention rate per stratum next to the unsupported-sentence rate, once the G4 phrase list is fixed;
+4. correctness and completeness from each judge, with answer length;
+5. agreement and disagreement between J1 and J2.
+
+These tables are descriptive. With 120 generated and 40 judged turns the pilot cannot decide between B and BA. The adoption rule in section 5 applies to Stage 1 only, so the report always states `decision_on_BA: none`.
+
 ### Stage 1: controlled evaluation (folds 1–4, G* only)
 
-Starts only after the Phase 2B selection is reported and accepted, and after Stage 0 passes.
+Starts only after Stage 0 passes and the research lead approves it separately with its own charged budget.
 
 | Session | Steps | Reads |
 |---|---|---|
@@ -203,9 +232,9 @@ Known risk: the official GPT-4o judge compares every answer with a reference ans
 
 **Scaling:** prompt-bound work on B and BA is scaled by 1.2–1.9×, and CL by 0.6–1.0×.
 
-| Stage (G* = Qwen3.5-9B / Granite-4.2-8B / Qwen3.5-4B) | Estimate, **wall-clock** h on T4 ×2 (charged ≈ 2×) |
+| Stage (Qwen3.5-9B / Granite-4.2-8B / Qwen3.5-4B; G* = Granite) | Estimate, **wall-clock** h on T4 ×2 (charged: measured ≈ 1×, budgeted at 2×) |
 |---|---|
-| Stage 0 pilot (option A, G* × B/BA, through J2) | 0.7–1.2 |
+| Stage 0 pilot (option A, Granite × B/BA, through J2) | 0.9–1.2 |
 | Stage 1 `gen` | 3.3–5.0 / 5.4–8.6 / 2.2–3.4 |
 | Stage 1 `eval` (metrics + J2 + drift) | 3.4–4.7 |
 | Stage 1 `j1` (J1 + drift) | 4.1–5.9 |
@@ -230,15 +259,15 @@ B alone, measured against the existing ORACLE, already answers the central 2c qu
 
 ## 7. Dependencies on Phase 2B
 
-| Dependency | Needed for | State on 22 Dec |
+| Dependency | Needed for | State on 23 Dec |
 |---|---|---|
-| G* from the pre-registered selection rule (J1 macro on folds 1–4, J2 agreement, Holm) | Stage 1 only | Judging running on the research lead's account (`reteco-p2b-judge-s`) |
-| Research lead's review of the 2B selection | Stage 1 only | Pending |
-| ORACLE scores (G* gold-evidence answers, J1 and J2, folds 1–4) | Analysis and drift check | Same running session |
+| G* from the pre-registered selection rule (J1 macro on folds 1–4, J2 agreement, Holm) | Pilot and Stage 1 | Done: Granite-4.2-8B, stable under Amendment A5 |
+| Research lead's review of the 2B selection | Pilot and Stage 1 | Accepted, 23 Dec |
+| ORACLE scores (G* gold-evidence answers, J1 and J2, folds 1–4) | Analysis and drift check | Done (three J2 completeness scores missing, one per finalist) |
 | P1 frozen; J1/J2 validated with pinned revisions | All stages | Done (design-set judging, committed) |
 | 2B method ablations (P0, CITE, REWRITE) | C2 only (conditional) | Not started; may wait for the research lead's weekly quota |
 
-The pilot depends on none of these. It can run as soon as it is approved.
+Everything the pilot needs from Phase 2B is done.
 
 ## 8. Data separation
 
@@ -275,10 +304,18 @@ python scripts/p2c_evidence.py --data data/reteco_v1.1 --split train --name trai
 python tests/test_p2c.py && python tests/test_p2b.py
 
 # notebooks for one Kaggle account at one pushed commit
-python scripts/p2c_build.py pilot --owner <kaggle-username> --git <commit>
-python scripts/p2c_build.py gen   --owner <kaggle-username> --git <commit> --generator <G*>   # after 2B selection
-python scripts/p2c_build.py eval  --owner <kaggle-username> --git <commit> --generator <G*>
-python scripts/p2c_build.py j1    --owner <kaggle-username> --git <commit> --generator <G*>
+python scripts/p2c_build.py pilot --owner <kaggle-username> --git <commit> --generator granite42_8b
+
+# the built pilot, end to end with stand-in models (CPU, about two minutes)
+python tests/test_budget_guard.py && python tests/pilot_smoke.py /tmp/pilot_smoke
+
+# after the pilot has come back
+python scripts/p2c_pilot_report.py --out_dir RETURNED/out --commit <commit> --out report.json
+
+# Stage 1 (locked in the builder until it is approved)
+python scripts/p2c_build.py gen   --owner <kaggle-username> --git <commit> --generator granite42_8b
+python scripts/p2c_build.py eval  --owner <kaggle-username> --git <commit> --generator granite42_8b
+python scripts/p2c_build.py j1    --owner <kaggle-username> --git <commit> --generator granite42_8b
 ```
 
 How the collaborator runs a notebook is described in [COLLABORATOR_RUNBOOK.md](COLLABORATOR_RUNBOOK.md).

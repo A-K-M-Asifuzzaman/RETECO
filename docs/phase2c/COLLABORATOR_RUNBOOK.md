@@ -10,14 +10,16 @@ You never need to share your Kaggle password, API token (`kaggle.json`) or any o
 
 - **A Kaggle account with phone verification.** Kaggle requires it for GPU and internet access.
 - **GPU quota:**
-  - Only the pilot is planned for now. It uses at most 3.5 GPU-hours of your quota, and is designed to use under 3. Anything after it is asked for separately.
-  - A GPU T4 x2 run counts against the quota at about two GPU-hours per hour of running time, because it uses two GPUs.
+  - Only the pilot is planned for now. Please have at least 3.5 GPU-hours left. Anything after the pilot is asked for separately.
+  - It will probably use about 1 to 1.75 GPU-hours. On Asif's account, a GPU T4 x2 run was charged about one GPU-hour per hour of running time.
+  - The 3.5 leaves room in case Kaggle counts both GPUs, which would double the charge. Kaggle decides the exact figure, so we can't promise it.
   - You can see your remaining quota on your Kaggle profile, under Settings or Quotas.
-- **Before the first run, please confirm three things to Asif in writing** (a message is enough):
+- **Before the first run, please confirm four things to Asif in writing** (a message is enough):
   1. your account is phone-verified, and GPU T4 x2 with Internet On is available to you;
   2. how many GPU-hours you have left this week;
-  3. that you agree to share the notebook outputs with Asif (as a viewer share, or by sending the files).
-- **The pilot stops itself.** It ends after about 70 minutes of running time, whatever happens, so the whole session stays under 80 minutes.
+  3. that you agree to run the pilot on your own account;
+  4. that you agree to share the notebook outputs with Asif (as a viewer share, or by sending the files).
+- **The pilot stops itself.** It ends its work after at most 87 minutes. The whole session should be over within about 100 minutes, and a separate timer is set to force an exit at about 105. If it is still running after 110 minutes, please stop it yourself (open the notebook's running version and choose **Cancel Run**) and tell Asif.
 - **Wait for the go-ahead.** Asif tells you when to start and which notebook to run. Please don't run a later notebook before you're asked to: each one depends on results being checked first.
 
 ## Running one notebook (web browser, no tools needed)
@@ -39,7 +41,7 @@ You never need to share your Kaggle password, API token (`kaggle.json`) or any o
    - **Do not start if fewer than 3.5 GPU-hours remain, or if the refresh time falls within the next 2 hours.** Tell Asif instead.
 8. Click **Save Version**, choose **Save & Run All (Commit)**, and confirm.
    - The run continues on Kaggle's servers. You can close the browser.
-   - The pilot takes at most about 80 minutes.
+   - The pilot takes roughly 75 to 100 minutes.
    - Please don't edit the code cell. It checks that it runs the exact approved code and data, and stops if anything differs.
 
 ## When it finishes
@@ -48,12 +50,12 @@ Do one of these:
 - **Share the notebook (preferred):** on the notebook page, click **Share** and add the Kaggle user `asifzaman2743` as a viewer. Asif can then download the output directly.
 - **Send the output:** open the notebook's **Output** tab, download everything, and send the archive to Asif.
 
-Also send Asif three things:
+Also send Asif these three things:
 - your quota reading (used, remaining, refresh time) **before** the run (step 7) and again **after** it has finished, each with its date and time. Only these numbers are needed. They show what the run really cost your quota;
-- the `wall_hours` and `estimated_charged_gpu_hours` values from `out/session_meta.json`;
-- whether the run ended as Complete or Error.
+- the `complete`, `wall_hours` and `estimated_charged_gpu_hours` values from `out/session_meta.json`;
+- whether Kaggle shows the run as Complete or Error. Kaggle can show Complete even when the pilot ran out of time, so the `complete` value above matters more.
 
-If a run shows **Error**, please don't rerun it. Send the log, from the notebook's **Logs** tab, and Asif decides what happens next.
+If a run shows **Error**, or `complete` is `false`, please don't rerun it. Send the log, from the notebook's **Logs** tab, and Asif decides what happens next.
 
 ## Optional: command-line instead of the browser
 

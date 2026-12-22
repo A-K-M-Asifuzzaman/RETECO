@@ -4,7 +4,7 @@
          40-turn subset pilot_judge.json), the Phase 2B winner only (--generator), B and BA only (option A, approved
          22 Dec 2026: CL has no retrieved passages, and judging on gold passages was validated in 2B). Feasibility,
          P2 wording, abstention phrase list. Steps in gate order (generate, J1, J2, then metrics) under a charged
-         budget of 3.5 GPU-hours and an 80-minute session cap (scripts/budget_guard.py).
+         budget of 3.5 GPU-hours, a 100-minute shutdown target and a 105-minute session cap (scripts/budget_guard.py).
   gen    folds 1-4, the Phase 2B winner only (--generator): B, BA (abstention) and CL (closed book), then metrics.
   eval   metrics, J2 on B/BA, and a 100-turn J2 re-judge of the winner's Phase 2B answers (judge drift check).
   j1     J1 on B/BA/CL, and the same 100-turn J1 drift check.
@@ -18,20 +18,21 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = f"{HERE}/.."
 EV = "{CODE}/results/phase2c/evidence/train_oof_top5.json"
 EVJ = "results/phase2c/evidence/train_oof_top5.json"  # generation jobs take paths from the repo root
 PJ = "{CODE}/results/phase2c/pilot_judge.json"
-# pilot budget (research lead, 22 Dec 2026): 3.5 charged GPU-hours, whole T4 x2 session at most 80 minutes
-PILOT_BUDGET_H, PILOT_CAP_MIN = 3.5, 80
+# pilot budget (research lead, 23 Dec 2026): 3.5 charged GPU-hours; whole T4 x2 session shut down within 100 minutes,
+# 105 as the emergency ceiling; no new work after minute 92 (the schedule stops at 87, counted from the first line)
+PILOT_BUDGET_H, PILOT_CAP_MIN, PILOT_TARGET_MIN = 3.5, 105, 100
 PILOT_CONDITIONS, PILOT_TURNS, PILOT_JUDGE_PROMPTS = ("B", "BA"), 120, 40 * 2 * 5  # turns x systems x dimensions
 
 
 def pilot_need_min(load_s: float, s_per_turn: float) -> str:
     """Minimum minutes for each pilot step to finish (lower bounds from Phase 2B sessions on the same machine):
     generate: the winner's 2B load + its B job (120 turns at its 2B per-turn rate x 1.2 for top-5 prompts);
-    J1: load with download 926 s + 400 prompts at 7,700/h / 1.2; J2: 296 s + 400 at 12,250/h / 1.2; metrics: 10 and 5
-    assumed (no 2B GPU measurement). Judging writes nothing until its batch ends, so a judge that cannot finish is
+    J1: load with download 926 s + 400 prompts at 7,700/h / 1.2; J2: 296 s + 400 at 12,250/h / 1.2; metrics: 5 (vs gold)
+    and 10 (with BERTScore) assumed (no 2B GPU measurement). Judging writes nothing until its batch ends, so a judge that cannot finish is
     not started."""
     m = lambda sec: str(-(-int(sec) // 60))
     return ",".join([m(load_s + PILOT_TURNS * s_per_turn * 1.2), m(926 + PILOT_JUDGE_PROMPTS * 1.2 / 7700 * 3600),
-                     m(296 + PILOT_JUDGE_PROMPTS * 1.2 / 12250 * 3600), "10", "5"])
+                     m(296 + PILOT_JUDGE_PROMPTS * 1.2 / 12250 * 3600), "5", "10"])
 JUDGES = {"J1": ("Qwen/Qwen3.5-35B-A3B-GPTQ-Int4", "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
                  '{"enforce_eager": true, "max_num_batched_tokens": 4096, "max_num_seqs": 32}'),
           "J2": ("mistralai/Ministral-3-8B-Instruct-2512-BF16", "fb3313d27dd71163eb24636a1845883489b542f2", "{}")}
@@ -85,8 +86,8 @@ def main():
     oracle = [f"ORACLE_{a.generator}={{CODE}}/results/phase2b/select/out/gen/S_{a.generator}_P1/answers.jsonl"]
     steps = {
         # pilot judging only shows that the judges run on top-5 prompts and measures their throughput: 40 turns suffice
-        "pilot": gen + [judge_step("J1", list(ans.values()), ev, more=("--keys", PJ)),
-                        judge_step("J2", [ans[n] for n in rag], ev, more=("--keys", PJ))] + metrics,
+        "pilot": gen + [judge_step("J1", list(ans.values()), ev, more=("--keys", PJ, "--require_all")),
+                        judge_step("J2", [ans[n] for n in rag], ev, more=("--keys", PJ, "--require_all"))] + metrics[::-1],  # the gold-passage (hallucination) check first: the last step is the one a short session loses
         "gen": gen,
         "eval": metrics + [judge_step("J2", [ans[n] for n in rag], ev), judge_step("J2", oracle, [], "_drift", ("--limit", "100"))],
         "j1": [judge_step("J1", list(ans.values()), ev), judge_step("J1", oracle, [], "_drift", ("--limit", "100"))],
@@ -100,7 +101,7 @@ def main():
     if a.stage == "pilot":
         need = pilot_need_min(*gens[a.generator][3:])
         assert len(steps) == len(need.split(",")); print("pilot step minimum minutes:", need)
-        cmd += ["--budget_gpu_hours", str(PILOT_BUDGET_H), "--session_cap_min", str(PILOT_CAP_MIN), "--need_min", need]
+        cmd += ["--budget_gpu_hours", str(PILOT_BUDGET_H), "--session_cap_min", str(PILOT_CAP_MIN), "--target_min", str(PILOT_TARGET_MIN), "--need_min", need]
     subprocess.run(cmd, check=True, cwd=ROOT)
 
 

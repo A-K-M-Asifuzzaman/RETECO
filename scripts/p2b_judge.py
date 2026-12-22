@@ -40,8 +40,14 @@ def main():
     ap.add_argument("--engine", default="{}", help='extra vLLM engine arguments as JSON, e.g. {"enforce_eager": true}')
     ap.add_argument("--limit", type=int, default=0, help="judge only every k-th turn so that about LIMIT turns remain (load tests)")
     ap.add_argument("--keys", default="", help='JSON list of "domain/turn_id": judge only these turns (pilots)')
+    ap.add_argument("--require_all", action="store_true", help="exit before loading the judge unless every system has every --keys turn")
     a = ap.parse_args()
     systems = load_systems(a.systems)
+    if a.require_all:  # a judge load costs GPU minutes; do not spend them on an incomplete generation step
+        want = [tuple(k.split("/", 1)) for k in json.load(open(resolve(a.keys)))]
+        gaps = {n: sum(k not in systems.get(n, {}) for k in want) for n in (s.split("=", 1)[0] for s in a.systems)}
+        if any(gaps.values()):
+            sys.exit(f"not judging: answers missing {gaps}")
     evid = {s.split("=", 1)[0]: json.load(open(resolve(s.split("=", 1)[1]))) for s in a.evidence}
     need = {k for v in systems.values() for k in v}
     turns = {(t.domain, t.tid): t for d in sorted({d for d, _ in need}) for t in load_turns(a.data, d, a.split) if (t.domain, t.tid) in need}
