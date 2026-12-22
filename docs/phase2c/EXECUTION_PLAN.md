@@ -254,12 +254,15 @@ The pilot depends on none of these. It can run as soon as it is approved.
 ## 9. Governance
 
 - **The collaborator** runs the notebooks on their own Kaggle account, logged in themselves.
+  - Collaborator account: `asifxzaman`, a friend of the research lead, not the research lead's own account (confirmed by the research lead, 22 Dec 2026). The research lead reports the collaborator's consent to contribute GPU time.
+  - Still to come from the collaborator in writing, before the pilot: GPU access on their account, sufficient remaining quota, agreement to run the pilot, and agreement to share outputs and logs. Consent to be named in the acknowledgements is asked for separately.
+  - A token for this account was pasted into the research lead's conversation. It is not used; the collaborator is asked to revoke it. The research lead's own Kaggle commands run with an empty config directory, so the command-line tool cannot fall back to any other account's key.
   - No password, API token, Kaggle key or Hugging Face token is requested, stored or needed: code, data and models are public.
   - If they use the Kaggle command-line tool, their token stays on their own machine.
 - **Results come back by one of two routes:**
   - the collaborator shares the notebooks with the research lead's Kaggle account as viewer;
   - or they download the notebook output and send it.
-- **Every returned session** is checked against its `session_meta.json` (commit, return codes, GPU-hours) before use.
+- **Every returned session** is checked against its `session_meta.json` (commit, return codes, wall and estimated charged hours) before use, together with the collaborator's quota readings from just before and just after the run.
 - **GPU-hours** used on the collaborator's account are logged separately in the Phase 2C report.
 - **Credit:** the paper's acknowledgements credit the collaborator's compute, with their consent.
 
