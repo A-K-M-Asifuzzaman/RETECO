@@ -33,7 +33,10 @@ You never need to share your Kaggle password, API token (`kaggle.json`) or any o
 6. **Only for `reteco-p2c-eval` and `reteco-p2c-j1`:**
    - Click **Add Input**, then **Your Work**, or search **Notebooks**.
    - Add the output of your finished `reteco-p2c-gen` notebook.
-7. **Just before you start, note the GPU hours Kaggle shows as used this week** (your quota display), with the date and time.
+7. **Just before you start, read your GPU quota**, with the date and time: hours used, hours remaining, and when it refreshes.
+   - In the browser: your quota display on Kaggle.
+   - Or, if you already use the Kaggle command-line tool on your own computer: `kaggle quota` (read-only; your token stays on your machine).
+   - **Do not start if fewer than 3.5 GPU-hours remain, or if the refresh time falls within the next 2 hours.** Tell Asif instead.
 8. Click **Save Version**, choose **Save & Run All (Commit)**, and confirm.
    - The run continues on Kaggle's servers. You can close the browser.
    - The pilot takes at most about 80 minutes.
@@ -46,7 +49,7 @@ Do one of these:
 - **Send the output:** open the notebook's **Output** tab, download everything, and send the archive to Asif.
 
 Also send Asif three things:
-- the GPU hours Kaggle shows as used this week **before** the run (step 7) and **after** it has finished, each with its date and time. Only these two numbers are needed. They show what the run really cost your quota. If Kaggle's weekly quota reset falls between the two readings, say so;
+- your quota reading (used, remaining, refresh time) **before** the run (step 7) and again **after** it has finished, each with its date and time. Only these numbers are needed. They show what the run really cost your quota;
 - the `wall_hours` and `estimated_charged_gpu_hours` values from `out/session_meta.json`;
 - whether the run ended as Complete or Error.
 
