@@ -11,6 +11,7 @@ from the data); the two leader pairs alone are reported as a sensitivity check. 
 on some dimension have no macro; they are counted and dropped pairwise.
 usage: p2b_select.py --judge_dir DIR(with J1/, J2/) --gen_dir DIR --design_dir DIR --out file.json | --self_test"""
 import argparse, glob, itertools, json, os, sys
+from concurrent.futures import ProcessPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{HERE}/../src"); sys.path.insert(0, HERE)
 from p2b_analyze import DIMS, conv, load, means, per_turn  # noqa: E402
@@ -75,11 +76,13 @@ def main():
         v = {(j, s): per_turn(True, "macro", s, f"{a.judge_dir}/{j}", None) for j in ("J1", "J2") for s in FINALISTS}
         res["macro"] = {f"{j} {s}": means(x) for (j, s), x in v.items()}
         j1 = {s: res["macro"][f"J1 {s}"]["domain_macro"] for s in FINALISTS}
-        order = sorted(FINALISTS, key=j1.get, reverse=True); pairs = list(itertools.combinations(order, 2)); t = {}
-        for j in ("J1", "J2"):
-            for x, y in pairs:
-                k = v[j, x].keys() & v[j, y].keys()
-                t[j, x, y] = paired_test({i: v[j, x][i] for i in k}, {i: v[j, y][i] for i in k}, cluster_of=conv, macro="domain")
+        order = sorted(FINALISTS, key=j1.get, reverse=True); pairs = list(itertools.combinations(order, 2))
+        jobs = {}
+        for j, (x, y) in itertools.product(("J1", "J2"), pairs):
+            k = [i for i in v[j, x] if i in v[j, y]]  # file order, so the seeded resampling is reproducible
+            jobs[j, x, y] = ({i: v[j, x][i] for i in k}, {i: v[j, y][i] for i in k}, conv, "domain")
+        with ProcessPoolExecutor(3) as ex:
+            t = dict(zip(jobs, ex.map(paired_test, *zip(*jobs.values()))))
         adj = {j: holm_p({p: t[(j, *p)]["p_randomization"] for p in pairs}) for j in ("J1", "J2")}
         res["pairs"] = {f"{j} {x} - {y}": {**t[j, x, y], "p_holm3": adj[j][x, y]} for j, x, y in t}
         g = {s: json.load(open(f"{a.gen_dir}/{s}/meta.json")) for s in FINALISTS}
