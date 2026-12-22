@@ -30,16 +30,17 @@ class Turn:
     reference: str = ""       # evaluation only, never a model input
 
 
-def load_turns(root: str, domain: str, split: str) -> list[Turn]:
+def load_turns(root: str, domain: str, split: str, gold_only: bool = True) -> list[Turn]:
     """Every turn with gold evidence (as the official qrels), with gold passage text attached. Ids missing from the
-    corpus are dropped (2 such train ids in v1.1)."""
+    corpus are dropped (2 such train ids in v1.1). gold_only=False keeps label-free turns too (2c inference on a split
+    without gold ids; their passages come from with_evidence)."""
     out = []
     for c in json.load(open(os.path.join(root, "track2_recor", domain, f"benchmark_{split}.json"))):
         for t in c["turns"]:
-            if t.get("gold_doc_ids"):
+            if t.get("gold_doc_ids") or not gold_only:
                 h = t.get("conversation_history") or ""
                 out.append(Turn(domain, f"{c['id']}_turn_{t['turn_id']}", c["id"], int(t["turn_id"]), t["query"],
-                                "" if h.strip() == "No previous conversation." else h, list(t["gold_doc_ids"]),
+                                "" if h.strip() == "No previous conversation." else h, list(t.get("gold_doc_ids") or []),
                                 reference=t.get("answer") or ""))
     attach(root, domain, out)
     return out
@@ -162,6 +163,8 @@ def prompt(t: Turn, variant: str = "P0", passage_tokens: int = 24000) -> list[di
     hist = t.history.strip() or "(This is the first question of the conversation.)"
     ev = "Passages:\n\n" + "\n\n".join(blocks) + "\n\n" if blocks else ""  # closed book: no passage section
     user = f"Conversation so far:\n{hist}\n\n{ev}Current question: {t.query.strip()}\n\n{VARIANTS[variant]}"
+    if any(d in user for d in t.doc_ids):  # Track 2 ids do not match the generic pattern: check this turn's own ids
+        raise ValueError(f"document id leaked into model input: {t.tid}")
     return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": assert_no_doc_ids(user)}]
 
 

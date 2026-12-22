@@ -1,7 +1,9 @@
 """Build the Phase 2C Kaggle notebooks (docs/phase2c/EXECUTION_PLAN.md) for one Kaggle account at one pinned commit.
 
-  pilot  fold 0, every k-th turn (~120), all three Phase 2B shortlisted generators: feasibility, P2 wording, abstention
-         phrase list. Its scores never choose the generator.
+  pilot  fold 0, the registered stratified sample (results/phase2c/pilot_generate.json, 120 turns; judges on the
+         40-turn subset pilot_judge.json), all three Phase 2B finalists: feasibility, P2 wording, abstention phrase list.
+         Its scores never choose the generator. Steps in gate order (generate, J1, J2, then metrics) under a hard
+         3.5 GPU-hour session cap.
   gen    folds 1-4, the Phase 2B winner only (--generator): B, BA (abstention) and CL (closed book), then metrics.
   eval   metrics, J2 on B/BA, and a 100-turn J2 re-judge of the winner's Phase 2B answers (judge drift check).
   j1     J1 on B/BA/CL, and the same 100-turn J1 drift check.
@@ -14,11 +16,12 @@ import argparse, glob, json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = f"{HERE}/.."
 EV = "{CODE}/results/phase2c/evidence/train_oof_top5.json"
 EVJ = "results/phase2c/evidence/train_oof_top5.json"  # generation jobs take paths from the repo root
+PJ, PILOT_CAP_H = "{CODE}/results/phase2c/pilot_judge.json", 3.5
 JUDGES = {"J1": ("Qwen/Qwen3.5-35B-A3B-GPTQ-Int4", "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
                  '{"enforce_eager": true, "max_num_batched_tokens": 4096, "max_num_seqs": 32}'),
           "J2": ("mistralai/Ministral-3-8B-Instruct-2512-BF16", "fb3313d27dd71163eb24636a1845883489b542f2", "{}")}
 # condition -> (prompt variant, evidence); CL is judged and NLI-checked against the gold passages (nothing else exists)
-CONDITIONS = {"B": ("P1", EVJ), "BA": ("P2", EVJ), "CL": ("PC", "none")}
+CONDITIONS = {"B": ("P1", EVJ), "CL": ("PC", "none"), "BA": ("P2", EVJ)}  # Stage 1 priority order
 
 
 def generators() -> dict:
@@ -53,7 +56,8 @@ def main():
     ev = [f"{n}={EV}" for n in rag]
     jobs = [{"name": n, "model": use[g][0], "revision": use[g][1], "tp": use[g][2], "variant": CONDITIONS[c][0],
              "method": "plain", "evidence": CONDITIONS[c][1], "folds": [0] if a.stage == "pilot" else [1, 2, 3, 4],
-             "passage_tokens": 24000, "max_tokens": 400, **({"limit": 120} if a.stage == "pilot" else {})}
+             "passage_tokens": 24000, "max_tokens": 400,
+             **({"turns": "results/phase2c/pilot_generate.json"} if a.stage == "pilot" else {})}
             for (g, c), n in names.items()]
     gen = [["scripts/p2b_generate.py", "--data", "{DATA}", "--out", "{OUT}/gen", "--jobs", json.dumps(jobs)]]
     metrics = [  # B/BA against their own top-5 (the official faithfulness wording), CL against gold (it has nothing else)
@@ -64,8 +68,8 @@ def main():
     oracle = [f"ORACLE_{a.generator}={{CODE}}/results/phase2b/select/out/gen/S_{a.generator}_P1/answers.jsonl"]
     steps = {
         # pilot judging only shows that the judges run on top-5 prompts and measures their throughput: 40 turns suffice
-        "pilot": gen + metrics + [judge_step("J1", list(ans.values()), ev, more=("--limit", "40")),
-                                  judge_step("J2", [ans[n] for n in rag], ev, more=("--limit", "40"))],
+        "pilot": gen + [judge_step("J1", list(ans.values()), ev, more=("--keys", PJ)),
+                        judge_step("J2", [ans[n] for n in rag], ev, more=("--keys", PJ))] + metrics,
         "gen": gen,
         "eval": metrics + [judge_step("J2", [ans[n] for n in rag], ev), judge_step("J2", oracle, [], "_drift", ("--limit", "100"))],
         "j1": [judge_step("J1", list(ans.values()), ev), judge_step("J1", oracle, [], "_drift", ("--limit", "100"))],
@@ -76,6 +80,8 @@ def main():
     cmd = [sys.executable, f"{HERE}/make_p2b_kernel.py", slug, "--steps", f"{d}/steps.json", "--keep_going", "--owner", a.owner, "--git", a.git]
     if not here:
         cmd += ["--sources", "reteco-p2c-gen"]
+    if a.stage == "pilot":
+        cmd += ["--max_hours", str(PILOT_CAP_H)]
     subprocess.run(cmd, check=True, cwd=ROOT)
 
 

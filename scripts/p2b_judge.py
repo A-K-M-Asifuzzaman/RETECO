@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--passage_tokens", type=int, default=24000, help="evidence budget shown to the judge (lower for short-context judges)")
     ap.add_argument("--engine", default="{}", help='extra vLLM engine arguments as JSON, e.g. {"enforce_eager": true}')
     ap.add_argument("--limit", type=int, default=0, help="judge only every k-th turn so that about LIMIT turns remain (load tests)")
+    ap.add_argument("--keys", default="", help='JSON list of "domain/turn_id": judge only these turns (pilots)')
     a = ap.parse_args()
     systems = load_systems(a.systems)
     evid = {s.split("=", 1)[0]: json.load(open(resolve(s.split("=", 1)[1]))) for s in a.evidence}
@@ -61,6 +62,9 @@ def main():
     allk = sorted({k for v in systems.values() for k in v})
     if a.limit:
         allk = allk[::max(1, len(allk) // a.limit)][:a.limit]
+    if a.keys:
+        keep = set(json.load(open(resolve(a.keys))))
+        allk = [k for k in allk if f"{k[0]}/{k[1]}" in keep]
     for k in allk:
         for name, ans in systems.items():
             if k not in ans:
@@ -91,7 +95,7 @@ def main():
             for k in sorted(res[name]):
                 f.write(json.dumps(res[name][k]) + "\n")
         meta = {"system": name, "judge": a.judge, "judge_revision": rev, "vllm": vllm.__version__, "n": len(res[name]),
-                "invalid": bad[name], "engine": json.loads(a.engine), "limit": a.limit, "passage_tokens": a.passage_tokens, "max_model_len": a.max_model_len, "batch_wall_s": round(wall, 1), "refit_to_context_prompts": refit, "batch_prompts": len(msgs),
+                "invalid": bad[name], "engine": json.loads(a.engine), "limit": a.limit, "keys": a.keys, "passage_tokens": a.passage_tokens, "max_model_len": a.max_model_len, "batch_wall_s": round(wall, 1), "refit_to_context_prompts": refit, "batch_prompts": len(msgs),
                 "decoding": {"temperature": 0.0, "max_tokens": 3, "logprobs": 20, "enable_thinking": False}}
         json.dump(meta, open(f"{a.out}/{name}.meta.json", "w"), indent=1)
         print(meta, flush=True)

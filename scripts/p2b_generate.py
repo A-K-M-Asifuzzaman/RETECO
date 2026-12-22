@@ -4,7 +4,7 @@ A job: {"name", "model", "tp", "variant" (prompt id in reteco.gen.VARIANTS), "me
         "folds" (train folds to cover), "passage_tokens" (evidence cap, budget tokenizer), "max_tokens"}
 Optional (Phase 2C): "evidence": a scripts/p2c_evidence.py JSON (path from the repo root) whose top-5 passages replace
 the gold passages, or "none" for the closed-book baseline; "revision": pin the generator weights (default: the hub's
-current revision); "limit": keep every k-th turn so that about `limit` remain (pilots).
+current revision); "turns": a JSON list of "domain/turn_id" (path from the repo root) to restrict the run to (pilots).
 - plain:   one call, prompt `variant`.
 - cite:    the model is asked to put [n] after every sentence; the markers are kept in a side file (internal evidence
            tracking) and stripped from the submitted answer.
@@ -72,8 +72,10 @@ def main():
         load_s = time.time() - t0
         for j in js:
             turns = [t for t in allt if a.split != "train" or fold_of(folds, t) in j["folds"]]
-            if j.get("limit"):
-                turns = turns[::max(1, len(turns) // j["limit"])][:j["limit"]]
+            if j.get("turns"):
+                keep = set(json.load(open(f"{HERE}/../{j['turns']}")))
+                turns = [t for t in turns if f"{t.domain}/{t.tid}" in keep]
+                assert len(turns) == len(keep), "a listed turn is not in the selected folds"
             if j.get("evidence"):  # 2c: retrieved top-5 (or no passages at all) instead of the gold passages
                 ev = ({f"{t.domain}/{t.tid}": [] for t in turns} if j["evidence"] == "none"
                       else json.load(open(f"{HERE}/../{j['evidence']}")))

@@ -54,4 +54,12 @@ try:
     raise SystemExit("a turn missing from the evidence file must be an error")
 except KeyError:
     pass
+# registered pilot sample: fold 0 only, every domain, judge subset inside the generation sample
+folds = json.load(open("configs/folds_train_v1.json"))
+from reteco.gen import fold_of
+pg, pj = json.load(open("results/phase2c/pilot_generate.json")), json.load(open("results/phase2c/pilot_judge.json"))
+f0 = {f"{t.domain}/{t.tid}" for t in turns if fold_of(folds, t) == 0}
+assert len(pg) == 120 == len(set(pg)) and len(pj) == 40 and set(pj) <= set(pg) <= f0
+assert {k.split("/")[0] for k in pg} == {k.split("/")[0] for k in pj} == set(corpus)
+assert {strata[k]["stratum"] for k in pj} == {"none", "partial", "all"}
 print("test_p2c: ok,", len(turns), "train turns;", {k: sum(s["stratum"] == k for s in strata.values()) for k in ("none", "partial", "all")})

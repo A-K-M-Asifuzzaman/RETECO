@@ -13,6 +13,11 @@ You never need to share your Kaggle password, API token (`kaggle.json`) or any o
   - The whole plan needs at most about 27 GPU-hours, spread over up to four notebook runs.
   - The first run (the pilot) needs about 3.
   - You can see your remaining quota on your Kaggle profile, under Settings or Quotas.
+- **Before the first run, please confirm three things to Asif in writing** (a message is enough):
+  1. your account is phone-verified, and GPU T4 x2 with Internet On is available to you;
+  2. how many GPU-hours you have left this week;
+  3. that you agree to share the notebook outputs with Asif (as a viewer share, or by sending the files).
+- **The pilot stops itself.** It ends after at most 3.5 hours, whatever happens.
 - **Wait for the go-ahead.** Asif tells you when to start and which notebook to run. Please don't run a later notebook before you're asked to: each one depends on results being checked first.
 
 ## Running one notebook (web browser, no tools needed)

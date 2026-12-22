@@ -82,19 +82,33 @@ Every stage is one Kaggle notebook built by `p2c_build.py`. It is pinned to one 
 
 Every notebook writes `session_meta.json`: commit, steps, per-step return codes, wall time, GPU-hours and peak GPU memory.
 
-### Stage 0: pilot (`reteco-p2c-pilot`, fold 0, about 120 turns, all three finalists)
+### Stage 0: pilot (`reteco-p2c-pilot`, fold 0, 120 turns, all three finalists)
+
+Approved on 22 Dec 2026 for the collaborator's account, pilot only, at most 3.5 charged GPU-hours.
 
 The pilot runs before G* is known on purpose, so whichever model wins has already been shown to run. **Its scores never choose the generator.**
 
-- **Generation:** 3 models × {B, BA, CL}, every k-th fold-0 turn (120 per model and condition).
-- **Metrics:** all 9 systems.
-- **Judges:** J1 on all 9 systems and J2 on the 6 B/BA systems, each on 40 turns. This only shows the judges run on top-5 prompts and measures their throughput.
+- **Sample** (registered before any 2C output: [scripts/p2c_pilot_sample.py](../../scripts/p2c_pilot_sample.py), seed 20271222):
+  - **Generation:** 120 fold-0 turns in `results/phase2c/pilot_generate.json`.
+    - Every one of the 11 domains, with 11 turns each (10 for drones, the smallest).
+    - Within a domain, a round-robin over gold coverage (none/partial/all) × turn depth (T1–T5+).
+    - 68 conversations. Depth: T1 33, T2 25, T3 25, T4 18, T5+ 19. Coverage: all 53, partial 22, none 45.
+    - The no-gold stratum is deliberately over-represented (37%, against 23% of fold 0), because gate G4 is tested there.
+  - **Judges:** a 40-turn subset in `pilot_judge.json`, 3–4 per domain, covering all three coverage strata.
+  - **Replaced:** the earlier every-k-th rule. It cut off in domain order, so robotics got 1 turn and sustainable_living none.
+- **Generation:** 3 models × {B, CL, BA} on the 120 turns.
+- **Judges:** J1 on all 9 systems and J2 on the 6 B/BA systems, on the 40 judge turns. This only shows the judges run on top-5 prompts and measures their throughput.
+- **Metrics:** all 9 systems, run last because no gate needs them.
+- **Hard cap:**
+  - The notebook kills a running step, with its whole process group, once the session reaches 3.5 h minus a 10-minute margin, and starts no later step.
+  - Steps run in gate order: generate, J1, J2, metrics. A cap hit therefore costs the metrics first.
+  - Estimate: 2.5–3.1 GPU-h.
 
 Gates, all required before Stage 1:
 
 | Gate | Pass condition | If it fails |
 |---|---|---|
-| G1 setup | Commit and manifest verified. `failed_models.json` is empty. 120 answers for each of the 9 jobs. | Diagnose from the log. At most one rerun. A second failure stops 2C until the pipeline is fixed locally. |
+| G1 setup | Commit and manifest verified; no dev file downloaded; no step killed by the cap before J2 finishes. `failed_models.json` is empty. 120 answers for each of the 9 jobs. | Diagnose from the log. At most one rerun. A second failure stops 2C until the pipeline is fixed locally. |
 | G2 context | No out-of-memory error. Turns refit to the context window ≤ 1% per job (reported either way). | Lower `passage_tokens` for 2C as an amendment, rerun the pilot once. |
 | G3 judge validity | Invalid judge outputs ≤ 1% per system for J1 and J2 on top-5 prompts. | Stop 2C judging. The judges were validated on gold-evidence prompts only. |
 | G4 abstention behaviour | The research lead reads the fold-0 BA answers and fixes the abstention phrase list before looking at any folds 1–4 output. Then: the abstention rate in the *all-gold* stratum ≤ 15%, and the rate in the *no-gold* stratum is higher than in the all-gold stratum. | One revision of the P2 wording, re-piloted on BA only (about 0.5 GPU-h). If it fails again, BA is dropped from Stage 1 and reported as a negative feasibility result. |
@@ -106,7 +120,7 @@ Starts only after the Phase 2B selection is reported and accepted, and after Sta
 
 | Session | Steps | Reads |
 |---|---|---|
-| `reteco-p2c-gen` | generate B, BA, CL (in that order) | — |
+| `reteco-p2c-gen` | generate B, CL, BA (in that order) | — |
 | `reteco-p2c-eval` | metrics (B/BA vs own top-5 incl. BERTScore; CL vs gold; B/BA NLI vs gold); J2 on B, BA; J2 drift re-judge (100 turns) | gen output |
 | `reteco-p2c-j1` | J1 on B, BA, CL; J1 drift re-judge (100 turns) | gen output |
 
@@ -114,7 +128,7 @@ Stopping conditions in Stage 1:
 - **Failed step:** a failed step is not rerun blindly. The log is read first, and each session is rerun at most once.
 - **Judge drift:**
   - **Threshold:** drift is too large if the mean |Δ| over the 100 drift turns is above 0.02 on the normalized macro, or above 0.05 on any single dimension, against the Phase 2B scores for the same answers.
-  - **If it is too large:** B-vs-ORACLE comparisons need ORACLE re-judged in the same session (about 2.2 GPU-h). This runs only if it fits the budget. Otherwise the propagation analysis is reported with the measured drift as a stated caveat.
+  - **If it is too large:** ORACLE must be re-judged by both judges in the same session conditions (about 2.2 GPU-h) before any B-vs-ORACLE comparison is reported. This is a required step, not an option. Its cost is held back from the budget before BA is launched, and no error-propagation result is claimed without it.
 - **Budget ceiling:** 27 of the collaborator's ~30 GPU-h. A session whose upper estimate would cross it is not launched, and the remaining work is reported as pending.
 - **Nothing beyond this plan:** no dev or test access, and no condition outside this plan, without a written amendment.
 
@@ -144,10 +158,23 @@ All analyses run locally on CPU after the outputs return.
 - Rate per stratum, using the phrase list fixed at G4.
 
 **Decision rules**
-- **BA replaces B** only if all three hold:
-  - the J1 macro is not significantly worse (Holm p ≥ 0.05 for a decrease);
-  - J2 agrees in direction;
-  - the unsupported-sentence rate in the no-gold stratum falls significantly (p < 0.05).
+
+BA against B is a **non-inferiority** test. A non-significant decrease is not evidence that BA is as good as B. This replaces the earlier "not significantly worse" wording.
+
+- **Margin:** δ = 0.02 on the normalized J1 macro (0–1 scale; 0.08 Likert points averaged over the five dimensions).
+  - Fixed now, before any 2C output, from Phase 2B fold-0 screening (train design data, already observed).
+  - On that data the shortlisted generators differed by 0.024 (Granite 0.915 against Qwen3.5-9B 0.891) and 0.036 (against Qwen3.5-4B 0.879).
+  - So δ is below the smallest quality gap that separated candidate models.
+- **The bound:** the one-sided 95% lower bound (5th percentile) of the paired bootstrap of BA − B.
+  - Clustered by conversation, stratified by domain, domain-macro statistic, 10,000 resamples, seed 0.
+  - It is `lower95_one_sided` in `reteco.stats.paired_test`.
+- **BA replaces B** only if all of the following hold:
+  1. J1 macro: lower bound > −0.02;
+  2. J2 macro, the independent judge: lower bound > −0.02;
+  3. J1 completeness and J1 correctness, each: lower bound > −0.05. The macro averages five dimensions and would dilute a loss concentrated in the two that abstention can hurt;
+  4. superiority on hallucination: the unsupported-sentence rate against gold passages, in the no-gold stratum, is lower for BA, with one-sided sign-flip p < 0.05.
+- **Inconclusive results:** if a bound cannot exclude the margin because the interval is wide, the result is reported as inconclusive and B is kept. Nothing is re-run to narrow it.
+- **The family** for Holm correction is the hallucination test (4), plus the C2 comparison if C2 runs. The non-inferiority conditions are joint requirements, so all must hold; they are not separate claims.
 - **C2**, if run, replaces the current system only by the same rule Phase 2B used for adopting that method.
 - **Otherwise the submitted 2c system is B.**
 
@@ -172,23 +199,26 @@ Known risk: the official GPT-4o judge compares every answer with a reference ans
 
 | Stage (G* = Qwen3.5-9B / Granite-4.2-8B / Qwen3.5-4B) | Estimate, GPU-h |
 |---|---|
-| Stage 0 pilot (all three models) | 2.5–3.1 |
+| Stage 0 pilot (all three models; hard cap 3.5) | 2.5–3.1 |
 | Stage 1 `gen` | 3.3–5.0 / 5.4–8.6 / 2.2–3.4 |
 | Stage 1 `eval` (metrics + J2 + drift) | 3.4–4.7 |
 | Stage 1 `j1` (J1 + drift) | 4.1–5.9 |
 | **Planned total** | **13.3–18.7 / 15.4–22.3 / 12.2–17.1** |
 | Reserve within the ~30 h (one failed-session rerun fits in every case) | 7.7–12.9 |
-| Conditional: drift-triggered ORACLE re-judge | about 2.2 |
+| Required if drift exceeds the threshold: ORACLE re-judge by J1 and J2 (held back before BA is launched) | about 2.2 |
 | Conditional: C2 | about 4–6 (only if the reserve is unused; otherwise on the research lead's account after the quota reset) |
 
-**Priority order if compute runs short** (drop from the bottom):
+**Priority order** (set by the research lead on 22 Dec; drop from the bottom if compute runs short):
 1. Pilot.
 2. B with metrics and J1.
-3. J2 on B.
-4. BA with J1 and J2.
-5. CL.
-6. Drift-triggered ORACLE re-judge.
-7. C2.
+3. Independent J2 validation of B.
+4. CL.
+5. BA with J1 and J2.
+6. C2.
+
+The drift-triggered ORACLE re-judge is not on this list. If the drift check fails, it is required for any error-propagation claim, and its cost is held back before item 5 is launched.
+
+Stage 1 needs separate approval. It is not covered by the pilot approval.
 
 B alone, measured against the existing ORACLE, already answers the central 2c question: how much generation quality is lost to retrieval, and where.
 

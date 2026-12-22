@@ -8,14 +8,18 @@ STEPS.json is a list of [script, arg, ...]; steps run in order and share {OUT}. 
 outputs under /kaggle/input.
 --git COMMIT: fetch the code from the public GitHub repository at that exact commit instead of the private code dataset
 (for a collaborator's account); --owner USER: the Kaggle account that will own the notebook. Neither needs credentials.
-{CODE} in step args is the code directory."""
+{CODE} in step args is the code directory.
+--max_hours H: a hard cap on the session. Each step gets only the time left (minus a 10-minute margin for start-up and
+saving); a step that runs out is killed with its whole process group, and no later step starts."""
 import json, os, sys
 
-OWNER, GIT = "asifzaman2743", ""
-for flag in ("--owner", "--git"):
+OWNER, GIT, MAXH = "asifzaman2743", "", 0.0
+for flag in ("--owner", "--git", "--max_hours"):
     if flag in sys.argv:
         i = sys.argv.index(flag); v = sys.argv[i + 1]; del sys.argv[i:i + 2]
-        OWNER, GIT = (v, GIT) if flag == "--owner" else (OWNER, v)
+        if flag == "--owner": OWNER = v
+        elif flag == "--git": GIT = v
+        else: MAXH = float(v)
 slug = sys.argv[1]
 sources, keep_going = [], "--keep_going" in sys.argv
 if keep_going:
@@ -24,7 +28,7 @@ if "--sources" in sys.argv:
     i = sys.argv.index("--sources"); sources = [f"{OWNER}/{k}" for k in sys.argv[i + 1].split(",")]; del sys.argv[i:i + 2]
 steps = json.load(open(sys.argv[3])) if sys.argv[2] == "--steps" else [sys.argv[2:]]
 cell = """import glob, hashlib, json, os, subprocess, sys, threading, time
-T0, GIT = time.time(), """ + repr(GIT) + """
+T0, GIT, MAXH, CAPPED = time.time(), """ + repr(GIT) + """, """ + repr(MAXH) + """, False
 if GIT:  # public repository at a pinned commit; the commit is checked, not trusted
     CODE = '/tmp/reteco-code'
     subprocess.run(['git', 'clone', '-q', 'https://github.com/A-K-M-Asifuzzaman/RETECO.git', CODE], check=True)
@@ -57,14 +61,21 @@ def watch():
 w = threading.Thread(target=watch); w.start(); t1 = time.time()
 STEPS, rc, KEEP, step_rc = """ + repr(steps) + """, 0, """ + repr(keep_going) + """, []
 for st in STEPS:
+    left = MAXH * 3600 - (time.time() - T0) - 600 if MAXH else None
+    if CAPPED or (left is not None and left <= 0):
+        step_rc.append({'rc': 'not_started_time_cap', 'wall_s': 0}); rc = rc or 1; continue
     print('STEP', st, flush=True); s0 = time.time()
-    r = subprocess.run([sys.executable, '-u', f'{CODE}/{st[0]}'] + [a.replace('{DATA}', DATA).replace('{OUT}', OUT).replace('{CODE}', CODE) for a in st[1:]]).returncode
+    p = subprocess.Popen([sys.executable, '-u', f'{CODE}/{st[0]}'] + [a.replace('{DATA}', DATA).replace('{OUT}', OUT).replace('{CODE}', CODE) for a in st[1:]], start_new_session=True)
+    try:
+        r = p.wait(timeout=left)
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, 9); p.wait(); r = 'killed_time_cap'; CAPPED = True  # nothing after a killed step
     step_rc.append({'rc': r, 'wall_s': round(time.time() - s0)}); rc = rc or r
     if r and not KEEP: break
 stop.set(); w.join()
 meta = {'code_commit': open(f'{CODE}/GIT_COMMIT').read().strip(), 'steps': STEPS, 'step_results': step_rc, 'returncode': rc,
         'run_wall_s': round(time.time() - t1), 'total_wall_s': round(time.time() - T0), 'gpu_hours': round((time.time() - T0) / 3600, 3),
-        'peak_gpu_mem_mib': mem}
+        'peak_gpu_mem_mib': mem, 'max_hours': MAXH}
 json.dump(meta, open(f'{OUT}/session_meta.json', 'w'), indent=1); print(meta, flush=True)
 assert rc == 0 or KEEP"""
 nb = {"cells": [{"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": cell}],

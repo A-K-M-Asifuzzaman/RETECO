@@ -1,0 +1,90 @@
+{
+ "seed": 20271222,
+ "fold0": {
+  "turns": 444,
+  "conversations": 103,
+  "domain": {
+   "biology": 51,
+   "drones": 23,
+   "earth_science": 72,
+   "economics": 45,
+   "hardware": 26,
+   "law": 33,
+   "medicalsciences": 33,
+   "politics": 24,
+   "psychology": 49,
+   "robotics": 37,
+   "sustainable_living": 51
+  },
+  "depth": {
+   "T1": 103,
+   "T2": 103,
+   "T3": 103,
+   "T4": 63,
+   "T5+": 72
+  },
+  "coverage": {
+   "all": 209,
+   "none": 104,
+   "partial": 131
+  }
+ },
+ "generate": {
+  "turns": 120,
+  "conversations": 68,
+  "domain": {
+   "biology": 11,
+   "drones": 10,
+   "earth_science": 11,
+   "economics": 11,
+   "hardware": 11,
+   "law": 11,
+   "medicalsciences": 11,
+   "politics": 11,
+   "psychology": 11,
+   "robotics": 11,
+   "sustainable_living": 11
+  },
+  "depth": {
+   "T1": 33,
+   "T2": 25,
+   "T3": 25,
+   "T4": 18,
+   "T5+": 19
+  },
+  "coverage": {
+   "all": 53,
+   "none": 45,
+   "partial": 22
+  }
+ },
+ "judge": {
+  "turns": 40,
+  "conversations": 35,
+  "domain": {
+   "biology": 4,
+   "drones": 3,
+   "earth_science": 4,
+   "economics": 4,
+   "hardware": 4,
+   "law": 4,
+   "medicalsciences": 4,
+   "politics": 4,
+   "psychology": 3,
+   "robotics": 3,
+   "sustainable_living": 3
+  },
+  "depth": {
+   "T1": 12,
+   "T2": 12,
+   "T3": 4,
+   "T4": 6,
+   "T5+": 6
+  },
+  "coverage": {
+   "all": 18,
+   "none": 11,
+   "partial": 11
+  }
+ }
+}
