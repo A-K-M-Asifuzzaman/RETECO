@@ -30,7 +30,7 @@ def main():
     ap.add_argument("--data", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--systems", nargs="+", required=True); ap.add_argument("--evidence", nargs="*", default=[])
     ap.add_argument("--split", default="train"); ap.add_argument("--no_bertscore", action="store_true")
-    ap.add_argument("--batch", type=int, default=64)
+    ap.add_argument("--batch", type=int, default=128)
     a = ap.parse_args()
     import nltk, torch
     from rouge_score import rouge_scorer
@@ -66,15 +66,18 @@ def main():
             sents = [s for s in SENT.split(ans[k].strip()) if len(s.split()) >= 3]
             prem = windows(t.passages)
             sup, con = [], []
-            for s in sents:
-                pe = pc = 0.0
-                for b in range(0, len(prem), a.batch):
-                    enc = tok(prem[b:b + a.batch], [s] * len(prem[b:b + a.batch]), truncation="only_first", max_length=512,
+            if sents and prem:  # all (window, sentence) pairs of the answer in large batches; max over windows per sentence
+                pairs = [(w, si) for si in range(len(sents)) for w in prem]
+                pe, pc = [0.0] * len(sents), [0.0] * len(sents)
+                for b in range(0, len(pairs), a.batch):
+                    chunk = pairs[b:b + a.batch]
+                    enc = tok([w for w, _ in chunk], [sents[si] for _, si in chunk], truncation="only_first", max_length=512,
                               padding=True, return_tensors="pt").to(dev)
                     with torch.no_grad():
-                        p = torch.softmax(nli(**enc).logits.float(), -1)
-                    pe = max(pe, p[:, lab["entailment"]].max().item()); pc = max(pc, p[:, lab["contradiction"]].max().item())
-                sup.append(pe >= 0.5); con.append(pc >= 0.5 and pe < 0.5)
+                        p = torch.softmax(nli(**enc).logits.float(), -1).cpu()
+                    for (_, si), e, c in zip(chunk, p[:, lab["entailment"]].tolist(), p[:, lab["contradiction"]].tolist()):
+                        pe[si] = max(pe[si], e); pc[si] = max(pc[si], c)
+                sup = [e >= 0.5 for e in pe]; con = [c >= 0.5 and e < 0.5 for e, c in zip(pe, pc)]
             rows.append({"turn_id": k[1], "domain": k[0], "rougeL": rs.score(refs[i], ans[k])["rougeL"].fmeasure,
                          "meteor": meteor_score([refs[i].split()], ans[k].split()), "bertscore": bs[i],
                          "nli_support": (sum(sup) / len(sup)) if sents else None, "nli_contradicted": (sum(con) / len(con)) if sents else None,
