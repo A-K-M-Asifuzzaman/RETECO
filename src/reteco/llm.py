@@ -9,6 +9,7 @@ HF_HOME = os.environ.setdefault("HF_HOME", "/tmp/hf")  # wiped between models by
 
 
 def make_llm(model: str, revision: str | None, tp: int, max_model_len: int, gpu_mem: float = 0.92, max_num_seqs: int = 128, **extra):
+    gpu_mem = extra.pop("gpu_memory_utilization", gpu_mem); max_num_seqs = extra.pop("max_num_seqs", max_num_seqs)
     """max_num_seqs=128: hybrid (Mamba-style) models need it below their cache-block count (158-176 on a T4 pair), and
     it bounds activation memory for the others. The probe (results/phase2b/probe_v2) set these limits."""
     from vllm import LLM

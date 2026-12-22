@@ -36,6 +36,8 @@ def main():
     ap.add_argument("--systems", nargs="+", required=True); ap.add_argument("--evidence", nargs="*", default=[])
     ap.add_argument("--split", default="train"); ap.add_argument("--max_model_len", type=int, default=32768)
     ap.add_argument("--passage_tokens", type=int, default=24000, help="evidence budget shown to the judge (lower for short-context judges)")
+    ap.add_argument("--engine", default="{}", help='extra vLLM engine arguments as JSON, e.g. {"enforce_eager": true}')
+    ap.add_argument("--limit", type=int, default=0, help="judge only every k-th turn so that about LIMIT turns remain (load tests)")
     a = ap.parse_args()
     systems = load_systems(a.systems)
     evid = {s.split("=", 1)[0]: json.load(open(resolve(s.split("=", 1)[1]))) for s in a.evidence}
@@ -47,7 +49,7 @@ def main():
     from reteco.llm import chat_kwargs, fit, make_llm, wipe_cache
     wipe_cache()  # the previous step's model files
     rev = model_info(a.judge).sha
-    llm = make_llm(a.judge, rev, a.tp, a.max_model_len)
+    llm = make_llm(a.judge, rev, a.tp, a.max_model_len, **json.loads(a.engine))
     digit = {str(k): k for k in range(1, 6)}
     sp = SamplingParams(temperature=0.0, max_tokens=3, logprobs=20)
     os.makedirs(a.out, exist_ok=True)
@@ -55,7 +57,10 @@ def main():
     # one batch ordered turn -> system -> dimension: all prompts of a turn share the long prefix (history, passages,
     # question, reference) and the five dimension prompts of a response share everything up to the criterion
     t0 = time.time(); msgs, idx = [], []; tok = llm.get_tokenizer(); refit = 0
-    for k in sorted({k for v in systems.values() for k in v}):
+    allk = sorted({k for v in systems.values() for k in v})
+    if a.limit:
+        allk = allk[::max(1, len(allk) // a.limit)][:a.limit]
+    for k in allk:
         for name, ans in systems.items():
             if k not in ans:
                 continue
@@ -87,7 +92,7 @@ def main():
             for k in sorted(res[name]):
                 f.write(json.dumps(res[name][k]) + "\n")
         meta = {"system": name, "judge": a.judge, "judge_revision": rev, "vllm": vllm.__version__, "n": len(res[name]),
-                "invalid": bad[name], "passage_tokens": a.passage_tokens, "max_model_len": a.max_model_len, "batch_wall_s": round(wall, 1), "refit_to_context_prompts": refit, "batch_prompts": len(msgs),
+                "invalid": bad[name], "engine": json.loads(a.engine), "limit": a.limit, "passage_tokens": a.passage_tokens, "max_model_len": a.max_model_len, "batch_wall_s": round(wall, 1), "refit_to_context_prompts": refit, "batch_prompts": len(msgs),
                 "decoding": {"temperature": 0.0, "max_tokens": 3, "logprobs": 20, "enable_thinking": False}}
         json.dump(meta, open(f"{a.out}/{name}.meta.json", "w"), indent=1)
         print(meta, flush=True)

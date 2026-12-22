@@ -1,0 +1,19 @@
+{
+ "id": "asifzaman2743/reteco-p2b-judge-loadtest",
+ "title": "reteco-p2b-judge-loadtest",
+ "code_file": "reteco-p2b-judge-loadtest.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "asifzaman2743/reteco-code"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "asifzaman2743/reteco-p2b-screen"
+ ],
+ "model_sources": []
+}

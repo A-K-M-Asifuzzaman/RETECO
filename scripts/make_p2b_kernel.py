@@ -3,14 +3,16 @@ The notebook installs requirements/kaggle_p2b.txt, downloads only track2_recor a
 those files against configs/manifest_v1.1.sha256, runs the script, and records GPU-time and peak memory in
 session_meta.json beside the script's output.
 usage: make_p2b_kernel.py SLUG SCRIPT [script args...]   (use {DATA} and {OUT} in the args)
-       make_p2b_kernel.py SLUG --steps STEPS.json [--sources kernel1,kernel2]
+       make_p2b_kernel.py SLUG --steps STEPS.json [--sources kernel1,kernel2] [--keep_going]
 STEPS.json is a list of [script, arg, ...]; steps run in order and share {OUT}. --sources mounts earlier notebooks'
 outputs under /kaggle/input."""
 import json, os, sys
 
 OWNER = "asifzaman2743"
 slug = sys.argv[1]
-sources = []
+sources, keep_going = [], "--keep_going" in sys.argv
+if keep_going:
+    sys.argv.remove("--keep_going")
 if "--sources" in sys.argv:
     i = sys.argv.index("--sources"); sources = [f"{OWNER}/{k}" for k in sys.argv[i + 1].split(",")]; del sys.argv[i:i + 2]
 steps = json.load(open(sys.argv[3])) if sys.argv[2] == "--steps" else [sys.argv[2:]]
@@ -35,17 +37,18 @@ def watch():
         for i, v in enumerate(x[:2]): mem[i] = max(mem[i], int(v))
         stop.wait(5)
 w = threading.Thread(target=watch); w.start(); t1 = time.time()
-STEPS, rc = """ + repr(steps) + """, 0
+STEPS, rc, KEEP, step_rc = """ + repr(steps) + """, 0, """ + repr(keep_going) + """, []
 for st in STEPS:
-    print('STEP', st, flush=True)
-    rc = subprocess.run([sys.executable, '-u', f'{CODE}/{st[0]}'] + [a.replace('{DATA}', DATA).replace('{OUT}', OUT) for a in st[1:]]).returncode
-    if rc: break
+    print('STEP', st, flush=True); s0 = time.time()
+    r = subprocess.run([sys.executable, '-u', f'{CODE}/{st[0]}'] + [a.replace('{DATA}', DATA).replace('{OUT}', OUT) for a in st[1:]]).returncode
+    step_rc.append({'rc': r, 'wall_s': round(time.time() - s0)}); rc = rc or r
+    if r and not KEEP: break
 stop.set(); w.join()
-meta = {'code_commit': open(f'{CODE}/GIT_COMMIT').read().strip(), 'steps': STEPS, 'returncode': rc,
+meta = {'code_commit': open(f'{CODE}/GIT_COMMIT').read().strip(), 'steps': STEPS, 'step_results': step_rc, 'returncode': rc,
         'run_wall_s': round(time.time() - t1), 'total_wall_s': round(time.time() - T0), 'gpu_hours': round((time.time() - T0) / 3600, 3),
         'peak_gpu_mem_mib': mem}
 json.dump(meta, open(f'{OUT}/session_meta.json', 'w'), indent=1); print(meta, flush=True)
-assert rc == 0"""
+assert rc == 0 or KEEP"""
 nb = {"cells": [{"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": cell}],
       "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}}, "nbformat": 4, "nbformat_minor": 5}
 k = f"notebooks/kaggle/{slug}"; os.makedirs(k, exist_ok=True)
