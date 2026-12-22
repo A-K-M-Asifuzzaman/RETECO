@@ -2,8 +2,8 @@
 
   pilot  fold 0, the registered stratified sample (results/phase2c/pilot_generate.json, 120 turns; judges on the
          40-turn subset pilot_judge.json), all three Phase 2B finalists: feasibility, P2 wording, abstention phrase list.
-         Its scores never choose the generator. Steps in gate order (generate, J1, J2, then metrics) under a hard
-         3.5 GPU-hour session cap.
+         Its scores never choose the generator. Steps in gate order (generate, J1, J2, then metrics) under a charged
+         budget of 3.5 GPU-hours and an 80-minute session cap (scripts/budget_guard.py).
   gen    folds 1-4, the Phase 2B winner only (--generator): B, BA (abstention) and CL (closed book), then metrics.
   eval   metrics, J2 on B/BA, and a 100-turn J2 re-judge of the winner's Phase 2B answers (judge drift check).
   j1     J1 on B/BA/CL, and the same 100-turn J1 drift check.
@@ -16,7 +16,14 @@ import argparse, glob, json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = f"{HERE}/.."
 EV = "{CODE}/results/phase2c/evidence/train_oof_top5.json"
 EVJ = "results/phase2c/evidence/train_oof_top5.json"  # generation jobs take paths from the repo root
-PJ, PILOT_CAP_H = "{CODE}/results/phase2c/pilot_judge.json", 3.5
+PJ = "{CODE}/results/phase2c/pilot_judge.json"
+# pilot budget (research lead, 22 Dec 2026): 3.5 charged GPU-hours, whole T4 x2 session at most 80 minutes
+PILOT_BUDGET_H, PILOT_CAP_MIN = 3.5, 80
+# minimum minutes for a pilot step to finish, from Phase 2B sessions on the same machine (lower bounds, not estimates):
+# generate: first model group (granite) load 253 s + 120 B turns at 3.8 s/turn; J1: load with download 926 s + 1,800
+# prompts at <= 1.5/s; J2: load 296 s + 1,200 prompts at <= 3.4/s; metrics: no 2B GPU measurement, 10 and 5 assumed.
+# Judging writes nothing until its single batch ends, so a judge that cannot finish is not started.
+PILOT_NEED_MIN = "12,35,11,10,5"
 JUDGES = {"J1": ("Qwen/Qwen3.5-35B-A3B-GPTQ-Int4", "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
                  '{"enforce_eager": true, "max_num_batched_tokens": 4096, "max_num_seqs": 32}'),
           "J2": ("mistralai/Ministral-3-8B-Instruct-2512-BF16", "fb3313d27dd71163eb24636a1845883489b542f2", "{}")}
@@ -45,6 +52,8 @@ def main():
     a = ap.parse_args()
     gens = generators()
     assert len(gens) == 3, gens
+    # Stage 1 has no approved charged-GPU budget yet: no unguarded Stage 1 notebook can be built
+    assert a.stage == "pilot", "Stage 1 notebooks need a separately approved budget (EXECUTION_PLAN.md section 6)"
     if a.stage != "pilot":
         assert a.generator in gens, f"--generator must be the Phase 2B winner, one of {sorted(gens)}"
     use = gens if a.stage == "pilot" else {a.generator: gens[a.generator]}
@@ -81,7 +90,8 @@ def main():
     if not here:
         cmd += ["--sources", "reteco-p2c-gen"]
     if a.stage == "pilot":
-        cmd += ["--max_hours", str(PILOT_CAP_H)]
+        assert len(steps) == len(PILOT_NEED_MIN.split(","))
+        cmd += ["--budget_gpu_hours", str(PILOT_BUDGET_H), "--session_cap_min", str(PILOT_CAP_MIN), "--need_min", PILOT_NEED_MIN]
     subprocess.run(cmd, check=True, cwd=ROOT)
 
 

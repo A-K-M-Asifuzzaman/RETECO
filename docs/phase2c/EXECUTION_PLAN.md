@@ -80,7 +80,7 @@ Every stage is one Kaggle notebook built by `p2c_build.py`. It is pinned to one 
 - the dataset files against `configs/manifest_v1.1.sha256`;
 - that no dev file is present.
 
-Every notebook writes `session_meta.json`: commit, steps, per-step return codes, wall time, GPU-hours and peak GPU memory.
+Every notebook writes `session_meta.json`: commit, set-up and per-step return codes, `wall_hours`, `estimated_charged_gpu_hours`, `actual_charged_gpu_hours` (null until the account owner reports quota before and after), and peak GPU memory.
 
 ### Stage 0: pilot (`reteco-p2c-pilot`, fold 0, 120 turns, all three finalists)
 
@@ -99,10 +99,16 @@ The pilot runs before G* is known on purpose, so whichever model wins has alread
 - **Generation:** 3 models × {B, CL, BA} on the 120 turns.
 - **Judges:** J1 on all 9 systems and J2 on the 6 B/BA systems, on the 40 judge turns. This only shows the judges run on top-5 prompts and measures their throughput.
 - **Metrics:** all 9 systems, run last because no gate needs them.
-- **Hard cap:**
-  - The notebook kills a running step, with its whole process group, once the session reaches 3.5 h minus a 10-minute margin, and starts no later step.
-  - Steps run in gate order: generate, J1, J2, metrics. A cap hit therefore costs the metrics first.
-  - Estimate: 2.5–3.1 GPU-h.
+- **Charged-GPU budget guard** ([scripts/budget_guard.py](../../scripts/budget_guard.py); corrected 22 Dec after the research lead's review):
+  - Kaggle charged about 2 GPU-hours per wall-clock hour of T4 ×2 on the research lead's account. The notebook cannot see container start-up before its first line or output saving after its last; 10 minutes are allowed for both.
+  - Budget 3.5 charged GPU-h, whole session at most 80 minutes. In-notebook ceiling = min(80, 60 × 3.5 / 2) − 10 = **70 minutes** from the notebook's first line; commands are killed 3 minutes before it so `session_meta.json` is written.
+  - `estimated_charged_gpu_hours = 2 × (wall_hours + 10/60)`, at most 2.67 at the ceiling. `actual_charged_gpu_hours` = quota used after − before, from the collaborator's quota display.
+  - Clone, pip, data download and every step run in their own process group under the same deadline: SIGTERM, then SIGKILL after 30 s. Files already written stay. After a kill, nothing else starts.
+  - A step starts only if its minimum time fits (minutes: generate 12, J1 35, J2 11, metrics 10 and 5, lower bounds from 2B logs). Judging writes nothing until its batch ends, so a judge that cannot finish is not started.
+  - Tested with simulated steps ([tests/test_budget_guard.py](../../tests/test_budget_guard.py)); a mutation that signals only the step's main process leaves its child and grandchild alive and fails the test.
+  - If the guard stops the pilot before all gates are tested, the pilot is reported **incomplete**. The limit is not raised and no gate is declared passed.
+
+**Feasibility under the charged budget (projection from 2B logs, not a result).** Setup 4–5 min; generation of all 9 jobs 65–91 min (loads 21 min, then the 2B per-turn rates × 1.2–1.9 for top-5 prompts, × 0.6–1.0 for CL); J1 on 40 turns × 9 systems 32–52 min; J2 on 40 × 6 systems 12–25 min. Through J2 that is 114–173 wall minutes, about 4.1–6.1 charged GPU-h. The earlier "2.5–3.1 GPU-h" was wall-clock hours, so the approved pilot never fitted 3.5 charged hours. Within the 70-minute ceiling the pilot as built generates for Granite and Qwen3.5-4B, probably not all of Qwen3.5-9B, and starts no judge: G1 and G3 cannot pass. **It is not to be launched as built.** Reduced designs await the research lead's choice.
 
 Gates, all required before Stage 1:
 
@@ -197,14 +203,14 @@ Known risk: the official GPT-4o judge compares every answer with a reference ans
 
 **Scaling:** prompt-bound work on B and BA is scaled by 1.2–1.9×, and CL by 0.6–1.0×.
 
-| Stage (G* = Qwen3.5-9B / Granite-4.2-8B / Qwen3.5-4B) | Estimate, GPU-h |
+| Stage (G* = Qwen3.5-9B / Granite-4.2-8B / Qwen3.5-4B) | Estimate, **wall-clock** h on T4 ×2 (charged ≈ 2×) |
 |---|---|
-| Stage 0 pilot (all three models; hard cap 3.5) | 2.5–3.1 |
+| Stage 0 pilot (all three models, through J2; see Stage 0) | 1.9–2.9 |
 | Stage 1 `gen` | 3.3–5.0 / 5.4–8.6 / 2.2–3.4 |
 | Stage 1 `eval` (metrics + J2 + drift) | 3.4–4.7 |
 | Stage 1 `j1` (J1 + drift) | 4.1–5.9 |
-| **Planned total** | **13.3–18.7 / 15.4–22.3 / 12.2–17.1** |
-| Reserve within the ~30 h (one failed-session rerun fits in every case) | 7.7–12.9 |
+| **Planned total** | **12.7–18.5 / 14.8–22.1 / 11.6–16.9** |
+| Charged equivalent of the planned total (≈ 2×) | 23–44, more than the ~30 charged hours available |
 | Required if drift exceeds the threshold: ORACLE re-judge by J1 and J2 (held back before BA is launched) | about 2.2 |
 | Conditional: C2 | about 4–6 (only if the reserve is unused; otherwise on the research lead's account after the quota reset) |
 
@@ -218,7 +224,7 @@ Known risk: the official GPT-4o judge compares every answer with a reference ans
 
 The drift-triggered ORACLE re-judge is not on this list. If the drift check fails, it is required for any error-propagation claim, and its cost is held back before item 5 is launched.
 
-Stage 1 needs separate approval. It is not covered by the pilot approval.
+Stage 1 needs separate approval. It is not covered by the pilot approval. **These estimates were written in wall-clock hours;** in charged hours (≈ 2×) the planned total exceeds the collaborator's quota, so Stage 1 must be re-budgeted in charged hours, with a guard per session, before it is proposed. `p2c_build.py` refuses to build Stage 1 notebooks until then.
 
 B alone, measured against the existing ORACLE, already answers the central 2c question: how much generation quality is lost to retrieval, and where.
 

@@ -10,14 +10,14 @@ You never need to share your Kaggle password, API token (`kaggle.json`) or any o
 
 - **A Kaggle account with phone verification.** Kaggle requires it for GPU and internet access.
 - **GPU quota:**
-  - The whole plan needs at most about 27 GPU-hours, spread over up to four notebook runs.
-  - The first run (the pilot) needs about 3.
+  - Only the pilot is planned for now. It uses at most 3.5 GPU-hours of your quota, and is designed to use under 3. Anything after it is asked for separately.
+  - A GPU T4 x2 run counts against the quota at about two GPU-hours per hour of running time, because it uses two GPUs.
   - You can see your remaining quota on your Kaggle profile, under Settings or Quotas.
 - **Before the first run, please confirm three things to Asif in writing** (a message is enough):
   1. your account is phone-verified, and GPU T4 x2 with Internet On is available to you;
   2. how many GPU-hours you have left this week;
   3. that you agree to share the notebook outputs with Asif (as a viewer share, or by sending the files).
-- **The pilot stops itself.** It ends after at most 3.5 hours, whatever happens.
+- **The pilot stops itself.** It ends after about 70 minutes of running time, whatever happens, so the whole session stays under 80 minutes.
 - **Wait for the go-ahead.** Asif tells you when to start and which notebook to run. Please don't run a later notebook before you're asked to: each one depends on results being checked first.
 
 ## Running one notebook (web browser, no tools needed)
@@ -33,9 +33,10 @@ You never need to share your Kaggle password, API token (`kaggle.json`) or any o
 6. **Only for `reteco-p2c-eval` and `reteco-p2c-j1`:**
    - Click **Add Input**, then **Your Work**, or search **Notebooks**.
    - Add the output of your finished `reteco-p2c-gen` notebook.
-7. Click **Save Version**, choose **Save & Run All (Commit)**, and confirm.
+7. **Just before you start, note the GPU hours Kaggle shows as used this week** (your quota display), with the date and time.
+8. Click **Save Version**, choose **Save & Run All (Commit)**, and confirm.
    - The run continues on Kaggle's servers. You can close the browser.
-   - Each run takes about 3 to 9 hours.
+   - The pilot takes at most about 80 minutes.
    - Please don't edit the code cell. It checks that it runs the exact approved code and data, and stops if anything differs.
 
 ## When it finishes
@@ -44,8 +45,9 @@ Do one of these:
 - **Share the notebook (preferred):** on the notebook page, click **Share** and add the Kaggle user `asifzaman2743` as a viewer. Asif can then download the output directly.
 - **Send the output:** open the notebook's **Output** tab, download everything, and send the archive to Asif.
 
-Also send Asif two things:
-- the `gpu_hours` value from `out/session_meta.json`, so your compute is logged;
+Also send Asif three things:
+- the GPU hours Kaggle shows as used this week **before** the run (step 7) and **after** it has finished, each with its date and time. Only these two numbers are needed. They show what the run really cost your quota. If Kaggle's weekly quota reset falls between the two readings, say so;
+- the `wall_hours` and `estimated_charged_gpu_hours` values from `out/session_meta.json`;
 - whether the run ended as Complete or Error.
 
 If a run shows **Error**, please don't rerun it. Send the log, from the notebook's **Logs** tab, and Asif decides what happens next.
