@@ -179,3 +179,15 @@ Both probes failed for every model. Their logs fixed the following engineering f
    - It is used as J2 only if it meets the section 4 acceptance rule on the validation set; otherwise the analysis uses J1 alone and says so.
    - To save a second model load, it scores the validation set and the generator outputs in the same session. Its use is decided on the validation results only.
 3. **Screening cost** was 4.48 GPU-h against the ≤2.5 h estimate: T4 generation runs at about 1.6–4.6 s per turn per model, and the NLI step is slow.
+
+### A4 (22 December 2026, after the judge load test, before any full judge run)
+
+1. **Engine settings.**
+   - The first design-set judging session failed before scoring: J1 had no KV-cache memory at a 32k context (0.34 GPU-h).
+   - A load test (0.74 GPU-h, `results/phase2b/judge_loadtest/`) found a working J1 setting with the full 32k context: eager mode, `max_num_batched_tokens=4096`, `max_num_seqs=32`.
+   - J2 (Ministral-3-8B) loads with the defaults.
+   - The 40 test responses are a load test only. They are not used in any analysis.
+2. **Measured cost:** about 0.6 s per judge prompt for J1 and 0.5 s for J2 without cross-system prefix reuse. Following the full plan would take the phase to about 27 GPU-h. To stay within the Kaggle weekly quota, with no change to any decision rule:
+   - On D, J1 scores the validation set and all screened generators. J2 scores the validation set only, which is all its selection and acceptance need.
+   - On S, model selection uses all of folds 1–4 as registered. The method ablations (P0, CITE, REWRITE against P1, with the selected model) use folds 1–2, about 870 turns.
+3. **The screening outcome is already fixed by the NLI exclusion rule.** After the section 5 rule (NLI support more than 0.10 below the best candidate), exactly three candidates remain: Qwen3.5-9B (0.715), Granite-4.2-8B (0.696) and Qwen3.5-4B (0.662). J1 screening on D is still run and reported, but it can no longer change the shortlist.
