@@ -1,0 +1,14 @@
+[
+ {
+  "model": "google/gemma-4-E4B-it",
+  "jobs": [
+   "S_gemma4_e4b_P1"
+  ]
+ },
+ {
+  "model": "allenai/Olmo-3-7B-Instruct",
+  "jobs": [
+   "S_olmo3_7b_P1"
+  ]
+ }
+]

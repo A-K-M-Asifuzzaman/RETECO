@@ -169,3 +169,13 @@ Both probes failed for every model. Their logs fixed the following engineering f
    - The J2 candidates are also generator candidates. The resulting same-model scores are reported separately, and the A1 cross-judge agreement rule still applies.
 3. **Order of judging:** J1 runs on the validation set first, then on the generator outputs. Wall-clock time is logged per step.
 4. **J1's acceptance per dimension** follows section 4: pairwise accuracy of at least 0.75 on every targeted perturbation.
+
+### A3 (22 December 2026, after screening generation and judge-free metrics, before any judge output)
+
+1. **Two candidates failed in the screening session** (`results/phase2b/screen/out/gen/failed_models.json`) and are excluded, as A1 specified:
+   - `google/gemma-4-E4B-it`: a bfloat16/float16 dtype mismatch inside the model under vLLM 0.35 on T4. T4 has no bfloat16.
+   - `allenai/Olmo-3-7B-Instruct`: its full multi-head-attention KV cache needs 5.76 GiB for a 32k context, and only 5.0 GiB was available (maximum about 20k).
+2. **J2 candidates:** Gemma-4-E4B cannot run, so `mistralai/Ministral-3-8B-Instruct-2512-BF16` is the only J2 candidate.
+   - It is used as J2 only if it meets the section 4 acceptance rule on the validation set; otherwise the analysis uses J1 alone and says so.
+   - To save a second model load, it scores the validation set and the generator outputs in the same session. Its use is decided on the validation results only.
+3. **Screening cost** was 4.48 GPU-h against the ≤2.5 h estimate: T4 generation runs at about 1.6–4.6 s per turn per model, and the NLI step is slow.
