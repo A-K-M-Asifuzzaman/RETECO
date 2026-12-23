@@ -302,6 +302,8 @@ Everything the pilot needs from Phase 2B is done.
   - at least 3.5 GPU-hours remain, and the weekly refresh is more than 2 hours away;
   - no other session of the account is running, because its charge could not be separated;
   - the approval is stated.
+- **Notebook settings** are fixed in `kernel-metadata.json`: private, GPU T4 ×2, internet on. Kaggle gives GPU and internet only to phone-verified accounts. The code cell must not be edited; `scripts/p2c_fetch.py` compares it with the approved one.
+- **If the run ends in an error,** it is not started again. Its output and log are kept and reported (failure handling, section 4).
 - **After the run:** the returned session is checked against its `session_meta.json` (commit, return codes, wall and estimated charged hours). Quota is read just before and just after the run and logged in `results/phase2c/quota_log.jsonl`.
 
 ## 10. Reproducing a stage
@@ -322,6 +324,7 @@ python tests/test_budget_guard.py && python tests/pilot_smoke.py /tmp/pilot_smok
 python scripts/p2c_launch.py
 
 # after the pilot has finished
+python scripts/p2c_launch.py                # without --go: prints the quota (and refuses, as the pilot has run); add the reading to quota_log.jsonl
 python scripts/p2c_fetch.py RETURNED        # download, compare with the approved notebook, report
 python scripts/p2c_pilot_report.py --out_dir RETURNED/out --commit <commit> --out report.json   # if the files were downloaded by hand
 
