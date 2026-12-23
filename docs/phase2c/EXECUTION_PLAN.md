@@ -159,6 +159,8 @@ These tables are descriptive. With 120 generated and 40 judged turns the pilot c
 
 Only PASS makes Stage 1 eligible for a separate approval.
 
+The checklist, the report template and a review of the Stage 1 budget are in [PILOT_REVIEW.md](PILOT_REVIEW.md).
+
 ### Stage 1: controlled evaluation (folds 1–4, G* only)
 
 Starts only after Stage 0 passes and the research lead approves it separately with its own charged budget.
