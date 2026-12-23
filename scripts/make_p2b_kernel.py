@@ -7,7 +7,7 @@ usage: make_p2b_kernel.py SLUG SCRIPT [script args...]   (use {DATA} and {OUT} i
 STEPS.json is a list of [script, arg, ...]; steps run in order and share {OUT}. --sources mounts earlier notebooks'
 outputs under /kaggle/input.
 --git COMMIT: fetch the code from the public GitHub repository at that exact commit instead of the private code dataset
-(for a collaborator's account); --owner USER: the Kaggle account that will own the notebook. Neither needs credentials.
+(for a notebook that downloads everything itself); --owner USER: the Kaggle account that will own the notebook. Neither needs credentials.
 {CODE} in step args is the code directory.
 --budget_gpu_hours B [--session_cap_min C] [--need_min m1,m2,...]: a charged-GPU budget (scripts/budget_guard.py). Every
 command, set-up included, is killed with its process group at the in-notebook ceiling min(C, 60B/2) minus 10 minutes
@@ -59,7 +59,7 @@ try:
         CODE = os.path.dirname(glob.glob('/kaggle/input/**/GIT_COMMIT', recursive=True)[0])
     setup([sys.executable, '-m', 'pip', 'install', '-q', '-r', f'{CODE}/requirements/kaggle_p2b.txt'])
     from fnmatch import fnmatch
-    # a collaborator's notebook (GIT mode) downloads train files and the corpus only: dev and test labels never reach it
+    # GIT mode downloads train files and the corpus only: dev and test labels never reach it
     PAT = ['track2_recor/*/benchmark_train.json', 'track2_recor/*/qrels_train.txt', 'track2_recor/*/documents.jsonl'] if GIT else ['track2_recor/*']
     setup([sys.executable, '-c', 'import sys; from huggingface_hub import snapshot_download; snapshot_download("DataScience-UIBK/RETECO-SemEval2027", '
            'repo_type="dataset", revision=sys.argv[1], local_dir=sys.argv[2], allow_patterns=sys.argv[3:])', REV, DATA, *PAT])
