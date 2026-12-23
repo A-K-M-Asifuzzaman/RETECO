@@ -5,7 +5,7 @@ usage: make_score_kernel.py MODEL_SHA256"""
 import json, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{HERE}/../src")
 from reteco.evaluation import read_run, write_run
-OWNER, SLUG, DS, TRAIN_KERNEL, K = "asifzaman2743", "reteco-p1d-dev", "reteco-p1d-devcands", "reteco-p1d-train", 100
+OWNER, SLUG, DS, TRAIN_KERNEL, K = "asifxzaman", "reteco-p1d-dev", "reteco-p1d-devcands", "reteco-p1d-train", 100
 SHA = sys.argv[1]; TR = "track2_recor"
 d = f"dist/{DS}"; shutil.rmtree(d, ignore_errors=True); n = {}
 for dom in sorted(os.listdir(f"results/phase1a/first_stage/{TR}")):

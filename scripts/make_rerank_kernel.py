@@ -5,7 +5,7 @@ import json, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{HERE}/../src")
 from reteco.evaluation import read_run, write_run
 cands, specs, K = sys.argv[1], [s.split(":") for s in sys.argv[2:]], 100
-OWNER, SLUG = "asifzaman2743", "reteco-p1a-rerank"
+OWNER, SLUG = "asifxzaman", "reteco-p1a-rerank"
 MODEL, REV = "BAAI/bge-reranker-v2-m3", "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
 d = "dist/reteco-p1a-cands"; shutil.rmtree(d, ignore_errors=True); n = {}
 for sub, view, _ in specs:

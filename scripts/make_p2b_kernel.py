@@ -7,7 +7,7 @@ usage: make_p2b_kernel.py SLUG SCRIPT [script args...]   (use {DATA} and {OUT} i
 STEPS.json is a list of [script, arg, ...]; steps run in order and share {OUT}. --sources mounts earlier notebooks'
 outputs under /kaggle/input.
 --git COMMIT: fetch the code from the public GitHub repository at that exact commit instead of the private code dataset
-(for a collaborator's account); --owner USER: the Kaggle account that will own the notebook. Neither needs credentials.
+(for a notebook that downloads everything itself); --owner USER: the Kaggle account that will own the notebook. Neither needs credentials.
 {CODE} in step args is the code directory.
 --budget_gpu_hours B [--session_cap_min C] [--target_min R] [--need_min m1,m2,...]: a charged-GPU budget; the schedule
 is described in scripts/budget_guard.py. Every command, set-up included, is ended with its process group at the work
@@ -17,7 +17,7 @@ session_progress.json is rewritten after every step, session_meta.json at the en
 actual_charged_gpu_hours (null until the account owner reports quota used before and after the run)."""
 import json, os, sys
 
-OPT = {"--owner": "asifzaman2743", "--git": "", "--budget_gpu_hours": "0", "--session_cap_min": "80", "--target_min": "", "--need_min": ""}
+OPT = {"--owner": "asifxzaman", "--git": "", "--budget_gpu_hours": "0", "--session_cap_min": "80", "--target_min": "", "--need_min": ""}
 for flag in OPT:
     if flag in sys.argv:
         i = sys.argv.index(flag); OPT[flag] = sys.argv[i + 1]; del sys.argv[i:i + 2]
@@ -77,7 +77,7 @@ try:
     setup([sys.executable, '-m', 'pip', 'install', '-q', '-r', f'{CODE}/requirements/kaggle_p2b.txt'])
     with open(f'{OUT}/pip_freeze.txt', 'w') as f: run_guarded([sys.executable, '-m', 'pip', 'freeze'], DEADLINE, stdout=f)
     from fnmatch import fnmatch
-    # a collaborator's notebook (GIT mode) downloads train files and the corpus only: dev and test labels never reach it
+    # GIT mode downloads train files and the corpus only: dev and test labels never reach it
     PAT = ['track2_recor/*/benchmark_train.json', 'track2_recor/*/qrels_train.txt', 'track2_recor/*/documents.jsonl'] if GIT else ['track2_recor/*']
     setup([sys.executable, '-c', 'import sys; from huggingface_hub import snapshot_download; snapshot_download("DataScience-UIBK/RETECO-SemEval2027", '
            'repo_type="dataset", revision=sys.argv[1], local_dir=sys.argv[2], allow_patterns=sys.argv[3:])', REV, DATA, *PAT])

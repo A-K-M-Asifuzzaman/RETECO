@@ -9,7 +9,7 @@ The kernel validates every unit (DONE count = held-out topics, meta, run files) 
 import glob, json, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f"{HERE}/../src")
 from reteco.evaluation import read_run, write_run
-OWNER, DS, K = "asifzaman2743", "reteco-p1b-inputs", 100
+OWNER, DS, K = "asifxzaman", "reteco-p1b-inputs", 100
 SLUG = sys.argv[sys.argv.index("--slug") + 1] if "--slug" in sys.argv else "reteco-p1b-train"
 units = json.load(open(sys.argv[1])); done = sys.argv[sys.argv.index("--done") + 1] if "--done" in sys.argv else None
 MAX_S = int(sys.argv[sys.argv.index("--max_session_s") + 1]) if "--max_session_s" in sys.argv else 10 ** 9
