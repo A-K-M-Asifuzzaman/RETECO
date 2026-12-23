@@ -53,7 +53,7 @@ The final checkpoint saw all of train, so its train rankings would be optimistic
 
 | Finding (inspected 22 Dec) | Consequence |
 |---|---|
-| The out-of-fold `.trec` runs are git-ignored and exist only on the research lead's disk. | The top-5 ids per train turn are committed as `results/phase2c/evidence/train_oof_top5.json` (650 KB together with the strata file). The collaborator gets them with the code. |
+| The out-of-fold `.trec` runs are git-ignored and exist only on the research lead's disk. | The top-5 ids per train turn are committed as `results/phase2c/evidence/train_oof_top5.json` (650 KB together with the strata file). They come with the code. |
 | The run files' score column is `1001 - rank` on every line, so the fused scores were not stored. | **B-filt (a fused-score threshold) is dropped.** It cannot be built from the stored runs. Regenerating the scores would mean re-running Phase 1C. A rank-cutoff variant would be a new registration and is not proposed. |
 | Turn ids repeat across domains: 1,287 distinct ids cover 2,113 train turns. The draft `--evidence` hook was keyed by turn id alone. | Evidence is keyed `domain/turn_id`, and a missing key is an error. The hook had never run, so no Phase 2B result is affected. |
 | Top-5 evidence averages 1,638 words per turn, against 845 for the gold passages (folds 1–4). | All cost estimates scale prompt-bound work by 1.2–1.9×. |
