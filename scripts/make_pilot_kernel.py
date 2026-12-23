@@ -40,8 +40,8 @@ print('total hours', round((time.time() - T0) / 3600, 2))"""),
 d = f"notebooks/kaggle/{slug}"; os.makedirs(d, exist_ok=True)
 json.dump({"cells": cells, "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}},
            "nbformat": 4, "nbformat_minor": 5}, open(f"{d}/{slug}.ipynb", "w"), indent=1)
-json.dump({"id": f"asifzaman2743/{slug}", "title": slug, "code_file": f"{slug}.ipynb", "language": "python", "kernel_type": "notebook",
+json.dump({"id": f"asifxzaman/{slug}", "title": slug, "code_file": f"{slug}.ipynb", "language": "python", "kernel_type": "notebook",
            "is_private": True, "enable_gpu": True, "enable_internet": True, "machine_shape": "NvidiaTeslaT4",
-           "dataset_sources": ["asifzaman2743/reteco-code", "asifzaman2743/reteco-stage-c-inputs"],
+           "dataset_sources": ["asifxzaman/reteco-code", "asifxzaman/reteco-stage-c-inputs"],
            "competition_sources": [], "kernel_sources": [], "model_sources": []}, open(f"{d}/kernel-metadata.json", "w"), indent=1)
 print("wrote", d)
