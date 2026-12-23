@@ -1,6 +1,6 @@
 # Phase 2C execution plan: Sub-track 2c, full conversational RAG
 
-**Status (23 Dec 2026):** the research lead accepted Granite-4.2-8B as the Phase 2B winner and authorized building the pilot. The research lead approved the launch on 23 Dec: notebook commit `a88869b`, running code commit `39601fd`. The collaborator launches it from their own Kaggle session once they have given the written confirmations in section 9; no further approval is needed. It has **not** been run yet. Stage 1 is not authorized. All numbers marked *estimate* are projections from measured Phase 2B runs, not results.
+**Status (23 Dec 2026):** the research lead accepted Granite-4.2-8B as the Phase 2B winner and authorized building the pilot. The research lead approved the launch on 23 Dec: notebook commit `a88869b`, running code commit `39601fd`. It has **not** been run yet. The launch conditions are in section 9. Stage 1 is not authorized. All numbers marked *estimate* are projections from measured Phase 2B runs, not results.
 
 **Scope:** train data only.
 - The pilot uses fold 0.
@@ -59,7 +59,7 @@ The final checkpoint saw all of train, so its train rankings would be optimistic
 | Top-5 evidence averages 1,638 words per turn, against 845 for the gold passages (folds 1–4). | All cost estimates scale prompt-bound work by 1.2–1.9×. |
 | Top-5 gold coverage on folds 1–4: no gold in 413 turns (24.7%), some in 441 (26.4%), all in 815 (48.8%). These span 226, 201 and 310 of the 393 conversations. | The error-propagation strata are large enough for conversation-clustered intervals. |
 | Phase 2B read each generator's revision from the hub at run time. | 2C pins each generator to the revision recorded in Phase 2B, and pins both judges (J1 `3af5ca29…`, J2 `fb3313d2…`). |
-| Phase 2B notebooks download all of `track2_recor/`, dev labels included, though no step reads them. | The collaborator's notebooks download train files and the corpus only. A notebook stops if any dev file appears. |
+| Phase 2B notebooks download all of `track2_recor/`, dev labels included, though no step reads them. | The Phase 2C notebooks download train files and the corpus only. A notebook stops if any dev file appears. |
 | Phase 2B already judged G*'s gold-evidence answers on folds 1–4 (J1 and J2, session `reteco-p2b-judge-s`). | ORACLE is **not regenerated**. A 100-turn re-judge in each 2C judge session measures judge drift (section 5). |
 | The closed-book baseline has no passages to check against. | CL is judged and NLI-checked against the gold passages. B and BA also get an NLI check against gold, so hallucination is compared on one common yardstick. Faithfulness to the system's own top 5, as the official wording asks, stays the primary faithfulness measure for B and BA. |
 
@@ -87,7 +87,7 @@ Every notebook writes `session_meta.json`: commit, set-up and per-step return co
 
 ### Stage 0: pilot (`reteco-p2c-pilot`, fold 0, 120 turns, the Phase 2B winner G*, B and BA)
 
-Approved on 22 Dec 2026 for the collaborator's account, pilot only, at most 3.5 charged GPU-hours.
+Approved on 22 and 23 Dec 2026, pilot only, at most 3.5 charged GPU-hours.
 
 **Option A (approved by the research lead, 22 Dec 2026, after the charged-budget correction; build authorized 23 Dec with the Granite winner):** the pilot runs only G* under B and BA. CL is left out: it has no retrieved passages, and judging on gold passages was validated in 2B. The earlier design (all three finalists × B, CL, BA) did not fit 3.5 charged GPU-h (see below). **Its scores never choose the generator.**
 
@@ -118,7 +118,7 @@ Approved on 22 Dec 2026 for the collaborator's account, pilot only, at most 3.5 
   - A step starts only if its minimum time still fits (minutes: generation 14, J1 20, J2 8, metrics against gold 5, metrics with BERTScore 10; lower bounds from 2B logs, assumed for the metrics). A judge writes nothing until its batch ends, so one that cannot finish is not started.
   - A judge does not load unless both systems have all their registered answers.
   - Clone, pip, download and every step run in their own process group: SIGTERM, then SIGKILL after 30 s. Files already written stay, and `session_progress.json` is rewritten after every step.
-  - `estimated_charged_gpu_hours = 2 × (wall_hours + 10/60)`: 3.33 at minute 90, 3.5 at the emergency exit. `actual_charged_gpu_hours` = quota used after − before, from the collaborator's quota display.
+  - `estimated_charged_gpu_hours = 2 × (wall_hours + 10/60)`: 3.33 at minute 90, 3.5 at the emergency exit. `actual_charged_gpu_hours` = quota used after − before, from Kaggle's quota display.
   - **What the guard cannot promise:** wall-clock limits do not guarantee the figure Kaggle charges. Start-up or saving could take longer than the reserve, and Kaggle's accounting is its own. The quota readings before and after the run are the measurement.
   - **Failure handling:** if the pilot stops early, it is reported **incomplete** and the finished files are kept. The limit is not raised, no gate is declared passed, and there is no automatic resume. The report lists what a rerun would have to produce; at most one rerun, with its own approval and quota.
   - Tested with simulated time-outs, hangs and crashes ([tests/test_budget_guard.py](../../tests/test_budget_guard.py), [tests/pilot_smoke.py](../../tests/pilot_smoke.py)).
@@ -174,7 +174,7 @@ Stopping conditions in Stage 1:
 - **Judge drift:**
   - **Threshold:** drift is too large if the mean |Δ| over the 100 drift turns is above 0.02 on the normalized macro, or above 0.05 on any single dimension, against the Phase 2B scores for the same answers.
   - **If it is too large:** ORACLE must be re-judged by both judges in the same session conditions (about 2.2 GPU-h) before any B-vs-ORACLE comparison is reported. This is a required step, not an option. Its cost is held back from the budget before BA is launched, and no error-propagation result is claimed without it.
-- **Budget ceiling:** 27 of the collaborator's ~30 GPU-h. A session whose upper estimate would cross it is not launched, and the remaining work is reported as pending.
+- **Budget ceiling:** 27 of the account's ~30 weekly GPU-h. A session whose upper estimate would cross it is not launched, and the remaining work is reported as pending.
 - **Nothing beyond this plan:** no dev or test access, and no condition outside this plan, without a written amendment.
 
 ## 5. Analyses and decision rules (registered now, before any 2C output exists)
@@ -225,7 +225,7 @@ BA against B is a **non-inferiority** test. A non-significant decrease is not ev
 
 Known risk: the official GPT-4o judge compares every answer with a reference answer, and every reference answers the question. So abstention may be penalised on correctness and completeness even when it is the honest response. BA is therefore a hypothesis test, not an expected gain.
 
-## 6. Compute budget (collaborator account, Kaggle T4 ×2)
+## 6. Compute budget (one Kaggle account, T4 ×2)
 
 **Measured bases** (Phase 2B, folds 1–4, 1,669 turns, gold evidence):
 
@@ -251,7 +251,7 @@ Known risk: the official GPT-4o judge compares every answer with a reference ans
 | **Planned total** | **11.5–16.8 / 13.6–20.4 / 10.4–15.2** |
 | Charged equivalent of the planned total (≈ 2×) | 21–41, more than the ~30 charged hours available |
 | Required if drift exceeds the threshold: ORACLE re-judge by J1 and J2 (held back before BA is launched) | about 2.2 |
-| Conditional: C2 | about 4–6 (only if the reserve is unused; otherwise on the research lead's account after the quota reset) |
+| Conditional: C2 | about 4–6 (only if the reserve is unused; otherwise after the next weekly quota refresh) |
 
 **Priority order** (set by the research lead on 22 Dec; drop from the bottom if compute runs short):
 1. Pilot.
@@ -263,7 +263,7 @@ Known risk: the official GPT-4o judge compares every answer with a reference ans
 
 The drift-triggered ORACLE re-judge is not on this list. If the drift check fails, it is required for any error-propagation claim, and its cost is held back before item 5 is launched.
 
-Stage 1 needs separate approval. It is not covered by the pilot approval. **These estimates were written in wall-clock hours;** in charged hours (≈ 2×) the planned total exceeds the collaborator's quota, so Stage 1 must be re-budgeted in charged hours, with a guard per session, before it is proposed. `p2c_build.py` refuses to build Stage 1 notebooks until then.
+Stage 1 needs separate approval. It is not covered by the pilot approval. **These estimates were written in wall-clock hours;** in charged hours (≈ 2×) the planned total exceeds one week's quota, so Stage 1 must be re-budgeted in charged hours, with a guard per session, before it is proposed. `p2c_build.py` refuses to build Stage 1 notebooks until then.
 
 B alone, measured against the existing ORACLE, already answers the central 2c question: how much generation quality is lost to retrieval, and where.
 
@@ -275,35 +275,34 @@ B alone, measured against the existing ORACLE, already answers the central 2c qu
 | Research lead's review of the 2B selection | Pilot and Stage 1 | Accepted, 23 Dec |
 | ORACLE scores (G* gold-evidence answers, J1 and J2, folds 1–4) | Analysis and drift check | Done (three J2 completeness scores missing, one per finalist) |
 | P1 frozen; J1/J2 validated with pinned revisions | All stages | Done (design-set judging, committed) |
-| 2B method ablations (P0, CITE, REWRITE) | C2 only (conditional) | Not started; may wait for the research lead's weekly quota |
+| 2B method ablations (P0, CITE, REWRITE) | C2 only (conditional) | Not started; needs its own approval and GPU budget |
 
 Everything the pilot needs from Phase 2B is done.
 
 ## 8. Data separation
 
-- **Collaborator notebooks** download `benchmark_train.json`, `qrels_train.txt` and `documents.jsonl` only.
+- **The Phase 2C notebooks** download `benchmark_train.json`, `qrels_train.txt` and `documents.jsonl` only.
 - **Use of train labels:**
   - gold ids enter only the strata file and the analysis;
   - every prompt passes the document-id firewall;
   - no prompt contains the current turn's reference answer or `subquestion_reasoning` (checked for all 2,113 turns in `tests/test_p2c.py`).
-- **Dev** stays closed. The single frozen dev evaluation (protocol section 7) needs separate approval and runs on the research lead's account. The dev System E runs exist only there.
-- **Test** needs the frozen System E checkpoint, which stays on the research lead's account. Test-time 2c runs in the January window, using the same scripts and the official schema once published.
+- **Dev** stays closed. The single frozen dev evaluation (protocol section 7) needs separate approval. The dev System E runs are not in the repository.
+- **Test** needs the frozen System E checkpoint, which is not in the repository. Test-time 2c runs in the January window, using the same scripts and the official schema once published.
   - Known gap: `load_turns` keeps only turns that have gold ids, which test turns will not have. It needs a one-line change then, when the test format is known.
 
 ## 9. Governance
 
-- **The collaborator** runs the notebooks on their own Kaggle account, logged in themselves.
-  - Collaborator account: `asifxzaman`, a friend of the research lead, not the research lead's own account (confirmed by the research lead, 22 Dec 2026). The research lead reports the collaborator's consent to contribute GPU time.
-  - Still to come from the collaborator in writing, before the pilot: GPU access on their account, sufficient remaining quota, agreement to run the pilot, and agreement to share outputs and logs. Consent to be named in the acknowledgements is asked for separately.
-  - A token for this account was pasted into the research lead's conversation. It is not used; the collaborator is asked to revoke it. The research lead's own Kaggle commands run with an empty config directory, so the command-line tool cannot fall back to any other account's key.
-  - No password, API token, Kaggle key or Hugging Face token is requested, stored or needed: code, data and models are public.
-  - If they use the Kaggle command-line tool, their token stays on their own machine.
-- **Results come back by one of two routes:**
-  - the collaborator shares the notebooks with the research lead's Kaggle account as viewer;
-  - or they download the notebook output and send it.
-- **Every returned session** is checked against its `session_meta.json` (commit, return codes, wall and estimated charged hours) before use, together with the collaborator's quota readings from just before and just after the run.
-- **GPU-hours** used on the collaborator's account are logged separately in the Phase 2C report.
-- **Credit:** the paper's acknowledgements credit the collaborator's compute, with their consent.
+- **Execution account.** New runs use the authorized Kaggle account, `asifxzaman`. Phases 1A to 2B ran on `asifzaman2743`, and their records keep that name.
+- **Correction (23 Dec 2026).** Earlier versions of this plan described the Phase 2C execution account as a collaborator's. That description is withdrawn. No Phase 2C run took place under it, and no collaborator compute is credited.
+- **Account check.** `scripts/p2c_fetch.py` and `scripts/p2c_launch.py` verify the signed-in account before every Kaggle call and stop on any other. The repository and the notebooks contain no credentials.
+- **Launch conditions.** `scripts/p2c_launch.py` refuses unless all of these hold:
+  - Kaggle's account-policy requirements are recorded as resolved (`POLICY_CLEARED`);
+  - the date is 26 Dec 2026 00:00 UTC or later;
+  - the notebook is the approved one, and the pilot has not been run before;
+  - at least 3.5 GPU-hours remain, and the weekly refresh is more than 2 hours away;
+  - no other session of the account is running, because its charge could not be separated;
+  - the approval is stated.
+- **After the run:** the returned session is checked against its `session_meta.json` (commit, return codes, wall and estimated charged hours). Quota is read just before and just after the run and logged in `results/phase2c/quota_log.jsonl`.
 
 ## 10. Reproducing a stage
 
@@ -319,14 +318,15 @@ python scripts/p2c_build.py pilot --owner <kaggle-username> --git <commit> --gen
 # the built pilot, end to end with stand-in models (CPU, about two minutes)
 python tests/test_budget_guard.py && python tests/pilot_smoke.py /tmp/pilot_smoke
 
-# after the pilot has come back
-python scripts/p2c_fetch.py RETURNED        # shared notebook: download, compare with the approved one, report
-python scripts/p2c_pilot_report.py --out_dir RETURNED/out --commit <commit> --out report.json   # if files were sent instead
+# launch: checks only; add --go "who approved, when" to start
+python scripts/p2c_launch.py
+
+# after the pilot has finished
+python scripts/p2c_fetch.py RETURNED        # download, compare with the approved notebook, report
+python scripts/p2c_pilot_report.py --out_dir RETURNED/out --commit <commit> --out report.json   # if the files were downloaded by hand
 
 # Stage 1 (locked in the builder until it is approved)
 python scripts/p2c_build.py gen   --owner <kaggle-username> --git <commit> --generator granite42_8b
 python scripts/p2c_build.py eval  --owner <kaggle-username> --git <commit> --generator granite42_8b
 python scripts/p2c_build.py j1    --owner <kaggle-username> --git <commit> --generator granite42_8b
 ```
-
-How the collaborator runs a notebook is described in [COLLABORATOR_RUNBOOK.md](COLLABORATOR_RUNBOOK.md).
