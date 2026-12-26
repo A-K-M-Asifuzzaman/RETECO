@@ -1,0 +1,37 @@
+{
+ "name": "PL_granite42_8b_BA",
+ "model": "ibm-granite/granite-4.2-8b",
+ "revision": "a7042144125ce5ae64f89610e8289647fc000b9a",
+ "tp": 2,
+ "variant": "P2",
+ "method": "plain",
+ "evidence": "results/phase2c/evidence/train_oof_top5.json",
+ "folds": [
+  0
+ ],
+ "passage_tokens": 24000,
+ "max_tokens": 400,
+ "turns": "results/phase2c/pilot_generate.json",
+ "model_revision": "a7042144125ce5ae64f89610e8289647fc000b9a",
+ "vllm": "0.35.0",
+ "split": "train",
+ "n_turns": 120,
+ "max_model_len": 32768,
+ "load_s": 247.9,
+ "gen_s": 745.2,
+ "evidence_capped": 0,
+ "refit_to_context": 0,
+ "prompt_tokens_max": 19115,
+ "prompt_tokens_mean": 2671.4,
+ "out_tokens_mean": 172.2,
+ "hit_max_tokens": 0,
+ "empty": 0,
+ "written": 120,
+ "system_prompt": "You are a knowledgeable assistant in an ongoing conversation with a user.",
+ "instruction": "Answer the user's current question using only the information in the passages. Interpret the question in the context of the conversation: resolve references such as 'it' or 'that' to what was discussed. Reply directly and conversationally in about 3 to 5 sentences. Do not refer to the passages by number, and do not add facts that the passages do not support. If the passages do not contain the information needed to answer, do not guess: say plainly that you do not have enough information to answer. If they cover only part of the question, answer that part and say what is missing.",
+ "decoding": {
+  "temperature": 0.0,
+  "max_tokens": 400,
+  "enable_thinking": false
+ }
+}

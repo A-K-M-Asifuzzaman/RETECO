@@ -1,6 +1,6 @@
 # Phase 2C execution plan: Sub-track 2c, full conversational RAG
 
-**Status (23 Dec 2026):** the research lead accepted Granite-4.2-8B as the Phase 2B winner and authorized building the pilot. The research lead approved the launch on 23 Dec: notebook commit `a88869b`, running code commit `39601fd`. It has **not** been run yet. The launch conditions are in section 9. Stage 1 is not authorized. All numbers marked *estimate* are projections from measured Phase 2B runs, not results.
+**Status (26 Dec 2026):** the research lead accepted Granite-4.2-8B as the Phase 2B winner and authorized building the pilot. The research lead approved the launch on 23 Dec: notebook commit `a88869b`, running code commit `39601fd`. It ran once on 26 Dec: complete, 1.30 charged GPU-hours, CONDITIONAL PASS with gate G4 open ([report](PILOT_REPORT.md)). Stage 1 is not authorized. All numbers marked *estimate* are projections from measured Phase 2B runs, not results.
 
 **Scope:** train data only.
 - The pilot uses fold 0.
