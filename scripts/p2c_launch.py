@@ -12,7 +12,9 @@ from p2c_fetch import ACCOUNT, ROOT, NB, kaggle  # noqa: E402
 APPROVED = "1ff4bd2f57743346683c633d46d2e72c9e358571f64a8691576c02f2c8daa28f"  # notebook at commit a88869b
 NEED_H, NEED_BEFORE_REFRESH_H = 3.5, 2
 NOT_BEFORE = dt.datetime(2026, 12, 26)  # UTC; earliest approved start
-POLICY_CLEARED = False  # set to True, in a commit, once Kaggle's account-policy requirements are resolved
+# Kaggle's own rule, not ours: one active account per person (Terms of Use, effective 22 June 2025, kaggle.com/terms).
+# Set to True, in a commit, on the account holder's dated confirmation of having exactly one. No letter from Kaggle is needed.
+POLICY_CLEARED = False
 LOG = f"{ROOT}/results/phase2c/quota_log.jsonl"
 
 
@@ -23,7 +25,7 @@ def problems(sha, gpu, status, owner_ok, now):
     if sha != APPROVED: out.append("the notebook is not the approved one")
     if not owner_ok: out.append("kernel-metadata.json does not name the allowed account")
     if now < NOT_BEFORE: out.append(f"no launch before {NOT_BEFORE} UTC")
-    if not POLICY_CLEARED: out.append("Kaggle's account-policy requirements are not recorded as resolved")
+    if not POLICY_CLEARED: out.append("Kaggle's account-policy rule (one active account per person) is not recorded as met")
     if left < NEED_H: out.append(f"{left} GPU-hours left, {NEED_H} needed; next refresh {gpu['refreshAt']} UTC")
     if wait < NEED_BEFORE_REFRESH_H: out.append(f"the quota refreshes in {wait:.1f} h; the charge could not be measured")
     for k, v in status.items():

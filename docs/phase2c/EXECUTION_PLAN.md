@@ -220,6 +220,7 @@ BA against B is a **non-inferiority** test. A non-significant decrease is not ev
   2. J2 macro, the independent judge: lower bound > −0.02;
   3. J1 completeness and J1 correctness, each: lower bound > −0.05. The macro averages five dimensions and would dilute a loss concentrated in the two that abstention can hurt;
   4. superiority on hallucination: the unsupported-sentence rate against gold passages, in the no-gold stratum, is lower for BA, with one-sided sign-flip p < 0.05.
+- **Amendment 1 (26 Dec 2026, before any 2C output).** Condition 4 above stands as registered. It is also computed with abstention sentences not counted as claims, for every system alike. If the two verdicts disagree, the result is reported as protocol-sensitive and B is kept. See [AMENDMENT_1_ABSTENTION.md](AMENDMENT_1_ABSTENTION.md).
 - **Inconclusive results:** if a bound cannot exclude the margin because the interval is wide, the result is reported as inconclusive and B is kept. Nothing is re-run to narrow it.
 - **The family** for Holm correction is the hallucination test (4), plus the C2 comparison if C2 runs. The non-inferiority conditions are joint requirements, so all must hold; they are not separate claims.
 - **C2**, if run, replaces the current system only by the same rule Phase 2B used for adopting that method.
@@ -298,7 +299,7 @@ Everything the pilot needs from Phase 2B is done.
 - **Correction (23 Dec 2026).** Earlier versions of this plan described the Phase 2C execution account as a collaborator's. That description is withdrawn. No Phase 2C run took place under it, and no collaborator compute is credited.
 - **Account check.** `scripts/p2c_fetch.py` and `scripts/p2c_launch.py` verify the signed-in account before every Kaggle call and stop on any other. The repository and the notebooks contain no credentials.
 - **Launch conditions.** `scripts/p2c_launch.py` refuses unless all of these hold:
-  - Kaggle's account-policy requirements are recorded as resolved (`POLICY_CLEARED`);
+  - Kaggle's account rule is recorded as met (`POLICY_CLEARED`). The [Terms of Use](https://www.kaggle.com/terms) (effective 22 June 2025) allow one active account per person. The account holder's dated confirmation of having exactly one is enough; no letter from Kaggle is needed;
   - the date is 26 Dec 2026 00:00 UTC or later;
   - the notebook is the approved one, and the pilot has not been run before;
   - at least 3.5 GPU-hours remain, and the weekly refresh is more than 2 hours away;

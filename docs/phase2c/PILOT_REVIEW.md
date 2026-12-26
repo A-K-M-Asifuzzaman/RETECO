@@ -41,6 +41,7 @@
 **D. Read, B and BA side by side, negative results included** (descriptive, no decision on BA)
 - [ ] Unsupported and contradicted sentences, against the top 5 and against the gold passages; judge faithfulness.
 - [ ] The same on the no-gold turns, next to the abstention rate.
+- [ ] The abstention-aware measures of [Amendment 1](AMENDMENT_1_ABSTENTION.md) next to the original ones; the listed abstention and mixed sentences read by the research lead.
 - [ ] Correctness and completeness per judge, with answer length.
 - [ ] Agreement between J1 and J2, and the largest disagreements read by hand.
 - [ ] Runtime per step, peak GPU memory, estimated and measured charge.
@@ -63,11 +64,12 @@
 > | Measure, B / BA / difference [95% CI] | All turns | No-gold turns |
 > |---|---|---|
 > | Unsupported sentences, against gold | | |
+> | Unsupported claims, against gold (Amendment 1); answers without a claim | | |
 > | Unsupported sentences, against top 5 | | |
 > | Faithfulness J1, J2 | | |
 > | Correctness J1, J2 | | |
 > | Completeness J1, J2 | | |
-> | Abstention rate | | |
+> | Abstention rate; answer coverage; claims per answer | | |
 > | Answer length, words | | |
 >
 > **Compute:** wall [ ] h; charged [ ] GPU-h by quota readings (estimate [ ], limit 3.5); charged per wall hour [ ]; peak memory [ ] MiB.

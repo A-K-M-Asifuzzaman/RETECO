@@ -38,17 +38,13 @@ Wall-clock hours on T4 ×2, for Granite. Judge speed is the slower one measured 
 
 ## 4. Analysis
 
-`scripts/p2c_stage1_analyze.py` implements section 5 of the plan. It accepts outputs from any number of sessions, and B alone is enough for a report. It refuses incomplete or mismatched outputs. It was written before any 2C output existed and tested on made-up outputs only (`tests/test_p2c_stage1_analyze.py`). It adds nothing to the BA rule except the stricter handling of missing scores in decision 3.
+`scripts/p2c_stage1_analyze.py` implements section 5 of the plan. It accepts outputs from any number of sessions, and B alone is enough for a report. It refuses incomplete or mismatched outputs. It was written before any 2C output existed and tested on made-up outputs only (`tests/test_p2c_stage1_analyze.py`). It applies the BA rule as registered and as amended (decision 4). Its only other addition is the stricter handling of missing scores in decision 3.
 
 ## 5. Decisions for the research lead, before any folds 1–4 output
 
 1. **Session split.** Approve the five sessions above, or keep three.
 2. **BA and B are judged in different sessions after the split.** Each has its own drift check, but the plan says only what drift means for ORACLE. *Proposal:* if the drift check of `ba-judge` exceeds the registered limits, B is judged again in the same session conditions (2.4–3.9 hours) before the BA rule is applied; without that, B is kept.
 3. **Invalid judge scores.** The plan does not say how to treat them. The script never fills them in. BA passes only if it would also pass with every missing pair set to the worst value for BA.
-4. **The hallucination measure penalizes honest abstention.** The registered rule needs fewer unsupported sentences for BA on the no-gold turns. The sentence check has no notion of abstention, so "I do not have enough information to answer" can count as an unsupported claim.
-   - Evidence from the Phase 2B fold-0 outputs, found with a loose word search: 250 answers contained an abstention-like sentence. At least 21 of those 282 sentences were counted as unsupported and at least 107 as supported; the rest cannot be told apart. The only answer made up entirely of abstention scored 100% unsupported.
-   - So BA could fail this condition by doing what it was asked to do.
-   - *Proposal:* a dated amendment, registered before the pilot runs, that does not count abstention sentences as claims. The phrase list is the one fixed at gate G4, and the original count is still reported.
-   - This makes the condition easier for BA. The three non-inferiority conditions still guard against abstaining too often. Without an amendment the registered count decides, and the script reports the other one as descriptive.
+4. **Abstention and the hallucination measure.** Settled on 26 Dec by [Amendment 1](AMENDMENT_1_ABSTENTION.md), before any 2C output. An earlier version of this proposal said that the correction makes the condition easier for BA. That was wrong: many abstention sentences had been counted as supported, so it can also make it harder.
 5. **One registered breakdown cannot be computed.** "Number of non-gold passages at a fixed gold count" never varies, because every turn has exactly five passages. The script reports the breakdown by the number of gold passages instead.
 6. **Budget.** Set the Stage 1 ceiling once the pilot's charge is known.
