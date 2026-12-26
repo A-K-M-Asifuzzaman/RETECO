@@ -1,0 +1,55 @@
+{
+ "code_commit": "29643c4351c60b893858d4a2814c8030a2a67028",
+ "steps": [
+  [
+   "scripts/p2b_judge.py",
+   "--data",
+   "{DATA}",
+   "--out",
+   "{OUT}/J1",
+   "--judge",
+   "Qwen/Qwen3.5-35B-A3B-GPTQ-Int4",
+   "--tp",
+   "2",
+   "--engine",
+   "{\"enforce_eager\": true, \"max_num_batched_tokens\": 4096, \"max_num_seqs\": 32}",
+   "--systems",
+   "S_qwen35_9b_P1=gen/S_qwen35_9b_P1/answers.jsonl",
+   "S_granite42_8b_P1=gen/S_granite42_8b_P1/answers.jsonl",
+   "S_qwen35_4b_P1=gen/S_qwen35_4b_P1/answers.jsonl"
+  ],
+  [
+   "scripts/p2b_judge.py",
+   "--data",
+   "{DATA}",
+   "--out",
+   "{OUT}/J2",
+   "--judge",
+   "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+   "--tp",
+   "2",
+   "--systems",
+   "S_qwen35_9b_P1=gen/S_qwen35_9b_P1/answers.jsonl",
+   "S_granite42_8b_P1=gen/S_granite42_8b_P1/answers.jsonl",
+   "S_qwen35_4b_P1=gen/S_qwen35_4b_P1/answers.jsonl"
+  ]
+ ],
+ "step_results": [
+  {
+   "rc": 0,
+   "wall_s": 14206
+  },
+  {
+   "rc": 0,
+   "wall_s": 8992
+  }
+ ],
+ "returncode": 0,
+ "run_wall_s": 23198,
+ "total_wall_s": 23524,
+ "gpu_hours": 6.534,
+ "peak_gpu_mem_mib": [
+  13439,
+  13439
+ ]
+}

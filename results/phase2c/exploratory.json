@@ -1,0 +1,750 @@
+{
+ "note": "exploratory, fold 0, uncorrected 95% intervals; no-gold turns are over-represented by design",
+ "oracle": "ibm-granite/granite-4.2-8b @ a7042144125ce5ae64f89610e8289647fc000b9a, gold passages, prompt P1",
+ "error_propagation": {
+  "B - ORACLE | unsupported_vs_gold | overall": {
+   "n": 120,
+   "system": 0.5333,
+   "oracle": 0.3121,
+   "difference": 0.2213,
+   "ci95": [
+    0.1713,
+    0.2764
+   ]
+  },
+  "B - ORACLE | unsupported_vs_gold | all": {
+   "n": 53,
+   "system": 0.4469,
+   "oracle": 0.3025,
+   "difference": 0.1443,
+   "ci95": [
+    0.0622,
+    0.219
+   ]
+  },
+  "B - ORACLE | unsupported_vs_gold | partial": {
+   "n": 22,
+   "system": 0.3242,
+   "oracle": 0.1614,
+   "difference": 0.1629,
+   "ci95": [
+    0.0133,
+    0.3107
+   ]
+  },
+  "B - ORACLE | unsupported_vs_gold | none": {
+   "n": 45,
+   "system": 0.7374,
+   "oracle": 0.397,
+   "difference": 0.3404,
+   "ci95": [
+    0.2374,
+    0.4439
+   ]
+  },
+  "B - ORACLE | contradicted_vs_gold | overall": {
+   "n": 120,
+   "system": 0.045,
+   "oracle": 0.0325,
+   "difference": 0.0125,
+   "ci95": [
+    -0.0097,
+    0.0345
+   ]
+  },
+  "B - ORACLE | contradicted_vs_gold | all": {
+   "n": 53,
+   "system": 0.0179,
+   "oracle": 0.0358,
+   "difference": -0.0179,
+   "ci95": [
+    -0.0417,
+    0.001
+   ]
+  },
+  "B - ORACLE | contradicted_vs_gold | partial": {
+   "n": 22,
+   "system": 0.0417,
+   "oracle": 0.0,
+   "difference": 0.0417,
+   "ci95": [
+    0.0,
+    0.0917
+   ]
+  },
+  "B - ORACLE | contradicted_vs_gold | none": {
+   "n": 45,
+   "system": 0.0785,
+   "oracle": 0.0444,
+   "difference": 0.0341,
+   "ci95": [
+    -0.0095,
+    0.0876
+   ]
+  },
+  "B - ORACLE | bertscore | overall": {
+   "n": 120,
+   "system": 0.2583,
+   "oracle": 0.3048,
+   "difference": -0.0465,
+   "ci95": [
+    -0.068,
+    -0.0248
+   ]
+  },
+  "B - ORACLE | bertscore | all": {
+   "n": 53,
+   "system": 0.2831,
+   "oracle": 0.3116,
+   "difference": -0.0285,
+   "ci95": [
+    -0.0501,
+    -0.0033
+   ]
+  },
+  "B - ORACLE | bertscore | partial": {
+   "n": 22,
+   "system": 0.2829,
+   "oracle": 0.26,
+   "difference": 0.0229,
+   "ci95": [
+    -0.0266,
+    0.0749
+   ]
+  },
+  "B - ORACLE | bertscore | none": {
+   "n": 45,
+   "system": 0.217,
+   "oracle": 0.3187,
+   "difference": -0.1017,
+   "ci95": [
+    -0.1436,
+    -0.0614
+   ]
+  },
+  "B - ORACLE | rougeL | overall": {
+   "n": 120,
+   "system": 0.2321,
+   "oracle": 0.2582,
+   "difference": -0.0261,
+   "ci95": [
+    -0.0399,
+    -0.0144
+   ]
+  },
+  "B - ORACLE | rougeL | all": {
+   "n": 53,
+   "system": 0.2502,
+   "oracle": 0.2625,
+   "difference": -0.0124,
+   "ci95": [
+    -0.0268,
+    0.0028
+   ]
+  },
+  "B - ORACLE | rougeL | partial": {
+   "n": 22,
+   "system": 0.2306,
+   "oracle": 0.2355,
+   "difference": -0.0049,
+   "ci95": [
+    -0.031,
+    0.0204
+   ]
+  },
+  "B - ORACLE | rougeL | none": {
+   "n": 45,
+   "system": 0.2116,
+   "oracle": 0.2643,
+   "difference": -0.0527,
+   "ci95": [
+    -0.078,
+    -0.0319
+   ]
+  },
+  "B - ORACLE | meteor | overall": {
+   "n": 120,
+   "system": 0.2953,
+   "oracle": 0.3272,
+   "difference": -0.0319,
+   "ci95": [
+    -0.0479,
+    -0.0164
+   ]
+  },
+  "B - ORACLE | meteor | all": {
+   "n": 53,
+   "system": 0.3041,
+   "oracle": 0.3267,
+   "difference": -0.0226,
+   "ci95": [
+    -0.0419,
+    -0.0015
+   ]
+  },
+  "B - ORACLE | meteor | partial": {
+   "n": 22,
+   "system": 0.2951,
+   "oracle": 0.2997,
+   "difference": -0.0046,
+   "ci95": [
+    -0.0343,
+    0.0203
+   ]
+  },
+  "B - ORACLE | meteor | none": {
+   "n": 45,
+   "system": 0.285,
+   "oracle": 0.3412,
+   "difference": -0.0562,
+   "ci95": [
+    -0.0876,
+    -0.0286
+   ]
+  },
+  "B - ORACLE | words | overall": {
+   "n": 120,
+   "system": 124.2,
+   "oracle": 118.4083,
+   "difference": 5.7917,
+   "ci95": [
+    0.1681,
+    11.9118
+   ]
+  },
+  "B - ORACLE | words | all": {
+   "n": 53,
+   "system": 119.3396,
+   "oracle": 117.4151,
+   "difference": 1.9245,
+   "ci95": [
+    -4.7456,
+    8.366
+   ]
+  },
+  "B - ORACLE | words | partial": {
+   "n": 22,
+   "system": 119.6818,
+   "oracle": 129.6364,
+   "difference": -9.9545,
+   "ci95": [
+    -22.7384,
+    1.0417
+   ]
+  },
+  "B - ORACLE | words | none": {
+   "n": 45,
+   "system": 132.1333,
+   "oracle": 114.0889,
+   "difference": 18.0444,
+   "ci95": [
+    7.8399,
+    29.1825
+   ]
+  },
+  "BA - ORACLE | unsupported_vs_gold | overall": {
+   "n": 120,
+   "system": 0.4667,
+   "oracle": 0.3121,
+   "difference": 0.1546,
+   "ci95": [
+    0.1012,
+    0.2117
+   ]
+  },
+  "BA - ORACLE | unsupported_vs_gold | all": {
+   "n": 53,
+   "system": 0.4311,
+   "oracle": 0.3025,
+   "difference": 0.1286,
+   "ci95": [
+    0.0638,
+    0.1933
+   ]
+  },
+  "BA - ORACLE | unsupported_vs_gold | partial": {
+   "n": 22,
+   "system": 0.2091,
+   "oracle": 0.1614,
+   "difference": 0.0477,
+   "ci95": [
+    -0.0564,
+    0.1632
+   ]
+  },
+  "BA - ORACLE | unsupported_vs_gold | none": {
+   "n": 45,
+   "system": 0.6345,
+   "oracle": 0.397,
+   "difference": 0.2375,
+   "ci95": [
+    0.1433,
+    0.3423
+   ]
+  },
+  "BA - ORACLE | contradicted_vs_gold | overall": {
+   "n": 120,
+   "system": 0.0458,
+   "oracle": 0.0325,
+   "difference": 0.0133,
+   "ci95": [
+    -0.0094,
+    0.0364
+   ]
+  },
+  "BA - ORACLE | contradicted_vs_gold | all": {
+   "n": 53,
+   "system": 0.0132,
+   "oracle": 0.0358,
+   "difference": -0.0226,
+   "ci95": [
+    -0.0489,
+    0.0
+   ]
+  },
+  "BA - ORACLE | contradicted_vs_gold | partial": {
+   "n": 22,
+   "system": 0.0379,
+   "oracle": 0.0,
+   "difference": 0.0379,
+   "ci95": [
+    0.0,
+    0.0833
+   ]
+  },
+  "BA - ORACLE | contradicted_vs_gold | none": {
+   "n": 45,
+   "system": 0.088,
+   "oracle": 0.0444,
+   "difference": 0.0435,
+   "ci95": [
+    0.0004,
+    0.0899
+   ]
+  },
+  "BA - ORACLE | bertscore | overall": {
+   "n": 120,
+   "system": 0.226,
+   "oracle": 0.3048,
+   "difference": -0.0788,
+   "ci95": [
+    -0.0984,
+    -0.0591
+   ]
+  },
+  "BA - ORACLE | bertscore | all": {
+   "n": 53,
+   "system": 0.2505,
+   "oracle": 0.3116,
+   "difference": -0.061,
+   "ci95": [
+    -0.0815,
+    -0.0384
+   ]
+  },
+  "BA - ORACLE | bertscore | partial": {
+   "n": 22,
+   "system": 0.2322,
+   "oracle": 0.26,
+   "difference": -0.0277,
+   "ci95": [
+    -0.0708,
+    0.0142
+   ]
+  },
+  "BA - ORACLE | bertscore | none": {
+   "n": 45,
+   "system": 0.1941,
+   "oracle": 0.3187,
+   "difference": -0.1246,
+   "ci95": [
+    -0.166,
+    -0.0852
+   ]
+  },
+  "BA - ORACLE | rougeL | overall": {
+   "n": 120,
+   "system": 0.2145,
+   "oracle": 0.2582,
+   "difference": -0.0437,
+   "ci95": [
+    -0.0558,
+    -0.0324
+   ]
+  },
+  "BA - ORACLE | rougeL | all": {
+   "n": 53,
+   "system": 0.2277,
+   "oracle": 0.2625,
+   "difference": -0.0348,
+   "ci95": [
+    -0.049,
+    -0.019
+   ]
+  },
+  "BA - ORACLE | rougeL | partial": {
+   "n": 22,
+   "system": 0.2106,
+   "oracle": 0.2355,
+   "difference": -0.025,
+   "ci95": [
+    -0.053,
+    0.0036
+   ]
+  },
+  "BA - ORACLE | rougeL | none": {
+   "n": 45,
+   "system": 0.2009,
+   "oracle": 0.2643,
+   "difference": -0.0634,
+   "ci95": [
+    -0.0893,
+    -0.042
+   ]
+  },
+  "BA - ORACLE | meteor | overall": {
+   "n": 120,
+   "system": 0.2789,
+   "oracle": 0.3272,
+   "difference": -0.0483,
+   "ci95": [
+    -0.0642,
+    -0.0335
+   ]
+  },
+  "BA - ORACLE | meteor | all": {
+   "n": 53,
+   "system": 0.2946,
+   "oracle": 0.3267,
+   "difference": -0.0321,
+   "ci95": [
+    -0.051,
+    -0.0106
+   ]
+  },
+  "BA - ORACLE | meteor | partial": {
+   "n": 22,
+   "system": 0.2615,
+   "oracle": 0.2997,
+   "difference": -0.0382,
+   "ci95": [
+    -0.0586,
+    -0.0156
+   ]
+  },
+  "BA - ORACLE | meteor | none": {
+   "n": 45,
+   "system": 0.269,
+   "oracle": 0.3412,
+   "difference": -0.0722,
+   "ci95": [
+    -0.103,
+    -0.0463
+   ]
+  },
+  "BA - ORACLE | words | overall": {
+   "n": 120,
+   "system": 133.925,
+   "oracle": 118.4083,
+   "difference": 15.5167,
+   "ci95": [
+    8.1319,
+    23.1539
+   ]
+  },
+  "BA - ORACLE | words | all": {
+   "n": 53,
+   "system": 134.5283,
+   "oracle": 117.4151,
+   "difference": 17.1132,
+   "ci95": [
+    4.9414,
+    28.8435
+   ]
+  },
+  "BA - ORACLE | words | partial": {
+   "n": 22,
+   "system": 139.1818,
+   "oracle": 129.6364,
+   "difference": 9.5455,
+   "ci95": [
+    -9.5,
+    26.2415
+   ]
+  },
+  "BA - ORACLE | words | none": {
+   "n": 45,
+   "system": 130.6444,
+   "oracle": 114.0889,
+   "difference": 16.5556,
+   "ci95": [
+    5.8934,
+    26.9578
+   ]
+  }
+ },
+ "j1_40_turns": {
+  "B - ORACLE | macro": {
+   "n": 40,
+   "system": 0.9037,
+   "oracle": 0.9313,
+   "difference": -0.0275,
+   "ci95": [
+    -0.0845,
+    0.0276
+   ]
+  },
+  "B - ORACLE | correctness": {
+   "n": 40,
+   "system": 0.9125,
+   "oracle": 0.9688,
+   "difference": -0.0563,
+   "ci95": [
+    -0.1159,
+    0.0
+   ]
+  },
+  "B - ORACLE | completeness": {
+   "n": 40,
+   "system": 0.825,
+   "oracle": 0.8875,
+   "difference": -0.0625,
+   "ci95": [
+    -0.1667,
+    0.0473
+   ]
+  },
+  "B - ORACLE | relevance": {
+   "n": 40,
+   "system": 0.95,
+   "oracle": 0.9125,
+   "difference": 0.0375,
+   "ci95": [
+    -0.0405,
+    0.1341
+   ]
+  },
+  "B - ORACLE | coherence": {
+   "n": 40,
+   "system": 0.9625,
+   "oracle": 0.9625,
+   "difference": 0.0,
+   "ci95": [
+    -0.0476,
+    0.0541
+   ]
+  },
+  "B - ORACLE | faithfulness": {
+   "n": 40,
+   "system": 0.8688,
+   "oracle": 0.925,
+   "difference": -0.0563,
+   "ci95": [
+    -0.1346,
+    0.0192
+   ]
+  },
+  "BA - ORACLE | macro": {
+   "n": 40,
+   "system": 0.8225,
+   "oracle": 0.9313,
+   "difference": -0.1087,
+   "ci95": [
+    -0.1802,
+    -0.0375
+   ]
+  },
+  "BA - ORACLE | correctness": {
+   "n": 40,
+   "system": 0.875,
+   "oracle": 0.9688,
+   "difference": -0.0938,
+   "ci95": [
+    -0.1645,
+    -0.0208
+   ]
+  },
+  "BA - ORACLE | completeness": {
+   "n": 40,
+   "system": 0.7125,
+   "oracle": 0.8875,
+   "difference": -0.175,
+   "ci95": [
+    -0.2949,
+    -0.0465
+   ]
+  },
+  "BA - ORACLE | relevance": {
+   "n": 40,
+   "system": 0.775,
+   "oracle": 0.9125,
+   "difference": -0.1375,
+   "ci95": [
+    -0.2564,
+    -0.0125
+   ]
+  },
+  "BA - ORACLE | coherence": {
+   "n": 40,
+   "system": 0.875,
+   "oracle": 0.9625,
+   "difference": -0.0875,
+   "ci95": [
+    -0.1625,
+    -0.0135
+   ]
+  },
+  "BA - ORACLE | faithfulness": {
+   "n": 40,
+   "system": 0.875,
+   "oracle": 0.925,
+   "difference": -0.05,
+   "ci95": [
+    -0.1216,
+    0.027
+   ]
+  }
+ },
+ "retrieval_top5_folds_1_4": {
+  "overall_turn_mean": {
+   "turns": 1669,
+   "all": 0.4883,
+   "partial": 0.2642,
+   "none": 0.2475,
+   "R@5": 0.6205,
+   "nDCG@10": 0.5802
+  },
+  "by_turn": {
+   "1": {
+    "turns": 393,
+    "all": 0.3257,
+    "partial": 0.2799,
+    "none": 0.3944,
+    "R@5": 0.4616,
+    "nDCG@10": 0.4476
+   },
+   "2": {
+    "turns": 393,
+    "all": 0.5445,
+    "partial": 0.2417,
+    "none": 0.2137,
+    "R@5": 0.6683,
+    "nDCG@10": 0.6291
+   },
+   "3": {
+    "turns": 393,
+    "all": 0.5115,
+    "partial": 0.2646,
+    "none": 0.2239,
+    "R@5": 0.6371,
+    "nDCG@10": 0.6035
+   },
+   "4": {
+    "turns": 227,
+    "all": 0.5198,
+    "partial": 0.2907,
+    "none": 0.1894,
+    "R@5": 0.6702,
+    "nDCG@10": 0.6162
+   },
+   "5+": {
+    "turns": 263,
+    "all": 0.5856,
+    "partial": 0.251,
+    "none": 0.1635,
+    "R@5": 0.7188,
+    "nDCG@10": 0.6393
+   }
+  },
+  "by_domain": {
+   "biology": {
+    "turns": 196,
+    "all": 0.7296,
+    "partial": 0.0918,
+    "none": 0.1786,
+    "R@5": 0.7793,
+    "nDCG@10": 0.6839
+   },
+   "drones": {
+    "turns": 81,
+    "all": 0.3704,
+    "partial": 0.4074,
+    "none": 0.2222,
+    "R@5": 0.5757,
+    "nDCG@10": 0.5614
+   },
+   "earth_science": {
+    "turns": 249,
+    "all": 0.6305,
+    "partial": 0.1526,
+    "none": 0.2169,
+    "R@5": 0.7122,
+    "nDCG@10": 0.6406
+   },
+   "economics": {
+    "turns": 151,
+    "all": 0.4371,
+    "partial": 0.3046,
+    "none": 0.2583,
+    "R@5": 0.5679,
+    "nDCG@10": 0.5495
+   },
+   "hardware": {
+    "turns": 104,
+    "all": 0.2885,
+    "partial": 0.3173,
+    "none": 0.3942,
+    "R@5": 0.4449,
+    "nDCG@10": 0.4252
+   },
+   "law": {
+    "turns": 131,
+    "all": 0.2519,
+    "partial": 0.4962,
+    "none": 0.2519,
+    "R@5": 0.5122,
+    "nDCG@10": 0.5212
+   },
+   "medicalsciences": {
+    "turns": 106,
+    "all": 0.2925,
+    "partial": 0.4528,
+    "none": 0.2547,
+    "R@5": 0.5165,
+    "nDCG@10": 0.5122
+   },
+   "politics": {
+    "turns": 135,
+    "all": 0.4222,
+    "partial": 0.4222,
+    "none": 0.1556,
+    "R@5": 0.6425,
+    "nDCG@10": 0.6143
+   },
+   "psychology": {
+    "turns": 185,
+    "all": 0.4865,
+    "partial": 0.2162,
+    "none": 0.2973,
+    "R@5": 0.5936,
+    "nDCG@10": 0.5777
+   },
+   "robotics": {
+    "turns": 147,
+    "all": 0.5238,
+    "partial": 0.1429,
+    "none": 0.3333,
+    "R@5": 0.5864,
+    "nDCG@10": 0.5302
+   },
+   "sustainable_living": {
+    "turns": 184,
+    "all": 0.5489,
+    "partial": 0.2283,
+    "none": 0.2228,
+    "R@5": 0.6643,
+    "nDCG@10": 0.6079
+   }
+  }
+ }
+}

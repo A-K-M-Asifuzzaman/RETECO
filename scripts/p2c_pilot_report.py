@@ -5,7 +5,8 @@
    Anything but PASS on every gate means the pilot is not complete. There is no automatic resume: `rerun_needed` lists what
    a rerun would have to produce, and the plan allows at most one.
 3. Tables, reported separately: groundedness and unsupported sentences, turns with no retrieved gold passage, abstention
-   against hallucination, correctness and completeness, judge agreement. They are descriptive: the pilot has 120 generated
+   against hallucination (original and abstention-aware, AMENDMENT_1_ABSTENTION.md), correctness and completeness, judge
+   agreement. They are descriptive: the pilot has 120 generated
    and 40 judged turns, and the rule for adopting BA applies to Stage 1 only.
 usage: p2c_pilot_report.py --out_dir RETURNED/out --commit SHA --out report.json [--phrases phrases.json]"""
 import argparse, collections, json, os, re, sys
@@ -16,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = f"{HERE}/.."; sys.path
 import p2b_analyze  # noqa: E402
 from p2b_analyze import DIMS, conv, per_turn  # noqa: E402
 from p2b_metrics import SENT  # noqa: E402
+from reteco import abstention as AB  # noqa: E402
 from p2c_build import CONDITIONS, JUDGES, PILOT_CONDITIONS, generators  # noqa: E402
 from reteco.stats import paired_test  # noqa: E402
 
@@ -112,7 +114,7 @@ def check(o, commit):
 def tables(o, phrases):
     strat = {tuple(k.split("/", 1)): v["stratum"] for k, v in jload(f"{ROOT}/results/phase2c/evidence/train_oof_strata.json").items()}
     ans = {c: load(f"{o}/gen/{s}/answers.jsonl") for c, s in SYS.items()}
-    Q = {}
+    Q, aware = {}, {}
     for c, s in SYS.items():
         for j in JUDGES:
             for m in ["macro", *DIMS]:
@@ -121,6 +123,10 @@ def tables(o, phrases):
             for m in ("nli_support", "nli_contradicted", "words"):
                 Q[tag, m, c] = per_turn(False, m, s, None, f"{o}/{d}")
             Q[tag, "unsupported_rate", c] = {k: 1 - v for k, v in Q[tag, "nli_support", c].items()}
+            rows_, v = AB.table({k: r["answer"] for k, r in ans[c].items()}, load(f"{o}/{d}/{s}.metrics.jsonl"))
+            Q |= {(f"aware_{tag}", m, c): x for m, x in v.items()}
+            if tag == "vs_gold":
+                aware[c] = rows_
         if phrases:
             Q["abstention", "rate", c] = {k: float(any(re.search(p, r["answer"], re.I) for p in phrases)) for k, r in ans[c].items()}
 
@@ -136,6 +142,11 @@ def tables(o, phrases):
                     r = paired_test(one(a), one(b), cluster_of=conv, macro="topic", n=2000)
                     out[f"{m} | {st}"] = {"n": len(k), "B": round(float(np.mean([b[i] for i in k])), 4), "BA": round(float(np.mean([a[i] for i in k])), 4),
                                           "BA-B": round(r["delta"], 4), "ci95": [round(x, 4) for x in r["ci95"]]}
+                    if kind.startswith("aware"):  # defined values and interval of each system on its own (Amendment 1)
+                        for c, v in (("B", b), ("BA", a)):
+                            v = {("pilot", "/".join(i)): x for i, x in v.items() if st in ("overall", strat[i])}
+                            t = paired_test(v, dict.fromkeys(v, 0.0), cluster_of=conv, macro="topic", n=2000)
+                            out[f"{m} | {st}"][f"{c}_alone"] = {"n_defined": len(v), "mean": round(t["delta"], 4), "ci95": [round(x, 4) for x in t["ci95"]]}
         return out or "no data"
 
     agree = {}
@@ -156,7 +167,12 @@ def tables(o, phrases):
             u = [x for x, ok in zip(sents, r["supported"]) if not ok]
             if u:
                 claims.setdefault("/".join(k_), {"stratum": strat[k_]})[c] = u
-    return {"groundedness": {"against the retrieved top 5": rows("vs_own_top5", ["unsupported_rate", "nli_contradicted"]),
+    orig, new = rows("vs_gold", ["unsupported_rate"]), rows("aware_vs_gold", [*AB.PER_ANSWER, *AB.PER_TURN])
+    d = [t.get(f"{m} | none", {}).get("BA-B") if isinstance(t, dict) else None for t, m in ((orig, "unsupported_rate"), (new, "unsupported_claims"))]
+    both = {"original_BA_minus_B": d[0], "amended_BA_minus_B": d[1], "reading": "not available" if None in d else "same direction" if (d[0] < 0) == (d[1] < 0) else "PROTOCOL-SENSITIVE: the two definitions disagree"}
+    return {"abstention_aware (Amendment 1)": {"rule_version": AB.VERSION, "against the gold passages": new, "against the retrieved top 5": rows("aware_vs_own_top5", AB.PER_ANSWER),
+                                               "counts": {c: AB.totals(x, strat.get) for c, x in aware.items()}, "no_gold_turns_under_both_definitions": both, "sentences_to_read": AB.to_read(aware)},
+            "groundedness": {"against the retrieved top 5": rows("vs_own_top5", ["unsupported_rate", "nli_contradicted"]),
                              "against the gold passages (hallucination measure)": rows("vs_gold", ["unsupported_rate", "nli_contradicted"]),
                              "J1 faithfulness": rows("J1", ["faithfulness"]), "J2 faithfulness": rows("J2", ["faithfulness"])},
             "abstention": rows("abstention", ["rate"]) if phrases else "PENDING: phrase list not fixed yet",

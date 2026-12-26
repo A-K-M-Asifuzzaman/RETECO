@@ -110,3 +110,22 @@ Full tables are in `BASELINE_VS_FINAL_RESULTS.md`; the source is `results/phase1
 **Ranking vs recall on dev:**
 - E's R@100 equals B's (0.9092).
 - R@10 rises from 0.5834 (B) to 0.7194 (E).
+
+## 7. Generation ablations (train folds, proxy scores)
+
+| Change | Status | Outcome | Source |
+|---|---|---|---|
+| Generator model (three finalists) | done, folds 1–4 | Granite-4.2-8B first on both judges | `docs/phase2b/SELECTION_REPORT.md` |
+| Passages: gold or System E's top 5 | pilot, fold 0, post hoc | unsupported sentences 0.312 → 0.533 | `results/phase2c/exploratory.json` |
+| Prompt: with or without an abstention instruction | pilot, fold 0 | lower judge scores, hedging | `docs/phase2c/PILOT_REPORT.md` |
+| Closed book, no passages | **not run** | no result | planned in `docs/phase2c/EXECUTION_PLAN.md` |
+| Plain prompt, citation prompt, question rewriting | **not run** | no result | planned in Phase 2B |
+
+**Where the evidence is missing** (System E's top 5, folds 1–4, out of fold):
+- All gold passages are present for 48.8% of turns, some for 26.4%, none for 24.8%.
+- "None" is most common at turn 1 (39.4%) and in hardware (39.4%) and robotics (33.3%). It is least common from turn 5 on (16.4%) and in politics (15.6%).
+
+**How the abstention answers fail** (AI reading of 120 answers, made without knowing gold coverage; not a human annotation):
+- 73 answered, 22 declined, 9 partly answered, 16 could not be classified.
+- The typical failure is an answer that is given and then withdrawn: "Yes, …", followed by "the passages do not confirm …".
+- Many answers add a remark about a side detail that was not asked for.

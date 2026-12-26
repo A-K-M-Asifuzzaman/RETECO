@@ -1,0 +1,21 @@
+{
+ "system": "S_qwen35_9b_P1",
+ "judge": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+ "judge_revision": "fb3313d27dd71163eb24636a1845883489b542f2",
+ "vllm": "0.35.0",
+ "n": 1669,
+ "invalid": 1,
+ "engine": {},
+ "limit": 0,
+ "passage_tokens": 24000,
+ "max_model_len": 32768,
+ "batch_wall_s": 8657.2,
+ "refit_to_context_prompts": 0,
+ "batch_prompts": 25035,
+ "decoding": {
+  "temperature": 0.0,
+  "max_tokens": 3,
+  "logprobs": 20,
+  "enable_thinking": false
+ }
+}

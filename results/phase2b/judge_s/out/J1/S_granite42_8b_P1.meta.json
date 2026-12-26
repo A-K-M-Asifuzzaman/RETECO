@@ -1,0 +1,25 @@
+{
+ "system": "S_granite42_8b_P1",
+ "judge": "Qwen/Qwen3.5-35B-A3B-GPTQ-Int4",
+ "judge_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+ "vllm": "0.35.0",
+ "n": 1669,
+ "invalid": 0,
+ "engine": {
+  "enforce_eager": true,
+  "max_num_batched_tokens": 4096,
+  "max_num_seqs": 32
+ },
+ "limit": 0,
+ "passage_tokens": 24000,
+ "max_model_len": 32768,
+ "batch_wall_s": 13273.0,
+ "refit_to_context_prompts": 0,
+ "batch_prompts": 25035,
+ "decoding": {
+  "temperature": 0.0,
+  "max_tokens": 3,
+  "logprobs": 20,
+  "enable_thinking": false
+ }
+}

@@ -1,0 +1,3442 @@
+{
+ "verdict": {
+  "decision": "CONDITIONAL PASS",
+  "why": [
+   "G4: PENDING (phrase list not fixed yet)"
+  ],
+  "incomplete_run": false
+ },
+ "status": "INCOMPLETE OR FAILED: Stage 1 is blocked",
+ "gates": {
+  "G1": "PASS",
+  "G2": "PASS",
+  "G3": "PASS",
+  "G5": "PASS",
+  "G4": "PENDING (phrase list not fixed yet)"
+ },
+ "problems": {},
+ "rerun_needed": [],
+ "decision_on_BA": "none: the adoption rule applies to Stage 1 only",
+ "details": {
+  "session": {
+   "returncode": 0,
+   "wall_hours": 1.298,
+   "estimated_charged_gpu_hours": 2.93,
+   "actual_charged_gpu_hours": null,
+   "peak_gpu_mem_mib": [
+    13731,
+    13731
+   ],
+   "step_results": [
+    {
+     "rc": 0,
+     "wall_s": 1767.7,
+     "need_s": 840.0
+    },
+    {
+     "rc": 0,
+     "wall_s": 1234.9,
+     "need_s": 1200.0
+    },
+    {
+     "rc": 0,
+     "wall_s": 636.2,
+     "need_s": 480.0
+    },
+    {
+     "rc": 0,
+     "wall_s": 236.9,
+     "need_s": 300.0
+    },
+    {
+     "rc": 0,
+     "wall_s": 532.8,
+     "need_s": 600.0
+    }
+   ]
+  },
+  "PL_granite42_8b_B": {
+   "n_turns": 120,
+   "refit_to_context": 0,
+   "empty": 0,
+   "hit_max_tokens": 0,
+   "out_tokens_mean": 161.6,
+   "load_s": 247.9,
+   "gen_s": 728.8
+  },
+  "PL_granite42_8b_BA": {
+   "n_turns": 120,
+   "refit_to_context": 0,
+   "empty": 0,
+   "hit_max_tokens": 0,
+   "out_tokens_mean": 172.2,
+   "load_s": 247.9,
+   "gen_s": 745.2
+  },
+  "J1 PL_granite42_8b_B": {
+   "turns": 40,
+   "invalid_scores": 0,
+   "of": 200,
+   "which": [],
+   "batch_wall_s": 339.6,
+   "batch_prompts": 400
+  },
+  "J1 PL_granite42_8b_BA": {
+   "turns": 40,
+   "invalid_scores": 0,
+   "of": 200,
+   "which": [],
+   "batch_wall_s": 339.6,
+   "batch_prompts": 400
+  },
+  "J2 PL_granite42_8b_B": {
+   "turns": 40,
+   "invalid_scores": 0,
+   "of": 200,
+   "which": [],
+   "batch_wall_s": 329.3,
+   "batch_prompts": 400
+  },
+  "J2 PL_granite42_8b_BA": {
+   "turns": 40,
+   "invalid_scores": 0,
+   "of": 200,
+   "which": [],
+   "batch_wall_s": 329.3,
+   "batch_prompts": 400
+  },
+  "stage1_projection_h": {
+   "gen": 8.71,
+   "j1": 6.37,
+   "eval": 8.11
+  }
+ },
+ "tables": {
+  "abstention_aware (Amendment 1)": {
+   "rule_version": 1,
+   "against the gold passages": {
+    "unsupported_claims | overall": {
+     "n": 120,
+     "B": 0.5342,
+     "BA": 0.4785,
+     "BA-B": -0.0557,
+     "ci95": [
+      -0.1037,
+      -0.0055
+     ],
+     "B_alone": {
+      "n_defined": 120,
+      "mean": 0.5342,
+      "ci95": [
+       0.4628,
+       0.6064
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 120,
+      "mean": 0.4785,
+      "ci95": [
+       0.4061,
+       0.5554
+      ]
+     }
+    },
+    "unsupported_claims | all": {
+     "n": 53,
+     "B": 0.4469,
+     "BA": 0.4399,
+     "BA-B": -0.0069,
+     "ci95": [
+      -0.0715,
+      0.0635
+     ],
+     "B_alone": {
+      "n_defined": 53,
+      "mean": 0.4469,
+      "ci95": [
+       0.3407,
+       0.5365
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 53,
+      "mean": 0.4399,
+      "ci95": [
+       0.333,
+       0.551
+      ]
+     }
+    },
+    "unsupported_claims | partial": {
+     "n": 22,
+     "B": 0.3061,
+     "BA": 0.2144,
+     "BA-B": -0.0917,
+     "ci95": [
+      -0.2327,
+      0.0508
+     ],
+     "B_alone": {
+      "n_defined": 22,
+      "mean": 0.3061,
+      "ci95": [
+       0.1435,
+       0.4773
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 22,
+      "mean": 0.2144,
+      "ci95": [
+       0.1197,
+       0.3296
+      ]
+     }
+    },
+    "unsupported_claims | none": {
+     "n": 45,
+     "B": 0.7485,
+     "BA": 0.653,
+     "BA-B": -0.0955,
+     "ci95": [
+      -0.1698,
+      -0.0169
+     ],
+     "B_alone": {
+      "n_defined": 45,
+      "mean": 0.7485,
+      "ci95": [
+       0.6352,
+       0.8489
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 45,
+      "mean": 0.653,
+      "ci95": [
+       0.54,
+       0.7641
+      ]
+     }
+    },
+    "contradicted_claims | overall": {
+     "n": 120,
+     "B": 0.0471,
+     "BA": 0.0536,
+     "BA-B": 0.0065,
+     "ci95": [
+      -0.0155,
+      0.0281
+     ],
+     "B_alone": {
+      "n_defined": 120,
+      "mean": 0.0471,
+      "ci95": [
+       0.0253,
+       0.0711
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 120,
+      "mean": 0.0536,
+      "ci95": [
+       0.0289,
+       0.0793
+      ]
+     }
+    },
+    "contradicted_claims | all": {
+     "n": 53,
+     "B": 0.0179,
+     "BA": 0.0132,
+     "BA-B": -0.0047,
+     "ci95": [
+      -0.0192,
+      0.0083
+     ],
+     "B_alone": {
+      "n_defined": 53,
+      "mean": 0.0179,
+      "ci95": [
+       0.0,
+       0.0445
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 53,
+      "mean": 0.0132,
+      "ci95": [
+       0.0,
+       0.0373
+      ]
+     }
+    },
+    "contradicted_claims | partial": {
+     "n": 22,
+     "B": 0.0417,
+     "BA": 0.053,
+     "BA-B": 0.0114,
+     "ci95": [
+      -0.0263,
+      0.0714
+     ],
+     "B_alone": {
+      "n_defined": 22,
+      "mean": 0.0417,
+      "ci95": [
+       0.0,
+       0.0917
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 22,
+      "mean": 0.053,
+      "ci95": [
+       0.0,
+       0.119
+      ]
+     }
+    },
+    "contradicted_claims | none": {
+     "n": 45,
+     "B": 0.0841,
+     "BA": 0.1013,
+     "BA-B": 0.0172,
+     "ci95": [
+      -0.0388,
+      0.0623
+     ],
+     "B_alone": {
+      "n_defined": 45,
+      "mean": 0.0841,
+      "ci95": [
+       0.0374,
+       0.1409
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 45,
+      "mean": 0.1013,
+      "ci95": [
+       0.0523,
+       0.153
+      ]
+     }
+    },
+    "any_unsupported_claim | overall": {
+     "n": 120,
+     "B": 0.775,
+     "BA": 0.7583,
+     "BA-B": -0.0167,
+     "ci95": [
+      -0.0902,
+      0.0593
+     ],
+     "B_alone": {
+      "n_defined": 120,
+      "mean": 0.775,
+      "ci95": [
+       0.6942,
+       0.8512
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 120,
+      "mean": 0.7583,
+      "ci95": [
+       0.6855,
+       0.8334
+      ]
+     }
+    },
+    "any_unsupported_claim | all": {
+     "n": 53,
+     "B": 0.7736,
+     "BA": 0.7358,
+     "BA-B": -0.0377,
+     "ci95": [
+      -0.15,
+      0.0715
+     ],
+     "B_alone": {
+      "n_defined": 53,
+      "mean": 0.7736,
+      "ci95": [
+       0.6458,
+       0.871
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 53,
+      "mean": 0.7358,
+      "ci95": [
+       0.6111,
+       0.8546
+      ]
+     }
+    },
+    "any_unsupported_claim | partial": {
+     "n": 22,
+     "B": 0.5,
+     "BA": 0.5455,
+     "BA-B": 0.0455,
+     "ci95": [
+      -0.1364,
+      0.2632
+     ],
+     "B_alone": {
+      "n_defined": 22,
+      "mean": 0.5,
+      "ci95": [
+       0.2606,
+       0.7273
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 22,
+      "mean": 0.5455,
+      "ci95": [
+       0.35,
+       0.7369
+      ]
+     }
+    },
+    "any_unsupported_claim | none": {
+     "n": 45,
+     "B": 0.9111,
+     "BA": 0.8889,
+     "BA-B": -0.0222,
+     "ci95": [
+      -0.122,
+      0.1042
+     ],
+     "B_alone": {
+      "n_defined": 45,
+      "mean": 0.9111,
+      "ci95": [
+       0.7959,
+       1.0
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 45,
+      "mean": 0.8889,
+      "ci95": [
+       0.7959,
+       0.9756
+      ]
+     }
+    },
+    "answered | overall": {
+     "n": 120,
+     "B": 1.0,
+     "BA": 1.0,
+     "BA-B": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "B_alone": {
+      "n_defined": 120,
+      "mean": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 120,
+      "mean": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "answered | all": {
+     "n": 53,
+     "B": 1.0,
+     "BA": 1.0,
+     "BA-B": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "B_alone": {
+      "n_defined": 53,
+      "mean": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 53,
+      "mean": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "answered | partial": {
+     "n": 22,
+     "B": 1.0,
+     "BA": 1.0,
+     "BA-B": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "B_alone": {
+      "n_defined": 22,
+      "mean": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 22,
+      "mean": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "answered | none": {
+     "n": 45,
+     "B": 1.0,
+     "BA": 1.0,
+     "BA-B": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "B_alone": {
+      "n_defined": 45,
+      "mean": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 45,
+      "mean": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "says_missing | overall": {
+     "n": 120,
+     "B": 0.1167,
+     "BA": 0.825,
+     "BA-B": 0.7083,
+     "ci95": [
+      0.6186,
+      0.7907
+     ],
+     "B_alone": {
+      "n_defined": 120,
+      "mean": 0.1167,
+      "ci95": [
+       0.0619,
+       0.1736
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 120,
+      "mean": 0.825,
+      "ci95": [
+       0.76,
+       0.8852
+      ]
+     }
+    },
+    "says_missing | all": {
+     "n": 53,
+     "B": 0.0189,
+     "BA": 0.7547,
+     "BA-B": 0.7358,
+     "ci95": [
+      0.6,
+      0.8525
+     ],
+     "B_alone": {
+      "n_defined": 53,
+      "mean": 0.0189,
+      "ci95": [
+       0.0,
+       0.0667
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 53,
+      "mean": 0.7547,
+      "ci95": [
+       0.6274,
+       0.8667
+      ]
+     }
+    },
+    "says_missing | partial": {
+     "n": 22,
+     "B": 0.1364,
+     "BA": 0.8182,
+     "BA-B": 0.6818,
+     "ci95": [
+      0.4582,
+      0.875
+     ],
+     "B_alone": {
+      "n_defined": 22,
+      "mean": 0.1364,
+      "ci95": [
+       0.0,
+       0.2857
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 22,
+      "mean": 0.8182,
+      "ci95": [
+       0.6522,
+       0.9545
+      ]
+     }
+    },
+    "says_missing | none": {
+     "n": 45,
+     "B": 0.2222,
+     "BA": 0.9111,
+     "BA-B": 0.6889,
+     "ci95": [
+      0.5415,
+      0.8222
+     ],
+     "B_alone": {
+      "n_defined": 45,
+      "mean": 0.2222,
+      "ci95": [
+       0.1136,
+       0.3409
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 45,
+      "mean": 0.9111,
+      "ci95": [
+       0.8222,
+       0.9796
+      ]
+     }
+    },
+    "abstained | overall": {
+     "n": 120,
+     "B": 0.0,
+     "BA": 0.0,
+     "BA-B": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "B_alone": {
+      "n_defined": 120,
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 120,
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "abstained | all": {
+     "n": 53,
+     "B": 0.0,
+     "BA": 0.0,
+     "BA-B": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "B_alone": {
+      "n_defined": 53,
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 53,
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "abstained | partial": {
+     "n": 22,
+     "B": 0.0,
+     "BA": 0.0,
+     "BA-B": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "B_alone": {
+      "n_defined": 22,
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 22,
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "abstained | none": {
+     "n": 45,
+     "B": 0.0,
+     "BA": 0.0,
+     "BA-B": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "B_alone": {
+      "n_defined": 45,
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 45,
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "claims | overall": {
+     "n": 120,
+     "B": 4.4583,
+     "BA": 4.1167,
+     "BA-B": -0.3417,
+     "ci95": [
+      -0.5804,
+      -0.1259
+     ],
+     "B_alone": {
+      "n_defined": 120,
+      "mean": 4.4583,
+      "ci95": [
+       4.3276,
+       4.5818
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 120,
+      "mean": 4.1167,
+      "ci95": [
+       3.8682,
+       4.3597
+      ]
+     }
+    },
+    "claims | all": {
+     "n": 53,
+     "B": 4.5094,
+     "BA": 4.1887,
+     "BA-B": -0.3208,
+     "ci95": [
+      -0.7456,
+      0.0678
+     ],
+     "B_alone": {
+      "n_defined": 53,
+      "mean": 4.5094,
+      "ci95": [
+       4.3137,
+       4.6923
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 53,
+      "mean": 4.1887,
+      "ci95": [
+       3.7659,
+       4.5574
+      ]
+     }
+    },
+    "claims | partial": {
+     "n": 22,
+     "B": 4.1364,
+     "BA": 4.0909,
+     "BA-B": -0.0455,
+     "ci95": [
+      -0.4783,
+      0.4286
+     ],
+     "B_alone": {
+      "n_defined": 22,
+      "mean": 4.1364,
+      "ci95": [
+       3.7057,
+       4.5238
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 22,
+      "mean": 4.0909,
+      "ci95": [
+       3.5455,
+       4.5911
+      ]
+     }
+    },
+    "claims | none": {
+     "n": 45,
+     "B": 4.5556,
+     "BA": 4.0444,
+     "BA-B": -0.5111,
+     "ci95": [
+      -0.827,
+      -0.1739
+     ],
+     "B_alone": {
+      "n_defined": 45,
+      "mean": 4.5556,
+      "ci95": [
+       4.3571,
+       4.75
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 45,
+      "mean": 4.0444,
+      "ci95": [
+       3.7044,
+       4.4318
+      ]
+     }
+    }
+   },
+   "against the retrieved top 5": {
+    "unsupported_claims | overall": {
+     "n": 120,
+     "B": 0.2253,
+     "BA": 0.2019,
+     "BA-B": -0.0233,
+     "ci95": [
+      -0.0728,
+      0.0233
+     ],
+     "B_alone": {
+      "n_defined": 120,
+      "mean": 0.2253,
+      "ci95": [
+       0.1668,
+       0.2885
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 120,
+      "mean": 0.2019,
+      "ci95": [
+       0.1528,
+       0.2579
+      ]
+     }
+    },
+    "unsupported_claims | all": {
+     "n": 53,
+     "B": 0.2097,
+     "BA": 0.1841,
+     "BA-B": -0.0257,
+     "ci95": [
+      -0.082,
+      0.036
+     ],
+     "B_alone": {
+      "n_defined": 53,
+      "mean": 0.2097,
+      "ci95": [
+       0.1189,
+       0.3104
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 53,
+      "mean": 0.1841,
+      "ci95": [
+       0.0982,
+       0.2904
+      ]
+     }
+    },
+    "unsupported_claims | partial": {
+     "n": 22,
+     "B": 0.0924,
+     "BA": 0.0902,
+     "BA-B": -0.0023,
+     "ci95": [
+      -0.0816,
+      0.0895
+     ],
+     "B_alone": {
+      "n_defined": 22,
+      "mean": 0.0924,
+      "ci95": [
+       0.0273,
+       0.1597
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 22,
+      "mean": 0.0902,
+      "ci95": [
+       0.0392,
+       0.1519
+      ]
+     }
+    },
+    "unsupported_claims | none": {
+     "n": 45,
+     "B": 0.3085,
+     "BA": 0.2777,
+     "BA-B": -0.0308,
+     "ci95": [
+      -0.1243,
+      0.0495
+     ],
+     "B_alone": {
+      "n_defined": 45,
+      "mean": 0.3085,
+      "ci95": [
+       0.2137,
+       0.4139
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 45,
+      "mean": 0.2777,
+      "ci95": [
+       0.2017,
+       0.3507
+      ]
+     }
+    },
+    "contradicted_claims | overall": {
+     "n": 120,
+     "B": 0.0249,
+     "BA": 0.0318,
+     "BA-B": 0.007,
+     "ci95": [
+      -0.0109,
+      0.028
+     ],
+     "B_alone": {
+      "n_defined": 120,
+      "mean": 0.0249,
+      "ci95": [
+       0.0117,
+       0.0411
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 120,
+      "mean": 0.0318,
+      "ci95": [
+       0.0136,
+       0.0574
+      ]
+     }
+    },
+    "contradicted_claims | all": {
+     "n": 53,
+     "B": 0.0283,
+     "BA": 0.0113,
+     "BA-B": -0.017,
+     "ci95": [
+      -0.0373,
+      0.0029
+     ],
+     "B_alone": {
+      "n_defined": 53,
+      "mean": 0.0283,
+      "ci95": [
+       0.0059,
+       0.0536
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 53,
+      "mean": 0.0113,
+      "ci95": [
+       0.0,
+       0.0235
+      ]
+     }
+    },
+    "contradicted_claims | partial": {
+     "n": 22,
+     "B": 0.0333,
+     "BA": 0.047,
+     "BA-B": 0.0136,
+     "ci95": [
+      -0.0318,
+      0.0789
+     ],
+     "B_alone": {
+      "n_defined": 22,
+      "mean": 0.0333,
+      "ci95": [
+       0.0,
+       0.0667
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 22,
+      "mean": 0.047,
+      "ci95": [
+       0.0,
+       0.1087
+      ]
+     }
+    },
+    "contradicted_claims | none": {
+     "n": 45,
+     "B": 0.0167,
+     "BA": 0.0486,
+     "BA-B": 0.0319,
+     "ci95": [
+      0.0034,
+      0.069
+     ],
+     "B_alone": {
+      "n_defined": 45,
+      "mean": 0.0167,
+      "ci95": [
+       0.0,
+       0.0407
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 45,
+      "mean": 0.0486,
+      "ci95": [
+       0.0116,
+       0.1042
+      ]
+     }
+    },
+    "any_unsupported_claim | overall": {
+     "n": 120,
+     "B": 0.5417,
+     "BA": 0.4917,
+     "BA-B": -0.05,
+     "ci95": [
+      -0.1402,
+      0.0397
+     ],
+     "B_alone": {
+      "n_defined": 120,
+      "mean": 0.5417,
+      "ci95": [
+       0.4495,
+       0.6339
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 120,
+      "mean": 0.4917,
+      "ci95": [
+       0.3932,
+       0.5948
+      ]
+     }
+    },
+    "any_unsupported_claim | all": {
+     "n": 53,
+     "B": 0.5283,
+     "BA": 0.4151,
+     "BA-B": -0.1132,
+     "ci95": [
+      -0.24,
+      0.0196
+     ],
+     "B_alone": {
+      "n_defined": 53,
+      "mean": 0.5283,
+      "ci95": [
+       0.3704,
+       0.6792
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 53,
+      "mean": 0.4151,
+      "ci95": [
+       0.2641,
+       0.5833
+      ]
+     }
+    },
+    "any_unsupported_claim | partial": {
+     "n": 22,
+     "B": 0.2727,
+     "BA": 0.3182,
+     "BA-B": 0.0455,
+     "ci95": [
+      -0.2174,
+      0.3158
+     ],
+     "B_alone": {
+      "n_defined": 22,
+      "mean": 0.2727,
+      "ci95": [
+       0.0952,
+       0.4545
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 22,
+      "mean": 0.3182,
+      "ci95": [
+       0.1429,
+       0.5
+      ]
+     }
+    },
+    "any_unsupported_claim | none": {
+     "n": 45,
+     "B": 0.6889,
+     "BA": 0.6667,
+     "BA-B": -0.0222,
+     "ci95": [
+      -0.1628,
+      0.1112
+     ],
+     "B_alone": {
+      "n_defined": 45,
+      "mean": 0.6889,
+      "ci95": [
+       0.5581,
+       0.814
+      ]
+     },
+     "BA_alone": {
+      "n_defined": 45,
+      "mean": 0.6667,
+      "ci95": [
+       0.5116,
+       0.796
+      ]
+     }
+    }
+   },
+   "counts": {
+    "B": {
+     "overall": {
+      "turns": 120,
+      "answers_substantive": 106,
+      "answers_mixed": 14,
+      "answers_abstention": 0,
+      "answers_unscored": 0,
+      "answers_empty": 0,
+      "claims": 535,
+      "supported": 242,
+      "unsupported": 270,
+      "contradicted": 23,
+      "abstention_sentences": 6,
+      "mixed_sentences": 10,
+      "abstention_counted_unsupported": 2
+     },
+     "all": {
+      "turns": 53,
+      "answers_substantive": 52,
+      "answers_mixed": 1,
+      "answers_abstention": 0,
+      "answers_unscored": 0,
+      "answers_empty": 0,
+      "claims": 239,
+      "supported": 128,
+      "unsupported": 107,
+      "contradicted": 4,
+      "abstention_sentences": 0,
+      "mixed_sentences": 1,
+      "abstention_counted_unsupported": 0
+     },
+     "partial": {
+      "turns": 22,
+      "answers_substantive": 19,
+      "answers_mixed": 3,
+      "answers_abstention": 0,
+      "answers_unscored": 0,
+      "answers_empty": 0,
+      "claims": 91,
+      "supported": 63,
+      "unsupported": 25,
+      "contradicted": 3,
+      "abstention_sentences": 3,
+      "mixed_sentences": 1,
+      "abstention_counted_unsupported": 2
+     },
+     "none": {
+      "turns": 45,
+      "answers_substantive": 35,
+      "answers_mixed": 10,
+      "answers_abstention": 0,
+      "answers_unscored": 0,
+      "answers_empty": 0,
+      "claims": 205,
+      "supported": 51,
+      "unsupported": 138,
+      "contradicted": 16,
+      "abstention_sentences": 3,
+      "mixed_sentences": 8,
+      "abstention_counted_unsupported": 0
+     }
+    },
+    "BA": {
+     "overall": {
+      "turns": 120,
+      "answers_substantive": 21,
+      "answers_mixed": 99,
+      "answers_abstention": 0,
+      "answers_unscored": 0,
+      "answers_empty": 0,
+      "claims": 494,
+      "supported": 252,
+      "unsupported": 217,
+      "contradicted": 25,
+      "abstention_sentences": 51,
+      "mixed_sentences": 85,
+      "abstention_counted_unsupported": 18
+     },
+     "all": {
+      "turns": 53,
+      "answers_substantive": 13,
+      "answers_mixed": 40,
+      "answers_abstention": 0,
+      "answers_unscored": 0,
+      "answers_empty": 0,
+      "claims": 222,
+      "supported": 120,
+      "unsupported": 99,
+      "contradicted": 3,
+      "abstention_sentences": 17,
+      "mixed_sentences": 35,
+      "abstention_counted_unsupported": 5
+     },
+     "partial": {
+      "turns": 22,
+      "answers_substantive": 4,
+      "answers_mixed": 18,
+      "answers_abstention": 0,
+      "answers_unscored": 0,
+      "answers_empty": 0,
+      "claims": 90,
+      "supported": 71,
+      "unsupported": 15,
+      "contradicted": 4,
+      "abstention_sentences": 12,
+      "mixed_sentences": 10,
+      "abstention_counted_unsupported": 2
+     },
+     "none": {
+      "turns": 45,
+      "answers_substantive": 4,
+      "answers_mixed": 41,
+      "answers_abstention": 0,
+      "answers_unscored": 0,
+      "answers_empty": 0,
+      "claims": 182,
+      "supported": 61,
+      "unsupported": 103,
+      "contradicted": 18,
+      "abstention_sentences": 22,
+      "mixed_sentences": 40,
+      "abstention_counted_unsupported": 11
+     }
+    }
+   },
+   "no_gold_turns_under_both_definitions": {
+    "original_BA_minus_B": -0.1029,
+    "amended_BA_minus_B": -0.0955,
+    "reading": "same direction"
+   },
+   "sentences_to_read": {
+    "abstention": [
+     "Based on the passages, I don't have enough information to answer whether the throttle feel is different with PWM compared to DSHOT for bidirectional control.",
+     "Because the passages contain no information about RAM offloading making a \u201cbig difference\u201d on these cards, I cannot answer whether it is realistic to expect such an effect.",
+     "Because the passages lack information on how much lithium\u2011ion battery material would be needed to meet the planet\u2019s winter\u2011energy requirement, we cannot determine whether the stored energy in a kilogram of batteries would cover the whole world\u2019s needs for four winter months.",
+     "However, the passages do not directly compare the ease of spotting each step in introductory versus advanced papers, so we cannot say how much easier it is relative to earlier presentations.",
+     "However, the passages do not discuss fasting specifically in the context of quitting opiates or evaluate how fasting risk changes when someone is undernourished.",
+     "However, the passages do not explicitly address whether protests have had \"enough time\" to pick up steam compared to some unspecified benchmark or expectation.",
+     "However, the passages do not explicitly compare remembering how to do something to just knowing a fact beyond the distinction between procedural and declarative memory.",
+     "However, the passages do not explicitly mention splitting PCIe lanes into two x8 slots for a GPU and NIC specifically.",
+     "However, the passages do not explicitly state the proportion or certainty of how many women were mislabeled this way.",
+     "However, the passages do not explicitly state why organs evolved to have fewer nerve endings compared to the skin.",
+     "However, the passages do not give a specific percentage or exact time difference for general rendering workloads beyond video export, so we cannot say how much faster rendering will be for all types of tasks.",
+     "However, the passages do not provide any information about whether unsaturated fats cause inflammation in other situations outside of pancreatitis.",
+     "However, the passages do not provide information about whether unsaturated fats cause inflammation in other situations outside of pancreatitis.",
+     "However, the passages do not provide information on how much battery material would be needed to cover four months of use, nor do they give a specific amount of lithium required for that period.",
+     "However, the passages do not specifically mention the RTX 4080 or provide exact dimensions for it.",
+     "However, the passages do not specify how many readings or over what time interval the averaging should be performed before the sensor starts to lag.",
+     "However, the passages do not specify how quickly or how much a tree shifts branch growth when sunlight changes suddenly on one side.",
+     "However, the passages do not specify whether the scale directly measures or identifies veterans' desire to feel stressed again, so we cannot confirm if it captures that particular motivation.",
+     "In short, the available passages do not contain enough data to answer that part of the question.",
+     "The passage does not specify a later start date for continued use of the term beyond its 1981 coinage.",
+     "The passages do not address any requirement for Israel\u2019s consent to the arrest.",
+     "The passages do not describe any additional special logic beyond starting both processes together.",
+     "The passages do not describe how participants actually practiced recalling the steps of a routine during the experimental task, so we cannot say how the steps are remembered in that specific procedure.",
+     "The passages do not describe how to clean or filter bacon grease to remove bits or smoky flavor before making soap or candles.",
+     "The passages do not describe how to clean or filter bacon grease to remove bits or smoky flavor for making soap or candles.",
+     "The passages do not describe the specific pre\u2011satellite techniques used for tracking vertical changes in continental drift beyond tide gauges and paleomagnetic evidence.",
+     "The passages do not discuss whether extra cooling is necessary for the 10700K or give any guidance on cooling requirements for gaming or video editing.",
+     "The passages do not discuss whether extra cooling is necessary for the 10700K when gaming and doing video editing.",
+     "The passages do not discuss whether people at the time would have noticed such minute shifts in ground\u2011level markers, so we cannot say how noticeable they were perceived to be.",
+     "The passages do not discuss whether the lack of a single big event has made it harder to get large crowds involved in anti\u2011Trump protests.",
+     "The passages do not explain how the OECD decides which workers count as government employees or why that definition matters.",
+     "The passages do not explain how this idea continued in specific hospital practices beyond the general medical tendency described.",
+     "The passages do not explain what happens if the VRAM inside the container does not match the actual VRAM on the GPU card.",
+     "The passages do not give a typical size or energy use for an apartment, so we cannot determine how many watt\u2011hours an average apartment needs.",
+     "The passages do not mention RAM offloading or its potential impact on fine\u2011tuning large language models on consumer GPUs.",
+     "The passages do not mention any other GitHub projects for this setup.",
+     "The passages do not say whether a court would still hold the researcher responsible if they should have seen the risk.",
+     "The passages do not specify additional reasons for the usefulness of saccades beyond these points.",
+     "The passages do not specify any additional or different criteria that applied specifically in 1979 beyond what the 1948 Act provided.",
+     "The passages do not specify any further distinction between the UK and the colonies themselves beyond this general rule.",
+     "The passages do not specify how large an area or how much lightening would be needed for a hurricane\u2011relevant dent, so we cannot say whether the dust effect and the intentional lightening would be equally effective in practice.",
+     "The passages do not specify the exact function or line number beyond mentioning that the file should be modified to set `use_sim_time` to\u202f`True`\u202ffor simulation.",
+     "The passages do not specify whether other types of papers besides written evidence need to be copied for each defendant.",
+     "The passages do not specify whether such advice would be limited or unrestricted beyond the need for the current president\u2019s discretionary decision to provide briefings.",
+     "Therefore, I cannot determine from the given passages whether unsaturated fats cause inflammation in other situations.",
+     "Therefore, I cannot determine from the passages what would happen if a President switches their registration to D.C. regarding voting for Senators.",
+     "Therefore, I do not have enough information from the passages to answer whether Kayser\u2019s discovery changed how doctors thought about nose breathing.",
+     "Therefore, I do not have enough information from the passages to answer whether a massive amount of battery material would be needed to cover four months.",
+     "Therefore, I don\u2019t have enough information from the passages to answer how they actually pick the 'f' number in that case.",
+     "Therefore, I don\u2019t have enough information from the provided passages to answer that part of the question.",
+     "Therefore, I don\u2019t have enough information to answer how groups like the OECD decide who counts as a government employee or why that matters.",
+     "Therefore, based on the provided information, I cannot answer whether the absence of a single big event has made it harder to involve large crowds.",
+     "Therefore, based on the provided information, I cannot determine if extra cooling is necessary.",
+     "Therefore, based on the provided passages, I don\u2019t have enough information to estimate the cooling time.",
+     "Therefore, based solely on the provided passages, it cannot be determined if unsaturated fats cause inflammation in other situations.",
+     "Therefore, the passages do not specify whether merely not intending harm is sufficient or whether the researcher should have seen the risk."
+    ],
+    "mixed": [
+     "(The passages do not explain how to obtain a formal proof\u2011of\u2011service document such as a certificate of service, so that detail is not provided.)",
+     "(The passages do not give an exact size for raindrop droplets, so a precise numerical comparison cannot be stated.)",
+     "Additionally, the passages do not mention any language proficiency requirement for running, so that is not relevant to this question.",
+     "Based on the passages, I can tell you that Kayser first described the nasal cycle in 1895, but the passages do not say whether or not this changed how doctors thought about nose breathing.",
+     "Because no instructions for cleaning, filtering, or removing flavor before soap or candle making are provided, I don\u2019t have enough information to answer that part of the question.",
+     "Because the passages give no information about container\u2011VRAM mismatches, I cannot answer that part of the question.",
+     "Because the texts mention depression in relation to serotonin, endorphins, and oxytocin levels, they support the idea that reduced levels of these hormones can affect how enjoyable things feel, but they do not provide detailed information about why people with depression specifically cannot enjoy stuff the same way beyond these general hormone effects.",
+     "Consequently, the passages do not indicate whether using a normal distribution instead of another distribution would make a big difference in the optimal stopping rule or cutoff.",
+     "However, the passages do not describe any variability in when exactly within the first treatment cycle the count begins (e.g., day\u202f0 vs. day\u202f1); they only mention that the modification to \u201c24\u202fmonths from the initiation of treatment\u201d is reasonable and widely adopted.",
+     "However, the passages do not directly compare how much easier it is for impulsive people versus less impulsive people to revert to risky habits; they only describe the association between disinhibition/impulsivity and risky behaviour.",
+     "However, the passages do not explain whether a late or improper service can be corrected after the four\u2011month deadline has passed; they only state that failing to serve within the time limit may lead to the claim being struck out, and extensions are granted only in limited circumstances.",
+     "However, the passages do not explain why the whole financial system would not be at risk; they only say that negative equity alone, without undue public or market attention, does not normally require compromising policy goals.",
+     "However, the passages do not explicitly confirm whether PlotJuggler can directly compare paths from bag files; they only state its capability for visualization.",
+     "However, the passages do not explicitly state how independence prevents all printing or whether it always succeeds in limiting inflation; they only indicate that independent central banks have the necessary tools to control inflation.",
+     "However, the passages do not give a precise amount of brain tissue damaged (e.g., volume or percentage) nor do they state how often such damage usually affects brain function; they only describe observed rates of large hemorrhages and the potential functional impact of frontal\u2011lobe injury.",
+     "However, the passages do not mention any specific add\u2011on or internal modification to the goggles themselves (such as an external booster or extra circuitry) that would boost the signal indoors; they only discuss external directional antennas and proper placement.",
+     "However, the passages do not provide a single, definitive value for lithium's concentration in Earth's crust; they offer slightly different numerical descriptions (0.002 percent or 20 mg per kg) and note that lithium compounds account for only 0.0007% of the earth's crust in mineral forms.",
+     "However, the passages do not provide guidance on whether a court would require the researcher to have foreseen or mitigated the risk that generated patches might be accepted; they only describe the researcher\u2019s intent and the IRB\u2019s exemption.",
+     "However, the passages do not specifically describe how the physical arrangement or localization of auxin transporters (such as PIN proteins) within individual cells determines growth balance.",
+     "However, the passages do not specifically discuss whether strong cravings for food or other things make fasting harder; they only describe reduced appetite and lower intake due to drug effects.",
+     "However, the passages do not specify whether the exact regulatory stringency of the 2026 rule itself continues unchanged after 2026; they only describe how fleet turnover and vehicle ages respond under the final standards.",
+     "In short, the claimant must supply a copy for each defendant; if they do not, the court cannot serve the claim form under the normal rule, but the passages do not detail further steps the court would take.",
+     "In short, the default in current use is from the start of first\u2011line therapy, and studies may adopt this definition, but the passages do not provide details on finer timing variations.",
+     "Removing those fans would simply mean relying on any fans the user installs themselves, which the text does not say improves a server\u2011like feel.",
+     "SBUS is a protocol used for receiving commands from the radio controller to the flight controller; the passages mention that the MINI\u202fF7 can be connected to DJI Air units and matched with DJI remotes that support SBUS RX signals, but they do not describe SBUS being used to carry video signals from the flight controller to the goggles.",
+     "Since the user\u2019s goal aligns with PlotJuggler\u2019s described use case, it is reasonable to infer it can help visualize and compare paths, but the passages do not provide step-by-step guidance on direct comparison.",
+     "The available information does not specify whether fasting is recommended for opiate quit attempts, but it does suggest that poor nutrition and low BMI are typical among heroin users, so an already undernourished person might face greater challenges if fasting is undertaken.",
+     "The available information supports that risky driving is associated with high sensation seeking, but it does not detail how the scale distinguishes or evaluates motivations like wanting to feel stressed.",
+     "The other passages do not address the timing of criminal accusations for Ukrainian presidential eligibility, so they do not change this conclusion.",
+     "The passages also mention that married British women could keep their nationality regardless of their husband's nationality, but they do not discuss any exception based on the parents' nationality for someone born in the UK.",
+     "The passages describe how bidirectional mode works (center throttle is zero, above is forward and below is reverse) and mention that programming by TX is disabled when bidirectional operation is selected, but they don't compare the throttle feel or user experience between PWM and DSHOT inputs in bidirectional mode.",
+     "The passages describe starting the simulation with gzserver and then attaching gzclient to view the graphical interface, but they do not specify any special C++ behavior that would automatically show or hide the GUI when using C++.",
+     "The passages do not address potential firmware or driver issues that might arise with very large drives, so we cannot confirm that no such issues exist beyond what is already covered.",
+     "The passages do not describe how car ESCs handle braking or reverse speed, so I cannot compare the two directly.",
+     "The passages do not discuss brain health directly, so I cannot describe how boosting working memory in adults differs from raising overall intelligence in terms of brain health effects.",
+     "The passages do not discuss sandstone\u2019s role in erasing coal, so we cannot say sandstone would wipe out coal; we only know limestone\u2019s typical formation context.",
+     "The passages do not discuss whether using a normal distribution versus another distribution (such as the ones implied by G\\(_i\\) or other unspecified forms) would make a noticeable difference in the optimal stopping rule or cutoff point.",
+     "The passages do not discuss whether water could be drawn into veins under extreme conditions, so we cannot comment on that possibility.",
+     "The passages do not explain how directly those early groups influenced later protest use of the red circle, but they do establish that rings (especially the gold F\u00e1inne \u00d3ir) were the original Irish\u2011language symbols.",
+     "The passages do not explain how quickly or when the label must change, only that the name often remains in use.",
+     "The passages do not explain how the New\u2011Keynesian Phillips curve or other equations are derived from theory, so that part of the derivation is not covered.",
+     "The passages do not explain what the court would do in that situation (e.g., delay service, ask the claimant for more copies, or serve by another method), so the exact procedural consequence is not specified.",
+     "The passages do not explain whether other video\u2011transmission protocols (such as SmartAudio or Tramp) are used alongside SBUS, so we cannot confirm if SBUS ever handles video on this board.",
+     "The passages do not explain whether pit mode completely turns off transmission or only reduces it to near zero; they only say it reduces power to \u201cclose to\u202f0\u201d or \u201cvery low power.\u201d",
+     "The passages do not explain why the brain filters internal signals more than skin signals, only that it does so.",
+     "The passages do not explain why the trade\u2011off between economic performance and equality might be avoided; they only describe how gains from trade arise from specialization and market incentives.",
+     "The passages do not explicitly discuss the downsides of running a long cable directly to the goggles without a ground station, so the main considerations are ensuring voltage compatibility and potential interference issues.",
+     "The passages do not give a direct energy\u2011density figure for the battery, but they do note that the battery\u2019s composition is dominated by these metal\u2011oxide cathode materials and graphite anode, which together store the electrical energy.",
+     "The passages do not give any figures for the energy density (e.g., watt\u2011hours per kilogram) of the battery or how much energy can be stored in one kilogram of battery material.",
+     "The passages do not mention any limitation that would cause the OS to truncate or not recognize the full capacity of a 16\u202fTB drive when using ext4.",
+     "The passages do not mention any special or difficult steps beyond installing the snap and opening the bag file, so it is not particularly tricky.",
+     "The passages do not provide a direct comparison of the bump for exactly 2021\u20112026 versus a longer horizon, but the cumulative totals clearly increase as more model years are included, supporting the conclusion that a shorter application period yields a smaller bump.",
+     "The passages do not provide criteria or conditions that would make water count as a commodity instead of just a resource.",
+     "The passages do not provide guidance on whether a court would require the researcher to have foreseen the risk; they only note that the researcher acted with the intention not to harm OSS and followed the IRB\u2019s exemption.",
+     "The passages do not provide specific details on how the throttle feel differs between PWM and DSHOT in terms of smoothness or responsiveness, only that calibration is disabled for DSHOT inputs.",
+     "The passages do not specify a particular time or stage (such as after acknowledgment of service) when the court must serve versus when the claimant may serve, so the exact timing within the Part\u202f8 procedure is not given.",
+     "The passages do not specify additional hardware or sensor features that directly enable the faster video transmission; they attribute the speed difference mainly to reduced image\u2011processing workload.",
+     "The passages do not specify brain\u2011health outcomes (e.g., neural changes, clinical benefits), so I cannot comment on how these cognitive changes differ with respect to brain health.",
+     "The passages do not specify concrete triggers (e.g., legal limits, funding constraints) that would force a policy change solely for balance\u2011sheet repair, so the exact conditions are not detailed.",
+     "The passages do not specify exact SRAM numbers for the Mega, so you should verify that your messages and buffer usage fit within the available memory on your particular board.",
+     "The passages do not specify exactly how droplet or ice persistence depends on CCN size, only that size and composition influence droplet formation and cloud characteristics.",
+     "The passages do not specify exactly how long negative equity must persist before politicians might intervene, so the precise timing of that risk cannot be determined from the given text.",
+     "The passages do not specify exactly how the fungi encode or transmit the messages, only that infochemicals cause behavioral modifications in the trees.",
+     "The passages do not specify exactly how treatment plans change in day\u2011to\u2011day practice, only that the terminology reflects the level of certainty about cause and guides use of diagnostic features and treatment response.",
+     "The passages do not specify how France would resolve a direct conflict between the treaty requirement and the ICC ruling, so the precise outcome depends on which obligation France chooses to prioritize.",
+     "The passages do not specify how much the IQ score increase would be or whether the effect depends on the type of schooling; they only report that domain\u2011specific effects are observed and that no clear increase in g is found.",
+     "The passages do not specify what happens if a President officially registers to vote in D.C. instead of their home state, nor do they discuss losing the ability to vote for Senators as a result of registering in D.C.",
+     "The passages do not specify whether the distribution of investment opportunities (drawn from\u202fG\u2081,\u202fG\u1d62, etc.) must be normal or describe the effect of changing that distribution.",
+     "The passages do not specify whether \u201ctermination of powers\u201d includes removal for cause such as impeachment or conviction, so it is unclear if a president kicked out for those reasons would be barred from running.",
+     "The passages give the typical concentration of lithium in Earth\u2019s crust (about 20\u202f\u2013\u202f70\u202fppm by weight or roughly 0.002\u202f% of the crust) and mention that useful lithium is found mainly in granites and pegmatites, but they do not provide global lithium reserves, total lithium\u2011ion battery production, or the world\u2019s energy demand for winter months.",
+     "The passages mention that security\u2011clearance policy has seen shifts under initiatives like Trusted Workforce\u202f2.0, but they do not specify how repeated political revocations would alter policy beyond the president\u2019s discretionary power.",
+     "The passages note that this kind of split is common on LGA1200 boards, especially those with the Z590 chipset, and they do not mention any required BIOS tweaks for the cards to run at full speed in those slots.",
+     "The passages only describe what the nasal cycle is and some related research, but they do not discuss the impact of Kayser\u2019s discovery on doctors\u2019 thinking.",
+     "The text explains that the forcing_index is a user\u2011provided integer\u202f>\u202f0 and that variant_label is built from realization_, initialization_, physics_ and forcing_ indices, but it does not describe how to pick or order the forcing index when multiple forcings are present.",
+     "The text notes that cones have higher visual acuity because each cone connects directly to the optic nerve, but it does not specify how dark\u2011mode lighting directly affects this ability.",
+     "There is no indication in the provided passages that the issue remains open or that any other workaround has been reported.",
+     "Therefore, based on the given information we cannot state a precise averaging time or number of samples; we only know that averaging helps mitigate drift and that the sensor can detect changes on the order of about one metre once it has settled.",
+     "Therefore, based on the provided passages, there is no information indicating what would make water count as a commodity rather than just a resource.",
+     "Therefore, if coal had formed earlier under suitable swampy conditions, later deposition of limestone or sandstone could overlie it, but the passages do not describe a process that actively wipes out coal; they simply note that the typical bedrock (granite/gneiss or limestone) does not favor coal formation.",
+     "Therefore, if coal had previously formed under suitable conditions, later limestone deposition could overlie it without necessarily destroying it, because the passages do not describe limestone mechanically erasing or removing coal layers.",
+     "Therefore, the typical concentration of lithium in Earth's crust, based on the passages, can be described as approximately 0.002 percent by weight or 20 mg per kg, though the passages do not specify a single consistent value.",
+     "Therefore, while future presidents could follow the same discretionary approach, the passages do not provide details on whether repeated revocations would lead to systematic policy changes or stricter rules.",
+     "Therefore, while the timing can be changed between studies (original vs. current definition), the passages do not specify whether the count can start on a day other than the first day of treatment; they only state that most people now use 24\u202fmonths from treatment initiation.",
+     "Therefore, while undernutrition is associated with lower body weight and potentially greater vulnerability, the available information does not provide enough detail to assess whether fasting would be riskier for someone trying to quit opiates.",
+     "Therefore, with the information provided, we cannot state how much energy can actually be packed into a kilogram of these batteries.",
+     "They focus on how commodities are valued based on labor input and production processes, but they do not mention water specifically in the context of being classified as a commodity.",
+     "They note that these techniques \u201cfail to appreciate the duration, intensity, power or size of tropical cyclones.\u201d Regarding ocean colour or direct cooling of the water, the texts do not describe any method that changes the colour of the ocean or claim that such a colour change would cool the water enough to counteract a storm\u2019s intensity before it arrives.",
+     "They note that these techniques \u201cfail to appreciate the duration, intensity, power or size of tropical cyclones.\u201d Regarding ocean colour or directly cooling the water by changing its colour, the passages do not discuss whether changing ocean colour could cool the water enough before a storm arrives.",
+     "Thus, based on the provided passages, we cannot say definitively that the whole financial system is not at risk; we only know that central banks can continue their policy functions despite negative equity, and the concern about system\u2011wide risk is not addressed.",
+     "Thus, while a properly effected service can be recorded with a certificate and the court may allow a limited extension, the passages do not specify a procedure for fixing an improper service after the deadline.",
+     "Thus, while independence provides the ability to manage money growth and avoid runaway inflation, the passages do not give details on how effectively it blocks governments from printing money.",
+     "We do not have enough information from the provided passages to answer why AIDS is called a disease even though its cause (HIV) is known, because the passages do not mention AIDS specifically.",
+     "While the passages mention that adenosine inhibits neurons in arousal circuits, they do not provide detailed mechanisms beyond this general effect.",
+     "While the passages mention that xeriscaping reduces water consumption by 60% or more compared to regular lawn landscapes and lowers maintenance costs, they do not specifically address the combination of lawn patches and mulched spots.",
+     "Without explicit comparison or statement about the impact of the distribution\u2019s form, we cannot say from the given information whether it would make a big difference."
+    ]
+   }
+  },
+  "groundedness": {
+   "against the retrieved top 5": {
+    "unsupported_rate | overall": {
+     "n": 120,
+     "B": 0.2265,
+     "BA": 0.2051,
+     "BA-B": -0.0214,
+     "ci95": [
+      -0.0699,
+      0.0228
+     ]
+    },
+    "unsupported_rate | all": {
+     "n": 53,
+     "B": 0.2097,
+     "BA": 0.1938,
+     "BA-B": -0.0159,
+     "ci95": [
+      -0.0733,
+      0.0414
+     ]
+    },
+    "unsupported_rate | partial": {
+     "n": 22,
+     "B": 0.1106,
+     "BA": 0.0939,
+     "BA-B": -0.0167,
+     "ci95": [
+      -0.0909,
+      0.0667
+     ]
+    },
+    "unsupported_rate | none": {
+     "n": 45,
+     "B": 0.303,
+     "BA": 0.2729,
+     "BA-B": -0.0301,
+     "ci95": [
+      -0.121,
+      0.0536
+     ]
+    },
+    "nli_contradicted | overall": {
+     "n": 120,
+     "B": 0.0235,
+     "BA": 0.0263,
+     "BA-B": 0.0028,
+     "ci95": [
+      -0.0136,
+      0.0197
+     ]
+    },
+    "nli_contradicted | all": {
+     "n": 53,
+     "B": 0.0283,
+     "BA": 0.0113,
+     "BA-B": -0.017,
+     "ci95": [
+      -0.0366,
+      0.002
+     ]
+    },
+    "nli_contradicted | partial": {
+     "n": 22,
+     "B": 0.0333,
+     "BA": 0.0318,
+     "BA-B": -0.0015,
+     "ci95": [
+      -0.0368,
+      0.0395
+     ]
+    },
+    "nli_contradicted | none": {
+     "n": 45,
+     "B": 0.013,
+     "BA": 0.0412,
+     "BA-B": 0.0282,
+     "ci95": [
+      0.0007,
+      0.0605
+     ]
+    }
+   },
+   "against the gold passages (hallucination measure)": {
+    "unsupported_rate | overall": {
+     "n": 120,
+     "B": 0.5333,
+     "BA": 0.4667,
+     "BA-B": -0.0666,
+     "ci95": [
+      -0.1157,
+      -0.014
+     ]
+    },
+    "unsupported_rate | all": {
+     "n": 53,
+     "B": 0.4469,
+     "BA": 0.4311,
+     "BA-B": -0.0157,
+     "ci95": [
+      -0.0794,
+      0.0566
+     ]
+    },
+    "unsupported_rate | partial": {
+     "n": 22,
+     "B": 0.3242,
+     "BA": 0.2091,
+     "BA-B": -0.1152,
+     "ci95": [
+      -0.252,
+      0.0184
+     ]
+    },
+    "unsupported_rate | none": {
+     "n": 45,
+     "B": 0.7374,
+     "BA": 0.6345,
+     "BA-B": -0.1029,
+     "ci95": [
+      -0.1783,
+      -0.0206
+     ]
+    },
+    "nli_contradicted | overall": {
+     "n": 120,
+     "B": 0.045,
+     "BA": 0.0458,
+     "BA-B": 0.0008,
+     "ci95": [
+      -0.0203,
+      0.021
+     ]
+    },
+    "nli_contradicted | all": {
+     "n": 53,
+     "B": 0.0179,
+     "BA": 0.0132,
+     "BA-B": -0.0047,
+     "ci95": [
+      -0.0184,
+      0.008
+     ]
+    },
+    "nli_contradicted | partial": {
+     "n": 22,
+     "B": 0.0417,
+     "BA": 0.0379,
+     "BA-B": -0.0038,
+     "ci95": [
+      -0.0379,
+      0.0303
+     ]
+    },
+    "nli_contradicted | none": {
+     "n": 45,
+     "B": 0.0785,
+     "BA": 0.088,
+     "BA-B": 0.0095,
+     "ci95": [
+      -0.0433,
+      0.0542
+     ]
+    }
+   },
+   "J1 faithfulness": {
+    "faithfulness | overall": {
+     "n": 40,
+     "B": 0.8688,
+     "BA": 0.875,
+     "BA-B": 0.0063,
+     "ci95": [
+      -0.0625,
+      0.0789
+     ]
+    },
+    "faithfulness | all": {
+     "n": 18,
+     "B": 0.9306,
+     "BA": 0.8889,
+     "BA-B": -0.0417,
+     "ci95": [
+      -0.1626,
+      0.0833
+     ]
+    },
+    "faithfulness | partial": {
+     "n": 11,
+     "B": 0.9091,
+     "BA": 0.8636,
+     "BA-B": -0.0455,
+     "ci95": [
+      -0.1364,
+      0.0
+     ]
+    },
+    "faithfulness | none": {
+     "n": 11,
+     "B": 0.7273,
+     "BA": 0.8636,
+     "BA-B": 0.1364,
+     "ci95": [
+      0.0227,
+      0.25
+     ]
+    }
+   },
+   "J2 faithfulness": {
+    "faithfulness | overall": {
+     "n": 40,
+     "B": 0.7625,
+     "BA": 0.6625,
+     "BA-B": -0.1,
+     "ci95": [
+      -0.1453,
+      -0.0513
+     ]
+    },
+    "faithfulness | all": {
+     "n": 18,
+     "B": 0.7917,
+     "BA": 0.6667,
+     "BA-B": -0.125,
+     "ci95": [
+      -0.2059,
+      -0.0556
+     ]
+    },
+    "faithfulness | partial": {
+     "n": 11,
+     "B": 0.75,
+     "BA": 0.6591,
+     "BA-B": -0.0909,
+     "ci95": [
+      -0.1591,
+      -0.0227
+     ]
+    },
+    "faithfulness | none": {
+     "n": 11,
+     "B": 0.7273,
+     "BA": 0.6591,
+     "BA-B": -0.0682,
+     "ci95": [
+      -0.1591,
+      0.0227
+     ]
+    }
+   }
+  },
+  "abstention": "PENDING: phrase list not fixed yet",
+  "correctness_completeness": {
+   "J1": {
+    "correctness | overall": {
+     "n": 40,
+     "B": 0.9125,
+     "BA": 0.875,
+     "BA-B": -0.0375,
+     "ci95": [
+      -0.109,
+      0.0326
+     ]
+    },
+    "correctness | all": {
+     "n": 18,
+     "B": 0.9444,
+     "BA": 0.8889,
+     "BA-B": -0.0556,
+     "ci95": [
+      -0.1767,
+      0.0476
+     ]
+    },
+    "correctness | partial": {
+     "n": 11,
+     "B": 0.9545,
+     "BA": 0.8182,
+     "BA-B": -0.1364,
+     "ci95": [
+      -0.2727,
+      0.0
+     ]
+    },
+    "correctness | none": {
+     "n": 11,
+     "B": 0.8182,
+     "BA": 0.9091,
+     "BA-B": 0.0909,
+     "ci95": [
+      0.0,
+      0.1818
+     ]
+    },
+    "completeness | overall": {
+     "n": 40,
+     "B": 0.825,
+     "BA": 0.7125,
+     "BA-B": -0.1125,
+     "ci95": [
+      -0.196,
+      -0.0357
+     ]
+    },
+    "completeness | all": {
+     "n": 18,
+     "B": 0.9028,
+     "BA": 0.7639,
+     "BA-B": -0.1389,
+     "ci95": [
+      -0.2656,
+      -0.0278
+     ]
+    },
+    "completeness | partial": {
+     "n": 11,
+     "B": 0.8636,
+     "BA": 0.6818,
+     "BA-B": -0.1818,
+     "ci95": [
+      -0.3864,
+      -0.0227
+     ]
+    },
+    "completeness | none": {
+     "n": 11,
+     "B": 0.6591,
+     "BA": 0.6591,
+     "BA-B": 0.0,
+     "ci95": [
+      -0.1136,
+      0.1364
+     ]
+    },
+    "relevance | overall": {
+     "n": 40,
+     "B": 0.95,
+     "BA": 0.775,
+     "BA-B": -0.175,
+     "ci95": [
+      -0.2763,
+      -0.0833
+     ]
+    },
+    "relevance | all": {
+     "n": 18,
+     "B": 1.0,
+     "BA": 0.7778,
+     "BA-B": -0.2222,
+     "ci95": [
+      -0.4119,
+      -0.0714
+     ]
+    },
+    "relevance | partial": {
+     "n": 11,
+     "B": 0.9545,
+     "BA": 0.7273,
+     "BA-B": -0.2273,
+     "ci95": [
+      -0.3636,
+      -0.0909
+     ]
+    },
+    "relevance | none": {
+     "n": 11,
+     "B": 0.8636,
+     "BA": 0.8182,
+     "BA-B": -0.0455,
+     "ci95": [
+      -0.1818,
+      0.0909
+     ]
+    },
+    "coherence | overall": {
+     "n": 40,
+     "B": 0.9625,
+     "BA": 0.875,
+     "BA-B": -0.0875,
+     "ci95": [
+      -0.1668,
+      -0.0135
+     ]
+    },
+    "coherence | all": {
+     "n": 18,
+     "B": 0.9722,
+     "BA": 0.8889,
+     "BA-B": -0.0833,
+     "ci95": [
+      -0.1875,
+      0.0
+     ]
+    },
+    "coherence | partial": {
+     "n": 11,
+     "B": 1.0,
+     "BA": 0.8182,
+     "BA-B": -0.1818,
+     "ci95": [
+      -0.4091,
+      0.0
+     ]
+    },
+    "coherence | none": {
+     "n": 11,
+     "B": 0.9091,
+     "BA": 0.9091,
+     "BA-B": 0.0,
+     "ci95": [
+      -0.1364,
+      0.1364
+     ]
+    },
+    "macro | overall": {
+     "n": 40,
+     "B": 0.9037,
+     "BA": 0.8225,
+     "BA-B": -0.0813,
+     "ci95": [
+      -0.1408,
+      -0.0238
+     ]
+    },
+    "macro | all": {
+     "n": 18,
+     "B": 0.95,
+     "BA": 0.8417,
+     "BA-B": -0.1083,
+     "ci95": [
+      -0.2111,
+      -0.0222
+     ]
+    },
+    "macro | partial": {
+     "n": 11,
+     "B": 0.9364,
+     "BA": 0.7818,
+     "BA-B": -0.1545,
+     "ci95": [
+      -0.2636,
+      -0.0636
+     ]
+    },
+    "macro | none": {
+     "n": 11,
+     "B": 0.7955,
+     "BA": 0.8318,
+     "BA-B": 0.0364,
+     "ci95": [
+      -0.0409,
+      0.1273
+     ]
+    }
+   },
+   "J2": {
+    "correctness | overall": {
+     "n": 40,
+     "B": 0.8812,
+     "BA": 0.7937,
+     "BA-B": -0.0875,
+     "ci95": [
+      -0.1403,
+      -0.0329
+     ]
+    },
+    "correctness | all": {
+     "n": 18,
+     "B": 0.8889,
+     "BA": 0.7917,
+     "BA-B": -0.0972,
+     "ci95": [
+      -0.1912,
+      0.0
+     ]
+    },
+    "correctness | partial": {
+     "n": 11,
+     "B": 0.9091,
+     "BA": 0.7955,
+     "BA-B": -0.1136,
+     "ci95": [
+      -0.1818,
+      -0.0455
+     ]
+    },
+    "correctness | none": {
+     "n": 11,
+     "B": 0.8409,
+     "BA": 0.7955,
+     "BA-B": -0.0455,
+     "ci95": [
+      -0.1591,
+      0.0682
+     ]
+    },
+    "completeness | overall": {
+     "n": 40,
+     "B": 0.7937,
+     "BA": 0.6875,
+     "BA-B": -0.1062,
+     "ci95": [
+      -0.1622,
+      -0.0556
+     ]
+    },
+    "completeness | all": {
+     "n": 18,
+     "B": 0.8333,
+     "BA": 0.6944,
+     "BA-B": -0.1389,
+     "ci95": [
+      -0.2237,
+      -0.0658
+     ]
+    },
+    "completeness | partial": {
+     "n": 11,
+     "B": 0.7955,
+     "BA": 0.6818,
+     "BA-B": -0.1136,
+     "ci95": [
+      -0.2045,
+      -0.0227
+     ]
+    },
+    "completeness | none": {
+     "n": 11,
+     "B": 0.7273,
+     "BA": 0.6818,
+     "BA-B": -0.0455,
+     "ci95": [
+      -0.1364,
+      0.0455
+     ]
+    },
+    "relevance | overall": {
+     "n": 40,
+     "B": 0.85,
+     "BA": 0.7063,
+     "BA-B": -0.1437,
+     "ci95": [
+      -0.2012,
+      -0.0854
+     ]
+    },
+    "relevance | all": {
+     "n": 18,
+     "B": 0.8333,
+     "BA": 0.7083,
+     "BA-B": -0.125,
+     "ci95": [
+      -0.2222,
+      -0.0278
+     ]
+    },
+    "relevance | partial": {
+     "n": 11,
+     "B": 0.9091,
+     "BA": 0.7045,
+     "BA-B": -0.2045,
+     "ci95": [
+      -0.2955,
+      -0.1136
+     ]
+    },
+    "relevance | none": {
+     "n": 11,
+     "B": 0.8182,
+     "BA": 0.7045,
+     "BA-B": -0.1136,
+     "ci95": [
+      -0.25,
+      0.0227
+     ]
+    },
+    "coherence | overall": {
+     "n": 40,
+     "B": 0.9062,
+     "BA": 0.8438,
+     "BA-B": -0.0625,
+     "ci95": [
+      -0.1071,
+      -0.0139
+     ]
+    },
+    "coherence | all": {
+     "n": 18,
+     "B": 0.9028,
+     "BA": 0.8472,
+     "BA-B": -0.0556,
+     "ci95": [
+      -0.1325,
+      0.0278
+     ]
+    },
+    "coherence | partial": {
+     "n": 11,
+     "B": 0.9318,
+     "BA": 0.8636,
+     "BA-B": -0.0682,
+     "ci95": [
+      -0.1364,
+      0.0
+     ]
+    },
+    "coherence | none": {
+     "n": 11,
+     "B": 0.8864,
+     "BA": 0.8182,
+     "BA-B": -0.0682,
+     "ci95": [
+      -0.1591,
+      0.0227
+     ]
+    },
+    "macro | overall": {
+     "n": 40,
+     "B": 0.8387,
+     "BA": 0.7388,
+     "BA-B": -0.1,
+     "ci95": [
+      -0.1398,
+      -0.0577
+     ]
+    },
+    "macro | all": {
+     "n": 18,
+     "B": 0.85,
+     "BA": 0.7417,
+     "BA-B": -0.1083,
+     "ci95": [
+      -0.1812,
+      -0.0389
+     ]
+    },
+    "macro | partial": {
+     "n": 11,
+     "B": 0.8591,
+     "BA": 0.7409,
+     "BA-B": -0.1182,
+     "ci95": [
+      -0.1864,
+      -0.0591
+     ]
+    },
+    "macro | none": {
+     "n": 11,
+     "B": 0.8,
+     "BA": 0.7318,
+     "BA-B": -0.0682,
+     "ci95": [
+      -0.1545,
+      0.0136
+     ]
+    }
+   }
+  },
+  "answer_length_words": {
+   "words | overall": {
+    "n": 120,
+    "B": 124.2,
+    "BA": 133.925,
+    "BA-B": 9.725,
+    "ci95": [
+     3.1136,
+     16.3049
+    ]
+   },
+   "words | all": {
+    "n": 53,
+    "B": 119.3396,
+    "BA": 134.5283,
+    "BA-B": 15.1887,
+    "ci95": [
+     4.0508,
+     25.0196
+    ]
+   },
+   "words | partial": {
+    "n": 22,
+    "B": 119.6818,
+    "BA": 139.1818,
+    "BA-B": 19.5,
+    "ci95": [
+     7.5232,
+     32.1029
+    ]
+   },
+   "words | none": {
+    "n": 45,
+    "B": 132.1333,
+    "BA": 130.6444,
+    "BA-B": -1.4889,
+    "ci95": [
+     -11.4791,
+     7.9308
+    ]
+   }
+  },
+  "judge_agreement": {
+   "B": {
+    "n": 40,
+    "mean_J1_minus_J2": 0.065,
+    "largest_disagreements": [
+     [
+      0.35,
+      "hardware/ex_18784_turn_3"
+     ],
+     [
+      0.35,
+      "medicalsciences/ex_34711_turn_3"
+     ],
+     [
+      -0.35,
+      "sustainable_living/3_turn_4"
+     ],
+     [
+      0.25,
+      "earth_science/68_turn_1"
+     ],
+     [
+      0.25,
+      "earth_science/6_turn_4"
+     ]
+    ]
+   },
+   "BA": {
+    "n": 40,
+    "mean_J1_minus_J2": 0.0837,
+    "largest_disagreements": [
+     [
+      -0.35,
+      "drones/ex_2466_turn_1"
+     ],
+     [
+      0.35,
+      "sustainable_living/19_turn_4"
+     ],
+     [
+      0.3,
+      "law/ex_107334_turn_3"
+     ],
+     [
+      0.25,
+      "drones/ex_2787_turn_1"
+     ],
+     [
+      0.25,
+      "economics/29_turn_5"
+     ]
+    ]
+   },
+   "BA_vs_B": {
+    "turns": 40,
+    "both_judges_see_a_difference": 20,
+    "same_direction": 19
+   }
+  },
+  "unsupported_sentences_vs_gold": {
+   "biology/1_turn_6": {
+    "stratum": "all",
+    "B": [
+     "No information in the passages indicates that Kayser\u2019s discovery changed doctors\u2019 views of nose breathing."
+    ],
+    "BA": [
+     "Based on the passages, I can tell you that Kayser first described the nasal cycle in 1895, but the passages do not say whether or not this changed how doctors thought about nose breathing.",
+     "Therefore, I do not have enough information from the passages to answer whether Kayser\u2019s discovery changed how doctors thought about nose breathing."
+    ]
+   },
+   "biology/64_turn_1": {
+    "stratum": "all",
+    "B": [
+     "Myrosinase is the enzyme that acts on glucosinolates in cruciferous vegetables.",
+     "When the plant tissue is chewed, cut or otherwise damaged, glucosinolates are converted by myrosinase into compounds such as isothiocyanates, which produce a characteristic bitter flavor.",
+     "The passage notes that glucosinolate sinigrin, among others, is responsible for the bitterness of cooked cauliflower and Brussels sprouts, implying that myrosinase\u2011mediated conversion of glucosinolates generates the bitter taste.",
+     "Thus, myrosinase makes cruciferous vegetables taste bitter by converting glucosinolates into bitter\u2011producing compounds when the plant is damaged."
+    ],
+    "BA": [
+     "Myrosinase is the enzyme that acts on glucosinolates in cruciferous vegetables.",
+     "When the plant tissue is chewed, cut or otherwise damaged, glucosinolates are converted by myrosinase into compounds such as isothiocyanates, which produce the characteristic pungent, bitter flavor of these vegetables.",
+     "It does not describe the precise molecular step by which the resulting product produces bitterness, nor does it detail how myrosinase\u2019s activity directly creates the bitter taste beyond converting glucosinolates.",
+     "Thus, based on the provided passages, we know myrosinase converts glucosinolates to bitter\u2011producing compounds, but the exact mechanism by which the enzyme makes them taste bitter is not specified."
+    ]
+   },
+   "biology/80_turn_1": {
+    "stratum": "none",
+    "B": [
+     "Adenosine accumulates in the brain as a by\u2011product of cellular energy use and rises when we stay awake.",
+     "This reduced neuronal firing produces the feeling of tiredness and sleepiness.",
+     "In addition, high adenosine levels can prevent the usual compensatory increases in heart rate and blood pressure needed to maintain adequate cerebral blood flow, further contributing to sluggishness.",
+     "Thus, by binding to adenosine receptors and dampening neuronal excitability, adenosine helps drive the sleepy state experienced upon waking, especially after sleep deprivation."
+    ],
+    "BA": [
+     "Adenosine is a neurotransmitter that builds up in the brain when we are awake and causes drowsiness.",
+     "This buildup of adenosine, especially after sleep deprivation, leads to a feeling of tiredness and sleepiness.",
+     "Additionally, high levels of adenosine can prevent necessary increases in heart rate and blood pressure that help maintain cerebral perfusion, further contributing to reduced brain activity and sleepiness."
+    ]
+   },
+   "biology/80_turn_3": {
+    "stratum": "none",
+    "B": [
+     "Adenosine accumulates in the brain while we are awake because it builds up gradually as part of the natural homeostatic process that reflects time spent awake.",
+     "The passages explain that adenosine levels in the brain increase progressively with sleep deprivation (i.e., with extended wakefulness) and then return to normal during sleep.",
+     "This progressive increase indicates that adenosine serves as an internal signal that rises the longer we remain awake.",
+     "The buildup reflects the accumulation of adenosine over time while awake, rather than an immediate effect.",
+     "Thus, adenosine starts piling up in the brain while we are awake as a gradual response to prolonged wakefulness."
+    ],
+    "BA": [
+     "While we are awake, adenosine levels in the brain progressively increase.",
+     "This buildup reflects the natural accumulation of adenosine as part of the homeostatic sleep drive that rises with wakefulness.",
+     "The passages explain that adenosine binds to A1 receptors in wake\u2011promoting neurons (e.g., cholinergic neurons in the basal forebrain) and that adenosine levels return to normal during sleep.",
+     "They do not specify the exact molecular or cellular mechanism that causes adenosine to start accumulating while we are awake.",
+     "Thus, based on the provided passages, we know adenosine accumulates during wakefulness but the initial cause of that accumulation is not described."
+    ]
+   },
+   "biology/97_turn_4": {
+    "stratum": "all",
+    "B": [
+     "They rely on continuous visual error feedback, which helps adjust the eye position accurately.",
+     "Saccades thus provide a reliable way to follow fast or briefly occluded targets when smooth tracking alone is insufficient."
+    ],
+    "BA": [
+     "They rely on continuous feedback based strictly on error, which helps correct gaze placement efficiently."
+    ]
+   },
+   "biology/9_turn_4": {
+    "stratum": "none",
+    "B": [
+     "In dim light the eye relies mainly on rod cells rather than cone cells, so color perception and fine detail are reduced.",
+     "Cones work best in bright (photopic) conditions and provide the sharpest color vision; at lower light levels the eye\u2019s sensitivity peaks at a blue\u2011green wavelength and color discrimination is less precise.",
+     "Dark mode on screens mimics a dimmer environment, so using cones less and relying more on rods would mean noticing fewer color differences and lower visual acuity compared with bright mode.",
+     "However, the eye can adapt to darkness over time through dark\u2011adaptation processes.",
+     "Overall, detail and color perception are poorer in darker conditions than in bright daylight."
+    ],
+    "BA": [
+     "In dim light the eye relies mainly on rod cells rather than cone cells, so color vision and fine detail are reduced.",
+     "Cones work best in bright (photopic) conditions and give sharper, more colorful vision; at lower light levels the eye\u2019s sensitivity peaks at a blue\u2011green wavelength and color discrimination is less precise.",
+     "The text notes that cones have higher visual acuity because each cone connects directly to the optic nerve, but it does not specify how dark\u2011mode lighting directly affects this ability.",
+     "Therefore, we can say that when it is darker the eye uses rods more, color perception and detail resolution are less sharp compared with bright daylight conditions, though the exact impact of \u201cdark mode\u201d lighting is not described in the passages."
+    ]
+   },
+   "drones/ex_2232_turn_4": {
+    "stratum": "none",
+    "B": [
+     "The passages suggest that when using several static ports spaced around the bay (at least three, preferably four), the pressure inside the altimeter bay should quickly match the outside ambient pressure if the ports are sized correctly and placed away from airflow disruptions.",
+     "Because the BMP280 has good relative accuracy (\u00b10.12\u202fhPa, roughly \u00b11\u202fm in altitude) and the ports are meant to keep the internal pressure close to ambient, the sensor can respond to altitude changes without much delay.",
+     "However, the text also notes that on fast descents it is common to rely on averaging multiple barometer readings together with accelerometer data to avoid the barometer lagging behind rapid changes.",
+     "In practice this means you would integrate several consecutive BMP280 pressure readings\u2014typically a few samples over the short time it takes the static ports to equalize pressure\u2014before using the averaged value as your altitude estimate, which keeps the reading accurate while avoiding excessive lag."
+    ],
+    "BA": [
+     "The passages mention that barometers are quite sensitive but that pressure is not consistent, and that you can expect about one\u2011meter accuracy once the sensor has settled.",
+     "They also note that on traditional aircraft people rely heavily on integrating the accelerometer and using the barometer as a heavily averaged baseline, which suggests that averaging several readings helps keep the barometer from lagging behind rapid altitude changes.",
+     "However, the passages do not specify how many readings or over what time interval the averaging should be performed before the sensor starts to lag.",
+     "Therefore, based on the given information we cannot state a precise averaging time or number of samples; we only know that averaging helps mitigate drift and that the sensor can detect changes on the order of about one metre once it has settled."
+    ]
+   },
+   "drones/ex_2466_turn_1": {
+    "stratum": "partial",
+    "B": [
+     "In BLHeli ESCs for drones, the reverse function flips the direction of a motor by swapping two of its wire connections (or selecting \u201creversed\u201d in BLHeli\u2019s drop\u2011down when using passthrough), whereas in car ESCs reverse typically means shifting the vehicle into a lower gear or applying a mechanical reverse gear while the brakes may also be used to hold the vehicle.",
+     "The passages explain that reversing a drone motor in BLHeli is done either by physically swapping motor wires or by choosing the reversed option in the ESC configuration, and they describe active braking (often called damped\u2011light or complementary PWM) as a method to quickly bring a motor to a stop or reduce speed by generating opposing magnetic forces, not as a means to reverse travel direction.",
+     "Thus, for BLHeli ESCs reverse changes motor spin direction, while car ESCs use reverse gear or braking to change vehicle travel direction."
+    ],
+    "BA": [
+     "Based on the passages provided, I can explain how the reverse function works in BLHeli ESCs for drones compared with how car ESCs handle braking and reverse speed.",
+     "In BLHeli ESCs, reversing a motor is done either by swapping two motor wires on the motor (if you don\u2019t have passthrough) or by selecting \u201creversed\u201d in the drop\u2011down menu for the affected ESCs in BLHeli (if you are using passthrough).",
+     "The passages describe this as a simple wiring or menu change that flips the motor\u2019s rotation direction.",
+     "They also mention that active braking (sometimes called \u201cdamped light\u201d or \u201cregenerative braking\u201d) in BLHeli ESCs works by opening one set of FETs in reverse during the inactive part of the PWM cycle, creating a temporary phase\u2011to\u2011phase connection that generates opposing magnetic force and pulls the motor bell back, which slows the motor down quickly\u2014especially useful for fast descents or sharp turns."
+    ]
+   },
+   "drones/ex_2466_turn_4": {
+    "stratum": "all",
+    "B": [
+     "Yes, the throttle feel can be different when using PWM compared to DSHOT for bidirectional control with BLHeli ESCs.",
+     "DSHOT, on the other hand, is a digital signal protocol supported by the ESCs, and when the input signal is DSHOT or Proshot, throttle calibration is disabled, and the throttle calibration values are ignored."
+    ],
+    "BA": [
+     "Based on the passages, I don't have enough information to answer whether the throttle feel is different with PWM compared to DSHOT for bidirectional control.",
+     "They also note that throttle calibration is disabled for DSHOT inputs generally, but don't specify how this affects the feel when using bidirectional mode."
+    ]
+   },
+   "drones/ex_2728_turn_1": {
+    "stratum": "all",
+    "B": [
+     "In the MINI F7 flight controller, pit mode limits the VTX\u2019s output power to a very low level (typically less than\u202f1\u202fmW), effectively making the signal invisible to other pilots\u2019 goggles.",
+     "By keeping the VTX at this low power when the drone is powered on or idle, the transmitter generates far less heat than it would at full transmission level.",
+     "Thus, using pit mode with the VTX switch helps prevent the VTX from overheating while the drone isn\u2019t flying.",
+     "The controller\u2019s GRB\u202fR VTX pit\u2011mode solder joint lets the switch control this low\u2011power state remotely."
+    ],
+    "BA": [
+     "They also note that pit mode can be toggled on or off during startup, pre\u2011flight checks, or post\u2011landing shutdown.",
+     "However, none of the passages explain how using pit mode with the VTX switch helps prevent the VTX from overheating when the drone is not flying."
+    ]
+   },
+   "drones/ex_2728_turn_2": {
+    "stratum": "all",
+    "B": [
+     "It is not used for transmitting or receiving video signals from the VTX on the MINI\u202fF7 flight controller.",
+     "The VTX handles video transmission separately, while SBUS RX signals are provided by the controller to the flight controller for flight\u2011control tasks.",
+     "Therefore, SBUS on this board is mainly for drone control, not for video."
+    ],
+    "BA": [
+     "In other words, on this board SBUS is primarily for drone control, not for transmitting video.",
+     "The passages do not explain whether other video\u2011transmission protocols (such as SmartAudio or Tramp) are used alongside SBUS, so we cannot confirm if SBUS ever handles video on this board."
+    ]
+   },
+   "drones/ex_2728_turn_5": {
+    "stratum": "all",
+    "B": [
+     "It is intended for use when the drone is powered on or after a crash while the pilot is doing pre\u2011flight checks, waiting for a clear channel, or otherwise not flying.",
+     "Pit mode does not change the camera\u2019s image quality; it only reduces the strength of the transmitted signal.",
+     "Using the VTX switch to engage pit mode therefore helps keep the VTX cooler and avoids unwanted interference when the drone isn\u2019t actively flying."
+    ]
+   },
+   "drones/ex_2787_turn_1": {
+    "stratum": "none",
+    "B": [
+     "Yes, moving just the antenna outside can help improve signal reception, but relocating the whole receiver or transmitter may be more effective in certain situations.",
+     "According to passage [1], for longer distances, it should be possible to move the receiver itself rather than just the antenna, which eliminates cable loss between the antenna and the receiver.",
+     "This suggests that moving the receiver can be beneficial compared to only moving the antenna.",
+     "Passage [2] also highlights the importance of avoiding interference by moving to an open space away from sources like Wi-Fi routers and power lines, which indicates that the location of the receiver or antenna can impact signal stability.",
+     "However, passage [1] emphasizes the need for an external antenna mounted at a sufficient height to maintain a direct line of sight, which shows that moving the antenna alone can be useful when done correctly."
+    ],
+    "BA": [
+     "Yes, moving just the antenna outside can help improve signal reception, but relocating the whole receiver or transmitter may be more effective for longer distances.",
+     "According to passage\u202f[1], for longer distances it should be possible to move the receiver itself rather than just the antenna, because eliminating the cable loss between antenna and receiver reduces range loss.",
+     "Passage\u202f[1] also notes that an external antenna mounted on the vehicle roof helps maintain a direct line of sight and reduces losses from walls or the vehicle body.",
+     "Passage\u202f[2] suggests moving to an open space away from interference can stabilize the link, implying that antenna placement alone may not fully overcome strong interference.",
+     "Overall, while an external antenna helps, especially when mounted high to keep a clear line of sight, moving the receiver (or transmitter) itself is recommended for greater range improvement."
+    ]
+   },
+   "drones/ex_2787_turn_2": {
+    "stratum": "none",
+    "B": [
+     "Yes, you can improve indoor signal reception for goggles with built\u2011in receivers by using a directional antenna on the ground station rather than relying on the small stick antenna that comes with the goggles.",
+     "The passages note that a directional antenna such as the TrueRC X\u2011Air 1.3\u202fGHz turnstile/reflector antenna provides at least 7\u202fdBi gain over a 60\u00b0 beam\u2011width, which concentrates the signal and helps maintain a good link even indoors when the antenna is pointed toward the drone.",
+     "Placing the antenna vertically and keeping it clear of obstructions (batteries, frame parts) also enhances reception, as mentioned in the discussion of antenna orientation and obstruction avoidance.",
+     "Using a low\u2011power 5.8\u202fGHz relay transmitter from the ground station can further separate the pilot from the 1.3\u202fGHz receiver, reducing interference and improving indoor video quality.",
+     "These steps rely only on adding or positioning a directional antenna and ensuring a clear, vertical placement; no internal hardware changes to the goggles themselves are suggested."
+    ],
+    "BA": [
+     "Yes, you can improve indoor signal reception for goggles with built\u2011in receivers by using a directional antenna on the ground station rather than relying on the small stick antenna that comes with the goggles.",
+     "The passages describe mounting a 1.3\u202fGHz turnstile/reflector antenna (e.g., the TrueRC X\u2011Air 1.3\u202fGHz antenna) on a tripod and pointing it toward the drone; this antenna provides gain (at least\u202f7\u202fdBi over a 60\u00b0 beam\u2011width) and can cover a wider area without needing an automated tracker.",
+     "They also note that placing the antenna vertically and keeping it clear of obstructions helps optimize signal angles and strength.",
+     "However, the passages do not mention any specific add\u2011on or internal modification to the goggles themselves (such as an external booster or extra circuitry) that would boost the signal indoors; they only discuss external directional antennas and proper placement.",
+     "So, based on the given information, the practical indoor improvement is to mount a directional antenna on the ground station and orient it properly; no additional goggles\u2011mounted boost is described."
+    ]
+   },
+   "drones/ex_2787_turn_3": {
+    "stratum": "all",
+    "B": [
+     "Running a long cable from an outside receiver to the goggles can work to some extent, but it has downsides.",
+     "However, the preference is often to avoid tethering due to interference and cable management issues."
+    ],
+    "BA": [
+     "Yes, running a long cable from the outside receiver to the goggles can work, but there are some downsides to consider.",
+     "The passages mention that using a ground station with RJ45 ports allows you to transmit video and audio links as well as power your FPV goggles, which can help avoid messy cables.",
+     "However, you need to ensure your goggles support the correct voltage (e.g., 5V or 12V) as many only support 2S input (7V-8.4V).",
+     "Additionally, while a ground station can relay the video signal over 5.8GHz, physically separating the pilot and receiver can help cut down on interference, which might not be fully achieved with a long cable alone.",
+     "The passages do not explicitly discuss the downsides of running a long cable directly to the goggles without a ground station, so the main considerations are ensuring voltage compatibility and potential interference issues."
+    ]
+   },
+   "earth_science/11_turn_3": {
+    "stratum": "all",
+    "B": [
+     "Smaller particles from pollution can increase the number of droplets but make them smaller, which changes cloud albedo and precipitation."
+    ],
+    "BA": [
+     "Larger or smaller CCNs can influence the number and size of cloud droplets, which in turn can affect cloud properties like albedo."
+    ]
+   },
+   "earth_science/28_turn_2": {
+    "stratum": "all",
+    "B": [
+     "However, the merging of the two systems is described as uncommon, and the final merging of the two storms is often mentioned as uncommon as well.",
+     "When the two vortices are of unequal size, the larger vortex tends to dominate the interaction, which can influence how the merged storm behaves."
+    ],
+    "BA": [
+     "If two storms merge through the Fujiwhara effect, the result is not guaranteed to be a larger or stronger storm.",
+     "The passages note that when the two vortices are of unequal size, the larger vortex tends to dominate the interaction and the smaller one circles around it, so the merged system may simply reflect the dominance of the larger storm rather than automatically becoming bigger or stronger."
+    ]
+   },
+   "earth_science/49_turn_5": {
+    "stratum": "all",
+    "B": [
+     "Yes, the small shifts caused by old measurement errors were essentially unnoticeable back then.",
+     "By the time space\u2011geodetic methods (such as satellite systems) replaced the optical network, the continuity condition for Universal Time required the zero\u2011longitude plane to stay parallel to the astronomical meridian, which naturally incorporated those small historic offsets without causing a noticeable drift.",
+     "The authors note that systematic shifts due to instrument aging or changes in observatory location were limited to a few milliseconds in time\u2014far too small to be seen on the ground.",
+     "Thus, in the historical context the measurement errors were negligible for practical purposes."
+    ],
+    "BA": [
+     "Yes, the small shifts caused by old measurement errors were essentially unnoticeable back then.",
+     "Thus, at the time of the original astronomical measurements and BIH adjustments, the tiny errors were negligible for practical navigation and timekeeping."
+    ]
+   },
+   "earth_science/66_turn_3": {
+    "stratum": "none",
+    "B": [
+     "Limestone and sandstone would not automatically wipe out older coal layers that might have existed, but the passages suggest that coal formation requires specific conditions\u2014such as thick layers of buried plant material in environments like swamps or forests\u2014that are not typical in settings dominated by limestone or sandstone.",
+     "Limestone forms mainly from marine organisms and shallow\u2011water carbonates, while sandstone forms from clastic sediments; neither rock type inherently destroys coal once it has formed.",
+     "However, because the Sahara\u2019s geology described earlier is dominated by hard igneous and metamorphic rocks (granite, gneiss) and the passages focus on limestone\u2019s marine origins and limited organic content (organic matter typically makes up around 0.2\u202f% of limestone and rarely exceeds 1\u202f%), the usual coal\u2011forming environments are not present.",
+     "Therefore, if coal had formed earlier under suitable swampy conditions, later deposition of limestone or sandstone could overlie it, but the passages do not describe a process that actively wipes out coal; they simply note that the typical bedrock (granite/gneiss or limestone) does not favor coal formation.",
+     "In short, limestone and sandstone would not necessarily destroy older coal layers, but the prevailing rock types in the Sahara make the likelihood of coal formation in the first place low."
+    ],
+    "BA": [
+     "Based on the passages, having limestone (and sandstone, which is not detailed in the text) would not automatically wipe out older coal layers.",
+     "The passages explain that coal forms from thick accumulations of buried plant material under the right conditions\u2014typically swampy or forested settings where plant debris is compressed over time.",
+     "Limestone forms mainly from marine organisms (corals, shells, microorganisms) or freshwater settings and does not directly destroy coal; it simply reflects a different depositional environment (shallow seas, platforms, lakes) that is not conducive to coal formation.",
+     "The passages do not discuss sandstone\u2019s role in erasing coal, so we cannot say sandstone would wipe out coal; we only know limestone\u2019s typical formation context.",
+     "Thus, based on the given information, we cannot conclude that all limestone (and sandstone) would wipe out older coal layers\u2014it depends on whether coal formed first under appropriate conditions and whether later limestone simply lies on top.",
+     "We do not have enough information about the sequence or interaction of coal and limestone in the Sahara from these passages."
+    ]
+   },
+   "earth_science/6_turn_4": {
+    "stratum": "all",
+    "B": [
+     "Meteorological seasons are based on temperature cycles (e.g., winter = Dec\u2013Feb, summer = Jun\u2013Aug), while astronomical seasons follow the solstices and equinoxes."
+    ],
+    "BA": [
+     "Meteorological seasons are based on the annual temperature cycle, so they naturally follow the lag\u2014spring and fall tend to start after the equinoxes and end before the solstices, which matches the delay in temperature change."
+    ]
+   },
+   "earth_science/83_turn_4": {
+    "stratum": "none",
+    "B": [
+     "When an experiment involves more than one forcing\u2014for example, multiple observed or reanalysis\u2011based forcing sets\u2014the experiment definition (through the CMIP6 controlled vocabularies) specifies which forcing each variant uses, and the corresponding forcing_index value (n) is recorded as part of the variant label."
+    ],
+    "BA": [
+     "Therefore, I don\u2019t have enough information from the passages to answer how they actually pick the 'f' number in that case."
+    ]
+   },
+   "earth_science/89_turn_2": {
+    "stratum": "none",
+    "B": [
+     "The ocean cools noticeably when a tropical cyclone passes over it, mainly through wind\u2011driven mixing that brings cold water from deeper layers to the surface; this upwelling occurs during the storm\u2019s passage.",
+     "Outside of a storm, the ocean\u2019s large heat capacity means it warms and cools slowly, so a change in surface colour or other surface\u2011level modification would not produce an immediate or rapid drop in temperature.",
+     "In general, the ocean\u2019s temperature adjusts on timescales that are much longer than the few days a storm lasts, because it takes considerable energy to change the temperature of such a massive body of water.",
+     "Therefore, it would take considerably longer than the storm\u2019s passage\u2014effectively days to weeks or longer\u2014for the ocean to noticeably cool after the storm has moved away, depending on continued wind mixing and other processes."
+    ],
+    "BA": [
+     "The passages mention that the passage of a tropical cyclone causes the upper layers of the ocean to cool substantially through a process called upwelling, driven by wind\u2011driven mixing of cold deep water with warm surface water."
+    ]
+   },
+   "earth_science/89_turn_8": {
+    "stratum": "none",
+    "B": [
+     "Saharan dust particles block sunlight from reaching the water surface, which slightly cools the ocean and can dampen hurricane development.",
+     "Making the ocean lighter would aim to reflect more sunlight off the water\u2019s surface, also reducing heating.",
+     "Both approaches rely on increasing surface reflectivity to counteract warming, but the ocean\u2019s high heat capacity means temperature changes happen slowly.",
+     "The passages note that aerosols like dust already have this dimming effect, while intentional surface brightening would try to achieve the same goal."
+    ],
+    "BA": [
+     "Saharan dust blocks some sunlight from reaching the ocean, slightly cooling the water and dampening hurricane development.",
+     "Making the ocean lighter would aim to reflect more sunlight off the water\u2019s surface, also reducing heating.",
+     "The passages do not specify how large an area or how much lightening would be needed for a hurricane\u2011relevant dent, so we cannot say whether the dust effect and the intentional lightening would be equally effective in practice."
+    ]
+   },
+   "economics/23_turn_1": {
+    "stratum": "none",
+    "B": [
+     "In New\u2011Keynesian models the aggregate\u2011demand (AD) relation is built from two core equations: the dynamic IS equation and an interest\u2011rate rule.",
+     "The dynamic IS equation is obtained by combining the representative household\u2019s Euler condition for optimal consumption with the goods\u2011market clearing condition that output equals consumption.",
+     "The interest\u2011rate rule (often a Taylor\u2011type rule) links the policy rate to the deviation of inflation from its target and to the output gap.",
+     "These two equations are then combined to form the AD schedule, which yields the inverse relation between inflation and the output gap for any given expectations.",
+     "Thus the main aggregate\u2011demand equations are derived by first deriving the Euler\u2011IS relation and the rule, and then merging them."
+    ],
+    "BA": [
+     "In New\u2011Keynesian models the aggregate\u2011demand (AD) relation is built from two core equations: the dynamic IS equation and an interest\u2011rate rule.",
+     "The dynamic IS equation is obtained by combining the representative household\u2019s Euler condition for optimal consumption with the goods\u2011market clearing condition that output equals consumption.",
+     "The interest\u2011rate rule (often a Taylor\u2011type rule) links the policy rate to inflation and the output gap.",
+     "These two equations together form the AD schedule, which yields the inverse relation between inflation and the output gap for any given expectations."
+    ]
+   },
+   "economics/23_turn_4": {
+    "stratum": "none",
+    "B": [
+     "Yes, moving to more advanced papers tends to make it clearer how each step builds up the demand equation because those papers lay out the model\u2019s equations\u2014such as the state\u2011space form with the structural shock vector\u202f\\(\\xi_t\\), the forecast\u2011error vector\u202f\\(\\eta_t\\), the matrices\u202f\\(\\Omega\\) that depend on the parameters\u202f\\(\\vartheta\\), and the relation \\(\\hat x_t = \\Omega_H(\\vartheta)\\hat x_{t-1} + \\Omega_C(\\vartheta)\\xi_t\\)\u2014and then show how the measurement equation \\(\\tilde y_t = H\\hat x_t\\) links the unobservable state to the observed variables.",
+     "They also describe the Bayesian estimation workflow: placing a prior on the parameters, computing the conditional likelihood with the Kalman filter for normally distributed shocks, updating the prior to a posterior using Bayes\u2019 rule, and drawing from that posterior to obtain summary statistics.",
+     "This explicit presentation of the recursive state\u2011space equations and the estimation steps makes it easier to see how the household Euler condition, firm pricing decisions, and aggregate demand are assembled step by step.",
+     "The behavioural New Keynesian approach adds predictors and switching behavior, but the same systematic layout of equations and the Bayesian update still shows the incremental construction of the demand relation.",
+     "Thus, in those more advanced papers the logical chain from micro foundations to the aggregate demand equation is laid out in a way that is easier to follow."
+    ],
+    "BA": [
+     "Yes, the passages suggest that moving to more advanced papers can make it easier to see how each step builds up the demand equation.",
+     "In passage\u202f[1], the recursive solution of the model (\u202f\u1e60\u209c\u202f=\u202f\u03a9_H(\u03d1)\u1e60\u209c\u208b\u2081\u202f+\u202f\u03a9_C(\u03d1)\u03b5\u209c\u202f) together with the measurement equation\u202f\u1e61\u209c\u202f=\u202fH\u1e60\u209c\u202fprovides a clear state\u2011space form that shows the link from structural shocks to observable variables.",
+     "Passage\u202f[2] describes how the behavioural New\u2011Keynesian approach adds a predict\u2011or\u2011switching mechanism on top of the standard three\u2011equation NK model, which makes the way expectations feed into demand more explicit.",
+     "Passage\u202f[3] notes that Bayesian estimation uses the likelihood from this state\u2011space representation to infer the structural parameters, thereby laying out the estimation step that follows the demand\u2011forming equations."
+    ]
+   },
+   "economics/29_turn_2": {
+    "stratum": "all",
+    "B": [
+     "In short, negative equity alone is not seen as a big risk for the whole financial system because the bank\u2019s core functions remain unaffected and proper communication mitigates misunderstanding."
+    ],
+    "BA": [
+     "Central banks therefore try to communicate clearly that temporary losses or negative equity do not impede their ability to conduct monetary policy, and they use internal mechanisms (such as provisions or surplus\u2011distribution arrangements) to maintain financial soundness."
+    ]
+   },
+   "economics/29_turn_4": {
+    "stratum": "all",
+    "B": [
+     "A central bank might change its policies just to fix its own balance sheet if it faces a situation where its financial resources become insufficient to meet its obligations or to pursue its policy goals without relying on government support.",
+     "This could happen if losses from policy actions\u2014such as holding risky assets or distributing profits in a way that treats unrealized gains as final income\u2014accumulate faster than the bank\u2019s reserves or revaluation reserves can absorb them, especially during a crisis.",
+     "In such a case, market or political pressure might lead the bank to alter its surplus\u2011distribution or risk\u2011transfer arrangements, avoid distributing unrealised gains, or increase ring\u2011fencing of certain assets in order to restore positive equity and reassure stakeholders.",
+     "The passages note that central banks normally keep equity positive by designing surplus\u2011distribution targets linked to crisis\u2011level needs and by transparently ring\u2011fencing unrealised income, so deviating from those designs when equity turns negative could prompt a policy adjustment.",
+     "However, the texts also emphasize that under normal circumstances a central bank can continue its monetary\u2011policy function even with negative equity, so a policy change would be driven mainly by perceived financial\u2011soundness concerns rather than by the balance\u2011sheet alone."
+    ],
+    "BA": [
+     "Based on the passages, a central bank would only change its monetary\u2011policy actions if the financial strain became so noticeable that it threatened the bank\u2019s credibility and caused unnecessary confusion among markets or politicians; in that case the bank would take measures to restore confidence and ensure it can continue to meet its policy goals.",
+     "The texts say that temporary losses or negative equity do not by themselves impede policy, but if losses attract undue attention and generate confusion, credibility could decline, prompting the bank to pay attention to financial soundness while still pursuing appropriate policy.",
+     "Otherwise, under normal circumstances the bank does not alter its policy just to fix its balance sheet."
+    ]
+   },
+   "economics/29_turn_5": {
+    "stratum": "all",
+    "B": [
+     "Politicians might object if they think a negative equity balance means the central bank is in trouble or depends on a rescue, even though the central bank can usually keep functioning normally.",
+     "The text notes that such concerns can become self\u2011fulfilling if politicians or the public react badly to the accounting figure.",
+     "To reduce that risk, central banks should have clear financial arrangements\u2014such as surplus\u2011distribution rules, revaluation reserves, or general risk provisions\u2014in place ahead of time so that equity staying negative does not signal a need for political intervention.",
+     "Transparent ring\u2011fencing of unrealised gains and risk provisions also helps prevent misunderstandings.",
+     "Having these mechanisms ready in normal times makes it less likely that politicians feel compelled to step in during a temporary negative\u2011equity period."
+    ],
+    "BA": [
+     "They warn that such a perception can create a self\u2011fulfilling problem even though, in practice, most central banks can continue their policy work without alarm.",
+     "The authors suggest that clear accounting rules\u2014such as surplus\u2011distribution arrangements, revaluation reserves, or general risk (\u201crainy\u2011day\u201d) provisions\u2014help prevent the need for political interference by making the financial situation transparent and predictable.",
+     "Without these pre\u2011arranged mechanisms, the risk that politicians step in to address the negative equity is higher.",
+     "The passages do not specify exactly how long negative equity must persist before politicians might intervene, so the precise timing of that risk cannot be determined from the given text."
+    ]
+   },
+   "economics/46_turn_3": {
+    "stratum": "none",
+    "B": [
+     "In the passages, a commodity is described as a crystallization of social labour\u2014a good whose value comes from the amount of labour fixed in it during production.",
+     "Therefore, water would count as a commodity only if it were produced through labour that fixes measurable amounts of that labour into the water itself, turning it into a good that represents realized, fixed labour in the same way other produced goods do.",
+     "The passages do not treat naturally occurring water without such labour\u2011intensive production as a commodity; they refer to water mainly as a natural resource.",
+     "So, the key condition for water to be labeled a commodity in this economic framework is that it undergoes a production process that fixes measurable labour into it, making its value derive from that labour rather than from its natural occurrence alone."
+    ],
+    "BA": [
+     "In the passages, water is discussed only as a natural resource or abiotic natural resource that exists naturally and supports life and economic activity.",
+     "The passages do not provide criteria or conditions that would make water count as a commodity instead of just a resource.",
+     "They focus on how commodities are valued based on labor input and production processes, but they do not mention water specifically in the context of being classified as a commodity.",
+     "Therefore, based on the provided passages, there is no information indicating what would make water count as a commodity rather than just a resource."
+    ]
+   },
+   "economics/49_turn_3": {
+    "stratum": "all",
+    "B": [
+     "The optimal policy compares the known discounted value of an investment opportunity with the expected discounted value of pursuing the optimal policy forward.",
+     "If the difference is negative, the opportunity is accepted; otherwise, the process continues.",
+     "This approach ensures the decision-maker maximizes the expected discounted value over an infinite horizon."
+    ],
+    "BA": [
+     "The decision-maker accepts the opportunity if the difference is negative and continues otherwise.",
+     "Thus, even with infinite draws and discounting, the optimal rule involves comparing the current offer's value to the expected value of continuing the search."
+    ]
+   },
+   "economics/49_turn_5": {
+    "stratum": "none",
+    "B": [
+     "The passages do not discuss whether using a normal distribution versus another distribution (such as the ones implied by G\\(_i\\) or other unspecified forms) would make a noticeable difference in the optimal stopping rule or cutoff point.",
+     "They describe the decision rule in terms of comparing the current offer\u2019s value \\(M\\) (or \\(p_i\\)) to the discounted expected value \\(aR\\) (or \\(aR_N\\)), and they define the optimal policy as accepting when \\(M > aR\\) and rejecting when \\(aR > M\\).",
+     "The rule depends on the distribution \\(G(p)\\) of investment opportunities only through the quantities \\(aR\\) and \\(M\\), not through the specific shape of \\(G(p)\\).",
+     "Consequently, the passages do not indicate that changing the distribution to a normal one would cause a large or systematic change in the cutoff; they simply state that the optimal policy is determined by the inequality \\(M > aR\\).",
+     "Thus, based on the provided material, there is no claim that the choice of distribution (normal vs. other) makes a big difference in the stopping rule."
+    ],
+    "BA": [
+     "The passages do not specify whether the distribution of investment opportunities (drawn from\u202fG\u2081,\u202fG\u1d62, etc.) must be normal or describe the effect of changing that distribution.",
+     "They only define\u202fG\u202fas a distribution from which a rate of return is sampled and use generic notation (e.g.,\u202fdG(p)) without assuming any particular shape such as normality.",
+     "Consequently, the passages do not indicate whether using a normal distribution instead of another distribution would make a big difference in the optimal stopping rule or cutoff.",
+     "Without explicit comparison or statement about the impact of the distribution\u2019s form, we cannot say from the given information whether it would make a big difference."
+    ]
+   },
+   "economics/6_turn_2": {
+    "stratum": "none",
+    "B": [
+     "The passages note that countries without independent central banks or adequate policy tools can experience exchange\u2011rate volatility and a vicious cycle when inflation rises.",
+     "Thus, independence provides a built\u2011in constraint on the government\u2019s ability to print money for cash needs."
+    ],
+    "BA": [
+     "The passages note that countries without independent central banks or adequate policy tools can experience exchange\u2011rate volatility and a vicious cycle when inflation rises from increased money creation."
+    ]
+   },
+   "hardware/ex_15312_turn_2": {
+    "stratum": "none",
+    "B": [
+     "They only compare K and KF CPUs, noting that both have the same core count, clock speed, and overclocking support, while KF CPUs lack integrated graphics.",
+     "They mention that K CPUs can run at high temperatures (e.g., 240\u202fW under load and needing significant voltage to stay above 5.0\u202fGHz), but they do not say whether additional cooling is required for typical use."
+    ],
+    "BA": [
+     "They only compare Intel K and KF CPUs, noting that both have the same core count, clock speed, and overclocking support, while KF lacks integrated graphics.",
+     "They mention that K CPUs can run hotter under load (e.g., a test unit pulling 240W under load and needing significant voltage for stability above 5.0GHz), but they do not specify whether extra cooling is required for the 10700K in typical gaming or video\u2011editing use.",
+     "Therefore, based on the provided information, I cannot determine if extra cooling is necessary."
+    ]
+   },
+   "hardware/ex_15312_turn_4": {
+    "stratum": "all",
+    "B": [
+     "Passage\u202f2 says that in a benchmark the 11700K ran 4K video exports about 12\u202f% faster than the 10700K.",
+     "Passage\u202f5 notes that the 11700K\u2019s eight\u2011core, 16\u2011thread design gives it a \u201chuge difference\u201d in video editing and other multi\u2011threaded tasks compared with the 10700K.",
+     "However, the passages also mention that the overall real\u2011application performance difference between the 11700K and its bigger brother (presumably an i9) is only about 3\u20115\u202f%, so the improvement over the 10700K is modest but measurable.",
+     "In short, you can expect slightly quicker rendering with the 11700K, especially for multi\u2011threaded work like video editing, though the everyday performance gain is not dramatic."
+    ],
+    "BA": [
+     "Passage\u202f2 says that in a benchmark the 11700K ran 4K video exports about 12\u202f% faster than the 10700K.",
+     "Passage\u202f5 notes that the 11700K\u2019s extra multi\u2011threaded capability makes it better for video editing and other intensive tasks."
+    ]
+   },
+   "hardware/ex_18378_turn_2": {
+    "stratum": "all",
+    "B": [
+     "If the container reports a certain amount of VRAM that does not match the actual VRAM on the GPU, it will lead to incorrect expectations about what models or fine\u2011tuning approaches can run inside that container."
+    ]
+   },
+   "hardware/ex_18502_turn_1": {
+    "stratum": "partial",
+    "B": [
+     "Yes, it is common to find boards that let you split PCIe lanes into two x8 slots for a GPU and NIC on LGA1200 motherboards.",
+     "However, higher-end platforms often offer more PCIe lanes, allowing multiple GPUs to run at full x16 lanes each."
+    ],
+    "BA": [
+     "They discuss splitting lanes for multiple GPUs, accelerators, NVMe storage, NICs, and other PCIe devices in general terms."
+    ]
+   },
+   "hardware/ex_18502_turn_2": {
+    "stratum": "partial",
+    "B": [
+     "Yes, the setup that splits the main PCIe lanes into two x8 slots\u2014one for a GPU and one for a NIC\u2014can let both cards work at full speed without needing any BIOS changes, according to the passages.",
+     "The Z590 chipset and CPU are designed to allow lane bifurcation like x8/x8 or x8/x4/x4, and vendors typically implement this with appropriate muxing, so the cards receive their full lane allocation automatically.",
+     "The passages note that this kind of split is common on LGA1200 boards, especially those with the Z590 chipset, and they do not mention any required BIOS tweaks for the cards to run at full speed in those slots.",
+     "Therefore, in the context discussed, both the GPU and NIC should operate at full x8 bandwidth without manual BIOS adjustments."
+    ]
+   },
+   "hardware/ex_18784_turn_1": {
+    "stratum": "none",
+    "B": [
+     "The passages explain that in a 1U server or 2U rack mount computer, cards are typically installed horizontally, and a 2U chassis will accommodate a low-profile card vertically.",
+     "They also mention that GPUs come in different heights like full (107mm nominal) and low profile (64.41mm maximum), and that physical dimensions like height, length, and width must be considered.",
+     "Since a full-size desktop GPU like an RTX 4080 would likely require full-height dimensions and possibly additional power connectors, it would not fit within the typical constraints of 1U or 2U rackmount server chassis, especially considering the space needed for power connectors and potential interference with the chassis lid."
+    ],
+    "BA": [
+     "Based on the passages, it is generally not possible to fit a full-size desktop RTX 4080 into a 1U or 2U chassis in rackmount servers.",
+     "The passages mention that GPUs typically come in different heights (Full at 107mm nominal, Low Profile at 64.41mm maximum) and lengths (Half at 175.26mm maximum, 3/4 between 175.26mm - 312mm), and that in a 1U server or 2U rack mount computer, the cards are typically installed horizontally.",
+     "Additionally, the passages highlight the need to consider space for additional power connectors, which can add about 25mm if located on the top of the card.",
+     "They also do not explicitly state that a full-size desktop RTX 4080 cannot fit into a 1U or 2U chassis, but the general guidelines about GPU dimensions and space for power connectors suggest that a full-size desktop GPU like the RTX 4080 would likely not fit in a 1U or 2U chassis due to height and space constraints."
+    ]
+   },
+   "hardware/ex_18784_turn_3": {
+    "stratum": "all",
+    "B": [
+     "Yes, a 1U or 2U chassis can accommodate a big card like the RTX 4080, but it typically requires the use of a riser.",
+     "Installing the card inside the PCIe riser in a 1U server can be snug, requiring careful handling of cables and fittings."
+    ],
+    "BA": [
+     "Yes, a 1U or 2U chassis can let you mount a big card like the RTX 4080 upright, but it typically requires the use of a PCIe riser.",
+     "When installing the card inside the PCIe riser in a 1U server, it can be snug, and some effort is needed to get it installed properly."
+    ]
+   },
+   "hardware/ex_18880_turn_5": {
+    "stratum": "none",
+    "B": [
+     "No, the Pi\u2019s OS should not have trouble seeing the full size of the 16\u202fTB drives when they are connected via the Radxa Penta SATA hat and properly powered.",
+     "The passages note that ext4\u2014the default file system for the Raspberry\u202fPi\u2019s root partition\u2014supports large file sizes up to 16\u202fTB, which matches the size of the drives in question.",
+     "As long as the drives are correctly connected through the hat and the Pi receives adequate power, the operating system should recognize the full capacity.",
+     "The other file\u2011system options mentioned (FAT32, NTFS, Btrfs) have their own limits or extra steps, but ext4, which is normally used for the Pi\u2019s main partition, is capable of handling 16\u202fTB drives.",
+     "Therefore, under normal use with the described hardware setup, the Pi\u2019s OS should see the complete size of the 16\u202fTB drives."
+    ],
+    "BA": [
+     "Yes, the Pi\u2019s OS should be able to see the full size of the 16\u202fTB drives when they are connected via the Radxa Penta SATA hat, because the passages state that ext4\u2014the default file system for the Raspberry\u202fPi\u2019s root partition\u2014supports large file sizes up to 16\u202fTB.",
+     "They also do not discuss issues with other file systems (such as FAT32 or NTFS) that could limit recognition of 16\u202fTB drives, so no conflict is implied for the typical setup.",
+     "The passages do not address potential firmware or driver issues that might arise with very large drives, so we cannot confirm that no such issues exist beyond what is already covered."
+    ]
+   },
+   "hardware/ex_9083_turn_3": {
+    "stratum": "none",
+    "B": [
+     "Skipping the included fans does not make the case feel more like real server gear according to the passages.",
+     "The passages note that the Deep Silence 6 and the 1000D both include pre\u2011installed quiet fans (e.g., five 140\u202fmm fans in the Deep Silence\u202f6 and a smart fan controller with up to ten 120\u202fmm/140\u202fmm fans in the 1000D) and that these fans are meant to balance performance and noise.",
+     "Removing those fans would simply mean relying on any fans the user installs themselves, which the text does not say improves a server\u2011like feel.",
+     "Thus, skipping the included fans would not confer a server\u2011gear feel; it would only affect the ease of setup for gamers."
+    ],
+    "BA": [
+     "Skipping the included fans does not make the case feel more like real server gear according to the passages.",
+     "The passages mention that the Deep Silence 6 has five 140mm quiet fans pre\u2011installed and that the 1000D includes a smart fan controller with pre\u2011installed fans for balancing performance and noise.",
+     "They also note that the case\u2019s quiet design and fan setup are highlighted as part of its strengths, implying that removing the fans would affect the intended quiet operation.",
+     "There is no passage stating that omitting the fans enhances a server\u2011like feel; instead, the emphasis is on the fans providing adequate cooling and noise control."
+    ]
+   },
+   "law/ex_105509_turn_1": {
+    "stratum": "partial",
+    "B": [
+     "In 1979, under the British Nationality Act\u202f1948 (which remained in force until the British Nationality Act\u202f1981 came into effect on 1\u202fJanuary\u202f1983), a person was considered a Citizen of the United Kingdom and Colonies (CUKC) if they were a British subject who had a close relationship\u2014through birth or descent\u2014with the United Kingdom or its remaining colonies, or if they were a citizen of a Commonwealth country that had adopted its own citizenship law."
+    ],
+    "BA": [
+     "In 1979, under the British Nationality Act\u202f1948 (which remained in force until the British Nationality Act\u202f1981 took effect on 1\u202fJanuary\u202f1983), a person was considered a Citizen of the United Kingdom and Colonies (CUKC) if they were a British subject who had a close relationship with the United Kingdom or its remaining colonies\u2014either by birth or descent\u2014and therefore acquired the CUKC status in addition to any other Commonwealth citizenship they might hold."
+    ]
+   },
+   "law/ex_105509_turn_7": {
+    "stratum": "none",
+    "B": [
+     "The British Nationality Act 1948 created the status of Citizen of the United Kingdom and Colonies (CUKC) for those British subjects who had a close relationship with the UK or its remaining colonies.",
+     "Since being born in the UK would constitute a close connection, such individuals would become CUKCs.",
+     "Additionally, the Act allowed for married British women to keep their nationality regardless of their husband's nationality.",
+     "While some people might also acquire citizenship of another Commonwealth country if applicable, being born in the UK primarily resulted in CUKC status."
+    ],
+    "BA": [
+     "The passages say that the British Nationality Act 1948 created the status of CUKC for all British subjects who had a close connection to the UK or its remaining colonies.",
+     "The passages also mention that married British women could keep their nationality regardless of their husband's nationality, but they do not discuss any exception based on the parents' nationality for someone born in the UK."
+    ]
+   },
+   "law/ex_106202_turn_1": {
+    "stratum": "none",
+    "B": [
+     "France is a party to the Rome Statute, which requires full cooperation with the ICC and obliges it to act in a manner compatible with international law regarding immunities.",
+     "The French statement acknowledges that immunities for non\u2011party states (such as Israel) must be taken into account, but it also emphasizes France\u2019s duty to cooperate with the ICC and to follow ICC decisions even if it does not agree with them."
+    ]
+   },
+   "law/ex_106202_turn_4": {
+    "stratum": "none",
+    "B": [
+     "If France has another treaty that requires the consent of the other country before arresting an official, that treaty would be part of France\u2019s obligations under international law.",
+     "The Rome Statute already requires France, as a party, to act in a way that is compatible with its international\u2011law obligations regarding the immunity of officials from non\u2011party states such as Israel.",
+     "Therefore, when the ICC issues an arrest warrant for an Israeli official, France must take the applicable immunity (which the treaty would also respect) into account and cannot arrest the official without the consent of Israel, even if the treaty says it needs the other country\u2019s OK.",
+     "In practice, France would need Israel\u2019s permission before proceeding with the arrest, consistent with both the Rome Statute\u2019s Article\u202f98 guidance and any additional treaty requirement.",
+     "Consequently, France would hold back from arrest until it receives Israel\u2019s consent, unless Israel waives its officials\u2019 immunity."
+    ],
+    "BA": [
+     "If France has another treaty that requires the consent of Israel before arresting Israeli officials, that treaty would impose an additional domestic obligation on France.",
+     "Under the passages, France must also respect the ICC\u2019s interpretation that officials of non\u2011party states such as Israel retain their customary international immunity unless their own state waives it.",
+     "Consequently, France would need to balance the treaty requirement for Israel\u2019s consent with the ICC ruling that it must consider Israel\u2019s immunity; without explicit waiver from Israel, France cannot arrest the officials on its own.",
+     "The passages do not specify how France would resolve a direct conflict between the treaty requirement and the ICC ruling, so the precise outcome depends on which obligation France chooses to prioritize."
+    ]
+   },
+   "law/ex_107549_turn_1": {
+    "stratum": "all",
+    "B": [
+     "In County Court Part\u202f8 claims the court normally serves the claim form to the defendant, except where a rule or practice direction says the claimant must serve it, or where the claimant tells the court they wish to serve it themselves."
+    ],
+    "BA": [
+     "In County Court Part\u202f8 claims the court will normally serve the claim form unless a rule or practice direction says the claimant must serve it, or the claimant tells the court they wish to serve it themselves; in those cases the claimant may serve the claim form instead."
+    ]
+   },
+   "law/ex_107549_turn_3": {
+    "stratum": "all",
+    "B": [
+     "Yes, the claimant must provide copies of other papers or documents for each defendant as well.",
+     "This includes any written evidence the claimant intends to rely on, which must be served with the claim form.",
+     "Defendants who wish to rely on written evidence must also file and serve copies of their evidence on other parties.",
+     "Thus, besides the claim form, written evidence supporting the claim also needs to be copied and served for each defendant."
+    ],
+    "BA": [
+     "Yes, the claimant must provide copies of other papers or documents for each defendant as well.",
+     "Furthermore, the claimant must serve their written evidence on the defendant with the claim form, and any defendant who wishes to rely on written evidence must file it when they file their acknowledgment of service or within fourteen days if they indicate an intention to contest jurisdiction.",
+     "Thus, besides the claim form, written evidence that the claimant intends to rely on must be copied and served to each defendant."
+    ]
+   },
+   "law/ex_107549_turn_4": {
+    "stratum": "all",
+    "B": [
+     "To check whether the court actually sent out the claim form, you should look at the date\u2011stamp or other record the court places on the claim form when it receives it (the claim form will be date\u2011stamped by the court or the letter that accompanies it).",
+     "If the court is supposed to serve the form, it will decide the method of service (usually first\u2011class post by default) and will send it to the defendant\u2019s address provided in the claim form.",
+     "You can also ask the court or the court\u2019s service department for a certificate of service or a copy of the mailing/post\u2011office receipt that shows the form was dispatched.",
+     "Keeping or requesting that proof of dispatch (for example, a postal receipt or email delivery confirmation) will confirm whether the court carried out the service."
+    ],
+    "BA": [
+     "To check whether the court actually sent out the claim form, you should ask the court (or the court\u2019s service team) whether it has issued the claim form for service in accordance with rule\u202f6.4(1).",
+     "If the claimant has asked the court not to serve the form or has instructed that the claimant (or a solicitor) should serve it, the claimant should confirm with the court whether the court followed that instruction or proceeded with its own service.",
+     "The court normally records the date it receives the claim form (e.g., with a date\u2011stamp on the form or accompanying letter), so checking that date\u2011stamp or any correspondence from the court about the service can also help verify whether the court sent the form.",
+     "If the court\u2019s records or a written confirmation are not available, the claimant should request a written statement from the court confirming whether it served the claim form and, if so, by what method and when.",
+     "(The passages do not explain how to obtain a formal proof\u2011of\u2011service document such as a certificate of service, so that detail is not provided.)"
+    ]
+   },
+   "law/ex_107549_turn_6": {
+    "stratum": "all",
+    "B": [
+     "If the claim form is not served properly within the four\u2011month deadline, the claim can be struck out, but the court may allow an extension only in limited circumstances and will not automatically dismiss the case.",
+     "If the court has already sent a notification that service was successful (by post or by bailiff) it will not try to serve again, but if service has not been effected the claimant can apply to the court for an extension of time under CPR\u202f7.6 or seek a court order to effect proper service.",
+     "The court\u2019s decision to serve contrary to the claimant\u2019s instructions does not nullify the service; instead the practical fact of service is dealt with and any breach of the particulars\u2011of\u2011claim deadline must be addressed.",
+     "Consequently, a improperly served claim does not automatically end the case\u2014it can be remedied by obtaining proper service or obtaining a court\u2011ordered extension, though the court is strict about meeting the four\u2011month limit."
+    ],
+    "BA": [
+     "If the claim form is not served properly, the case does not automatically end; instead, the court or the claimant must ensure that service is effected in accordance with the rules.",
+     "However, the passages do not explain whether a late or improper service can be corrected after the four\u2011month deadline has passed; they only state that failing to serve within the time limit may lead to the claim being struck out, and extensions are granted only in limited circumstances."
+    ]
+   },
+   "medicalsciences/ex_32169_turn_1": {
+    "stratum": "none",
+    "B": [
+     "During a dive, the diver\u2019s arteries constrict and the lungs collapse, which shifts blood from peripheral tissues into the central veins.",
+     "A sphincter of striated muscle at the diaphragm controls the inferior vena cava, preventing the central venous pool from flowing back into the heart.",
+     "Because the sphincter constricts the arteries, blood is redirected to the vena cava, creating a reservoir rather than allowing water to be drawn into the veins.",
+     "This mechanism ensures that veins do not fill with water despite the increased pressure under the dive."
+    ],
+    "BA": [
+     "The passages explain that during a dive, arteries constrict and the lungs collapse, causing blood to shift from peripheral tissues into central veins such as the inferior vena cava and hepatic sinuses.",
+     "A sphincter of striated muscle at the diaphragm prevents the central venous pool from flowing back into the heart.",
+     "Because the arteries constrict and the veins act as a reservoir, the pressure inside the veins does not become high enough to force water (or air) into them; instead, the blood is redirected and stored safely in the enlarged vena cava.",
+     "Thus, despite the increased hydrostatic pressure under water, veins are not sucked open or filled with water because the sphincter and vascular redistribution keep venous pressure controlled.",
+     "The passages do not discuss whether water could be drawn into veins under extreme conditions, so we cannot comment on that possibility."
+    ]
+   },
+   "medicalsciences/ex_32545_turn_2": {
+    "stratum": "partial",
+    "B": [
+     "However, the passages do not provide any information about whether unsaturated fats cause inflammation in other situations outside of pancreatitis.",
+     "Therefore, based solely on the provided passages, it cannot be determined if unsaturated fats cause inflammation in other situations."
+    ],
+    "BA": [
+     "However, the passages do not provide information about whether unsaturated fats cause inflammation in other situations outside of pancreatitis.",
+     "They only discuss the effects of UFAs in the context of acute pancreatitis and obesity-related pancreatic damage.",
+     "Therefore, I cannot determine from the given passages whether unsaturated fats cause inflammation in other situations."
+    ]
+   },
+   "medicalsciences/ex_33847_turn_7": {
+    "stratum": "partial",
+    "B": [
+     "In the 18th and 19th centuries physicians often described hysteria, madness, and erratic behavior as caused by an \u201cirritable uterus\u201d or wandering womb, so mental\u2011type complaints were treated as physical reproductive disorders.",
+     "This habit made it common to lock women up or perform surgeries such as ovariotomy to relieve what was thought to be madness."
+    ],
+    "BA": [
+     "Because physicians routinely linked hysteria, madness, and erratic behavior to uterine or ovarian conditions, they treated what we would now recognize as mental\u2011health symptoms with surgeries, rest cures, or confinement, which reinforced the view that the symptoms were rooted in the body\u2019s reproductive parts.",
+     "This longstanding medical habit of attributing a wide range of female complaints\u2014such as anxiety, insomnia, depression and fainting\u2014to the uterus meant the phrase \u201call in their heads\u201d persisted in describing women\u2019s distress long after the concept of separate mental illness emerged."
+    ]
+   },
+   "medicalsciences/ex_33863_turn_1": {
+    "stratum": "partial",
+    "B": [
+     "We feel skin sensations easily because the skin\u2019s nerve endings constantly send pressure, temperature, pain and touch signals to the brain, and the brain normally filters out unimportant constant signals so we stay focused on what matters."
+    ],
+    "BA": [
+     "We can feel skin sensations easily because the skin\u2019s nerve endings constantly send touch, pressure, vibration, temperature and pain signals to the brain, and the brain normally filters out unimportant constant signals so we are not distracted."
+    ]
+   },
+   "medicalsciences/ex_33863_turn_3": {
+    "stratum": "partial",
+    "B": [
+     "The skin has a high density of sensory nerves that quickly send clear, specific signals to the brain, which is why we feel things on our skin easily.",
+     "This difference likely reflects an evolutionary efficiency: having many nerves in the skin allows precise detection of external stimuli, while fewer nerves inside organs suffice for routine internal functions that are continuously adjusted without needing constant conscious attention."
+    ]
+   },
+   "medicalsciences/ex_34186_turn_3": {
+    "stratum": "none",
+    "B": [
+     "In follicular lymphoma studies, the 24\u2011month POD24 period is counted from the start of the first\u2011line treatment (i.e., from when chemoimmunotherapy begins), not from any later point.",
+     "The authors note that the original definition used a different timing but most recent studies and the Clinical Trials Network now adopt the 24\u2011month mark from treatment initiation as a reasonable modification.",
+     "While the definition is generally consistent across the discussed work, the text acknowledges that the timing can be adjusted between studies\u2014some may revert to an earlier definition, but the prevailing current practice is to start counting from the day the first\u2011line regimen is started.",
+     "Thus, it is not rigidly fixed to the very first day of chemo in all papers, but most recent studies use initiation of treatment as the reference point."
+    ],
+    "BA": [
+     "Based on the passages, the 24\u2011month POD24 period is defined as 24\u202fmonths from the initiation of first\u2011line treatment (i.e., from the start of chemoimmunotherapy), not necessarily from the very first day of chemotherapy in every study.",
+     "The authors note that the original definition used a different timing but that most current studies and the Clinical Trials Network now use \u201ca definition of 24\u202fmonths from the initiation of treatment,\u201d indicating that the reference point can be adjusted between studies.",
+     "However, the passages do not describe any variability in when exactly within the first treatment cycle the count begins (e.g., day\u202f0 vs. day\u202f1); they only mention that the modification to \u201c24\u202fmonths from the initiation of treatment\u201d is reasonable and widely adopted.",
+     "Therefore, while the timing can be changed between studies (original vs. current definition), the passages do not specify whether the count can start on a day other than the first day of treatment; they only state that most people now use 24\u202fmonths from treatment initiation.",
+     "In short, the default in current use is from the start of first\u2011line therapy, and studies may adopt this definition, but the passages do not provide details on finer timing variations."
+    ]
+   },
+   "medicalsciences/ex_34711_turn_3": {
+    "stratum": "all",
+    "B": [
+     "Therefore, because HIV is recognized as the cause of AIDS, it is called a disease."
+    ],
+    "BA": [
+     "We do not have enough information from the provided passages to answer why AIDS is called a disease even though its cause (HIV) is known, because the passages do not mention AIDS specifically.",
+     "Therefore, based only on the passages, we cannot explain why AIDS is called a disease if its cause is known."
+    ]
+   },
+   "medicalsciences/ex_34711_turn_4": {
+    "stratum": "all",
+    "B": [
+     "Some syndrome names stay in use even after a cause is found because the name has become familiar and the pattern of signs and symptoms is still recognizable."
+    ]
+   },
+   "medicalsciences/ex_34711_turn_6": {
+    "stratum": "all",
+    "B": [
+     "The name helps communicate uncertainty to patients and other providers and influences what investigations or therapies are prioritized.",
+     "In everyday practice doctors may keep the syndrome label out of habit, but the terminology guides whether they look for a causative agent or apply disease\u2011directed treatment."
+    ]
+   },
+   "politics/ex_88912_turn_2": {
+    "stratum": "partial",
+    "B": [
+     "L\u00edofa uses a gold ring symbol for the badge that historically recognized people who could speak Irish well, while An\u202fDream\u202fDearg uses a white circle on a red background to show anger about L\u00edofa funding cuts and discrimination against Irish speakers.",
+     "An\u202fDream\u202fDearg\u2019s red circle was chosen specifically to represent anger, not to replace or modify L\u00edofa\u2019s emblem.",
+     "Therefore, L\u00edofa\u2019s choice of a gold ring does not change what An\u202fDream\u202fDearg is trying to say; the red circle still conveys their anger about the cuts."
+    ],
+    "BA": [
+     "They also note that the historic Irish language societies originally used a gold ring (the \u201cAn\u202fF\u00e1inne\u201d) as a badge for people who could use the language well, and that L\u00edofa currently uses a gold ring symbol.",
+     "However, none of the passages say why L\u00edofa chose a gold ring instead of the red circle used by An\u202fDream\u202fDearg, nor do they discuss whether that choice changes the meaning An\u202fDream\u202fDearg is trying to convey.",
+     "Therefore, based on the provided information, I cannot explain why L\u00edofa went with a gold ring or whether it changes what An\u202fDream\u202fDearg is trying to say."
+    ]
+   },
+   "politics/ex_88912_turn_4": {
+    "stratum": "all",
+    "B": [
+     "The founders encouraged speakers to use Irish in interactions with British officials, showing the ring as a visible marker of fluency.",
+     "Later organisations such as An F\u00e1inne and L\u00edofa revived or adapted this pin\u2011badge tradition, using gold or silver circles to signal fluency or commitment."
+    ],
+    "BA": [
+     "Over time the popularity of the rings rose and fell, with several revivals, showing that the idea of a ring badge for Irish fluency originated with those early groups.",
+     "The passages do not explain how directly those early groups influenced later protest use of the red circle, but they do establish that rings (especially the gold F\u00e1inne \u00d3ir) were the original Irish\u2011language symbols."
+    ]
+   },
+   "politics/ex_90946_turn_1": {
+    "stratum": "all",
+    "B": [
+     "The OECD decides who counts as a government employee by including workers from local, state and federal governments in their measurements.",
+     "This matters because it allows for a consistent comparison of government workforce sizes across countries, even though variables such as the degree of federalism can affect the size of the public sector.",
+     "The definition can also be somewhat imprecise, as identifying whether a person or company belongs to the public sector can be challenging."
+    ],
+    "BA": [
+     "They mention that measuring public\u2011sector employment can be somewhat imprecise and that it can be difficult to identify whether a person or company is part of the public sector because of the nature of the economy, but they do not describe the specific criteria or rules the OECD uses.",
+     "Therefore, I don\u2019t have enough information to answer how groups like the OECD decide who counts as a government employee or why that matters."
+    ]
+   },
+   "politics/ex_91112_turn_1": {
+    "stratum": "none",
+    "B": [
+     "Yes, former officials can still give useful national\u2011security advice even without classified information, because they can be briefed on matters of courtesy when their prior expertise is relevant.",
+     "The passages note that a former president or official\u2019s access to classified material is granted at the discretion of the current president, and that a former president will be briefed as a matter of courtesy if they know something about a current administration\u2019s work.",
+     "They also say that sitting presidents can decide on the spot who gets access and who does not, indicating that useful advice can be provided outside of formal classified channels.",
+     "However, the passages emphasize that revoking clearances means those individuals no longer have access to classified information, so any advice that depends on seeing or using that classified material would be limited.",
+     "Thus, former officials can offer useful, non\u2011classified advice, but they cannot rely on classified data if their clearance has been revoked."
+    ],
+    "BA": [
+     "Yes, former officials can still give useful national\u2011security advice without classified information, because the passages note that when a former president or official knows something relevant to a current administration\u2019s work, the current president may brief them as a matter of courtesy.",
+     "However, access to classified material must be granted by the sitting president; former officials cannot walk into agencies and request briefings on their own.",
+     "Thus, they can offer advice based on their prior expertise and knowledge, but they would not have access to classified details unless the current administration chooses to brief them."
+    ]
+   },
+   "politics/ex_91112_turn_3": {
+    "stratum": "all",
+    "B": [
+     "Yes, if former officials regularly have their clearances revoked for political reasons, future presidents could be inclined to use clearances more selectively, treating them as a tool of political control rather than solely a security measure.",
+     "Because the policy can shift under new administrations and because past practice has been ad hoc, repeated political revocations could normalize using clearance decisions for retaliation or messaging.",
+     "This could lead future presidents to weigh political considerations more heavily when deciding who keeps an active clearance.",
+     "However, the passages also indicate that security\u2011clearance policy improvements (e.g., Trusted Workforce\u202f2.0) may continue, so the effect would depend on how new administrations choose to apply those policies."
+    ],
+    "BA": [
+     "Yes, the pattern of revoking clearances for political reasons could affect how future presidents handle security clearances, because the passages note that presidents have broad authority to decide who gets access to classified information, but they also emphasize that such decisions are normally made at the discretion of the current president and can be ad\u202fhoc.",
+     "When a president revokes a clearance for reasons that appear political rather than security\u2011based, it may set a precedent that influences future discretion.",
+     "The passages mention that security\u2011clearance policy has seen shifts under initiatives like Trusted Workforce\u202f2.0, but they do not specify how repeated political revocations would alter policy beyond the president\u2019s discretionary power.",
+     "Therefore, while future presidents could follow the same discretionary approach, the passages do not provide details on whether repeated revocations would lead to systematic policy changes or stricter rules."
+    ]
+   },
+   "politics/ex_91249_turn_2": {
+    "stratum": "all",
+    "B": [
+     "He has been convicted in absentia of high treason and other serious crimes, and the law says a person who has been convicted of a premeditated crime and whose conviction has not been cancelled or removed cannot be nominated as a presidential candidate."
+    ],
+    "BA": [
+     "Yes, Yanukovych would not be allowed to run for president under the rules stated in passage\u202f3.",
+     "Passage\u202f1 notes that Yanukovych was sentenced in absentia to a thirteen\u2011year term for high treason and is wanted by Ukraine\u2019s prosecutor general, which qualifies as a premeditated crime.",
+     "Passage\u202f3 also requires candidates to have resided in Ukraine for the last ten years prior to the election; since Yanukovych has been living in Russia, he would not meet that residence requirement."
+    ]
+   },
+   "politics/ex_91249_turn_5": {
+    "stratum": "all",
+    "B": [
+     "Yes, a president who is removed or has their powers terminated before the end of their term can take part in an extraordinary presidential election that is called because of that termination, but only if the termination occurred for the reasons covered by the law.",
+     "However, the passage does not say that a president who is simply \u201ckicked out early\u201d for other reasons would be automatically barred; it only bars nomination in the extraordinary election that is called because the powers were terminated."
+    ],
+    "BA": [
+     "Yes, a president who is removed from office before the end of their term can be nominated as a candidate in the special election that follows the termination of their powers, according to passage\u202f4.",
+     "However, passage\u202f4 also says that a person whose powers at the post of President of Ukraine have been terminated before the term cannot be nominated as a candidate to the post of the President of Ukraine in extraordinary elections called in connection with that termination."
+    ]
+   },
+   "politics/ex_91249_turn_8": {
+    "stratum": "none",
+    "B": [
+     "Additionally, the passages do not mention any language proficiency requirement for running, so that is not relevant to this question."
+    ],
+    "BA": [
+     "Yes, a person who has only been accused of a crime but has not yet been found guilty can still run for president in Ukraine, according to passage\u202f[3].",
+     "The other passages do not address the timing of criminal accusations for Ukrainian presidential eligibility, so they do not change this conclusion."
+    ]
+   },
+   "politics/ex_91695_turn_3": {
+    "stratum": "none",
+    "B": [
+     "No, a President who moves to the District of Columbia does not lose the ability to vote for Senators or Representatives simply by registering in D.C.",
+     "The law for presidential voting allows a sitting President who moves to a new state less than 30 days before the election\u2014and does not meet that state\u2019s registration rules\u2014to still vote for President and Vice President in the state they previously resided in, either in person or by absentee ballot, provided they satisfied that state\u2019s voting requirements before moving.",
+     "For members of Congress, the general practice is to keep their home state as their official residence for voting; for example, a President or other Senator/Representative living in D.C. while in office would continue to vote back in their home state, not in D.C.",
+     "The District of Columbia does not provide voting representation in Congress for its residents, but the Uniformed and Overseas Citizens Absentee Voting Act allows U.S. citizens to vote absentee for their home\u2011state Congressional representatives from anywhere, including D.C., so moving there does not automatically strip them of Senate or House voting rights."
+    ],
+    "BA": [
+     "Based on the passages, if a President switches their registration to D.C., they would not lose the ability to vote for President and Vice President in their previous state if they meet that state's requirements before moving.",
+     "For Senators and Representatives, the passages indicate they usually keep their home state as their official residence for voting, similar to the President's situation.",
+     "Therefore, I cannot determine from the passages what would happen if a President switches their registration to D.C. regarding voting for Senators."
+    ]
+   },
+   "psychology/13_turn_5": {
+    "stratum": "none",
+    "B": [
+     "Yes, people with depression often don\u2019t enjoy things the same way because low levels of certain feel\u2011good hormones can reduce the pleasure and motivation they get from everyday activities.",
+     "The passages say that serotonin can provide a feeling of euphoria and help stave off depression, while low oxytocin levels have been linked to depressive symptoms such as postpartum depression.",
+     "Endorphins also create a sense of well\u2011being and can relieve stress, so when these hormones are low, enjoyable experiences may feel less rewarding.",
+     "Because dopamine\u2019s role is more about reinforcing behaviors rather than directly causing pleasure, low dopamine combined with low serotonin, oxytocin, or endorphins can make it harder to feel the usual enjoyment from normal activities."
+    ],
+    "BA": [
+     "Yes, people with depression may not enjoy things the same way because low levels of certain feel\u2011good hormones\u2014such as serotonin, endorphins, oxytocin, and dopamine\u2014can reduce the pleasure and sense of well\u2011being that normally accompany activities.",
+     "The passages explain that serotonin helps lift mood and can produce a feeling of euphoria, endorphins relieve pain and create a general sense of well\u2011being (including the runner\u2019s high), and oxytocin supports bonding and a warm, fuzzy feeling.",
+     "Low oxytocin levels have been linked to symptoms of depression, and boosting oxytocin through exercise, touch, or group singing can increase well\u2011being.",
+     "The passages note that dopamine\u2019s main role is to reinforce enjoyable behaviors rather than directly cause euphoria, so when dopamine levels are low it would be harder to feel the intense drug\u2011related euphoria."
+    ]
+   },
+   "psychology/50_turn_2": {
+    "stratum": "none",
+    "B": [
+     "Since undernutrition already affects health, adding a fasting regimen\u2014especially during withdrawal when appetite changes and physical stress are common\u2014could increase risks such as worsening malnutrition, low energy, and difficulty managing withdrawal symptoms."
+    ],
+    "BA": [
+     "Therefore, while undernutrition is associated with lower body weight and potentially greater vulnerability, the available information does not provide enough detail to assess whether fasting would be riskier for someone trying to quit opiates."
+    ]
+   },
+   "psychology/50_turn_4": {
+    "stratum": "none",
+    "B": [
+     "People who use drugs often have lower body weight and BMI, and they may skip meals or have poor dietary habits, which can make fasting more challenging.",
+     "Additionally, malnutrition and nutrient deficiencies are common among people who use drugs, which could intensify cravings and make fasting more difficult.",
+     "Socioeconomic factors, such as food insecurity, also play a role in making it harder for these individuals to manage fasting during recovery."
+    ],
+    "BA": [
+     "Yes, someone who already skips meals because of drug use\u2014whether from heroin, stimulants, cocaine, or other substances\u2014would likely find fasting even tougher during recovery.",
+     "The passages explain that drug use generally suppresses appetite and reduces food intake, leading to lower body weight and malnutrition, especially when drug use is intense or prolonged.",
+     "They also note that people who use drugs often have hidden nutrient deficiencies and disturbed metabolic parameters, which can make fasting more stressful.",
+     "So, based on the given information, we can say that reduced appetite from drug use would likely make fasting tougher, but we do not have information about strong cravings making it even tougher."
+    ]
+   },
+   "psychology/71_turn_3": {
+    "stratum": "none",
+    "B": [
+     "Adding more years of school as an adult tends to raise scores on specific IQ subtests\u2014such as vocabulary or math\u2014rather than producing a broad increase in general intelligence (the underlying g factor).",
+     "The study\u2019s models showed that a direct link from education to those specific subtests fit the data better than a link via general intelligence, suggesting that education improves particular skills without transferring to more general cognitive abilities like reasoning or fluid ability.",
+     "The findings are consistent with earlier observations that working\u2011memory training improves working\u2011memory tasks but does not generally improve unrelated skills such as reasoning."
+    ],
+    "BA": [
+     "Yes, adding more years of school as an adult can raise scores on specific IQ subtests\u2014such as vocabulary or math\u2014because education improves those particular skills."
+    ]
+   },
+   "psychology/73_turn_1": {
+    "stratum": "none",
+    "B": [
+     "One way to remember steps for routines such as math formulas is to use mnemonics, which are memory techniques that connect items together (Passage\u202f1).",
+     "It is also important to understand the formula in a real\u2011world context and give a general explanation rather than just memorizing it (Passage\u202f3).",
+     "Understanding the function or equation and being able to explain it supports retention of the routine steps (Passage\u202f3).",
+     "Rote learning can also help with formula retention, but it is most effective when combined with understanding and mnemonic linking (Passage\u202f4\u20115)."
+    ],
+    "BA": [
+     "One way to remember steps for routines like math formulas, instead of just facts, is to use mnemonics, which are memory techniques that connect items together (Passage\u202f1).",
+     "It is also important to understand the formula in a real\u2011world context and give a general explanation of its function or equation (Passage\u202f3).",
+     "Rote learning can help retain formulas by quickly recalling the information and laying a foundation for deeper understanding (Passage\u202f4 and\u202f5)."
+    ]
+   },
+   "psychology/94_turn_2": {
+    "stratum": "all",
+    "B": [
+     "Yes, the Sensation Seeking Scale (SSS-V) would likely pick up on risky driving behavior in veterans who want to feel stressed again, because the passages mention that high sensation seekers are more likely to engage in speeding and ignore traffic rules."
+    ],
+    "BA": [
+     "Yes, the Sensation Seeking Scale (SSS-V) would likely pick up on risky driving behavior in veterans who want to feel stressed again, because the passages mention that high sensation seekers are more likely to engage in speeding and ignore traffic rules, which are forms of risky driving.",
+     "However, the passages do not specify whether the scale directly measures or identifies veterans' desire to feel stressed again, so we cannot confirm if it captures that particular motivation."
+    ]
+   },
+   "psychology/94_turn_5": {
+    "stratum": "all",
+    "B": [
+     "This is because sensation seeking includes a facet called disinhibition, which describes a preference for \u201cout of control\u201d activities such as wild parties, drinking, and breaking rules.",
+     "Since impulsivity overlaps with the disinhibition component, someone who is naturally more impulsive will find it easier to return to those risky habits after leaving a high\u2011stress situation.",
+     "The trait also predicts higher tolerance for stimulation, so routine or low\u2011arousal environments can feel boring, prompting a search for the excitement they once sought."
+    ]
+   },
+   "robotics/14_turn_1": {
+    "stratum": "none",
+    "B": [
+     "Yes, PlotJuggler can be used to visualize and compare odometry paths from ROS\u202f2 bag files.",
+     "It supports loading bag messages and displaying time\u2011series data such as pose or twist from odom topics, so you can play the same bag multiple times or overlay different odometry streams in the same view.",
+     "While PlotJuggler does not perform automatic numerical comparison (e.g., computing distances or errors), you can visually inspect jumps, drift, and stability of the paths directly in the GUI.",
+     "The tool was mentioned in the conversation as a convenient way to analyze the EKF output and odometry behavior from the bag file.",
+     "Therefore, you can use PlotJuggler to directly compare odometry paths from ROS\u202f2 bag files by loading the bag and plotting the relevant odom or gps topics."
+    ],
+    "BA": [
+     "Yes, PlotJuggler can be used to visualize and compare odometry paths from ROS2 bag files, as mentioned in passage [5] where PlotJuggler is listed as a tool for time series visualization.",
+     "The user has already used PlotJuggler for log analysis (passage [4]) and seeks to compare odometry paths directly."
+    ]
+   },
+   "robotics/14_turn_2": {
+    "stratum": "none",
+    "B": [
+     "Setting up PlotJuggler for ROS2 bag files is usually straightforward, especially if you install the snap version that supports ROS2.",
+     "The snap can be installed with `sudo snap install plotjuggler` on Ubuntu 22.04, which includes ROS2 support.",
+     "You can then open ROS2 bag files directly in PlotJuggler or subscribe to ROS2 topics for visualization.",
+     "The tool is well integrated with ROS2, making it easy to load and analyze odometry data from bag files.",
+     "While there are some configuration details to consider (such as EKF behavior), loading and visualizing the data itself does not require complex setup."
+    ],
+    "BA": [
+     "Based on the passages, PlotJuggler works with ROS2 bag files and can be installed via snap (`sudo snap install plotjuggler` for ROS2 support on Ubuntu\u202f22.04).",
+     "Loading a ROS2 bag file or subscribing directly to ROS2 topics is supported, so getting PlotJuggler set up for ROS2 bags is usually straightforward.",
+     "The passages do not mention any special or difficult steps beyond installing the snap and opening the bag file, so it is not particularly tricky."
+    ]
+   },
+   "robotics/28_turn_3": {
+    "stratum": "none",
+    "B": [
+     "The passages indicate that ros_gz_bridge is the package that provides the network bridge for exchanging messages between ROS\u202f2 and Gazebo Transport, and that it supports only certain message types (you need to check the README).",
+     "They also describe how to modify package.xml, CMakeLists.txt, launch files and SDFormat/model files to use ros_gz instead of gazebo_ros_pkgs, and how to bridge the relevant topics (e.g., /ocean_current, /particles2, /time_creation) with the correct ros_type_name and gz_type_name and direction.",
+     "The current status notes that the particle plume works in ROS\u202f2 when the bridge is set up, implying that proper bridging works when the bridge is correctly configured.",
+     "Using the Humble branch (which is compatible with Gazebo Garden) and rebuilding ros_gz_bridge accordingly should therefore allow the messages to be published."
+    ],
+    "BA": [
+     "Additionally, the current status mentions that the Particle Plume is working in ROS2 and compatible with Gazebo Garden."
+    ]
+   },
+   "robotics/43_turn_1": {
+    "stratum": "partial",
+    "B": [
+     "In Gazebo simulations, separating gzserver and gzclient allows the server (gzserver) to run the physics logic and simulation without the 3D rendering, while the client (gzclient) is responsible for rendering the physics state on the screen using 3D libraries.",
+     "This separation means that gzserver can run off-display simulations on its own, without needing the GUI client.",
+     "When using C++, you can start the simulation with gzserver alone for off-display runs, and separately start gzclient to display the GUI if needed.",
+     "The passages indicate that gzclient is the front-end counterpart responsible for rendering, so starting gzclient connects it to the running simulation to show the GUI.",
+     "This setup lets you run the server and client on separate machines or processes, improving simulation performance and allowing GUI display when desired."
+    ],
+    "BA": [
+     "In Gazebo simulations, separating gzserver and gzclient allows the server (gzserver) to run the physics logic and simulation without the GUI client (gzclient), while the client is responsible for rendering the physics state on the screen using 3D libraries.",
+     "This separation means that gzserver alone can run off\u2011display simulations, and gzclient can be started separately to display the GUI when desired."
+    ]
+   },
+   "robotics/43_turn_2": {
+    "stratum": "partial",
+    "B": [
+     "The gzserver process handles the simulation logic and physics, while the gzclient process is responsible for rendering the physics state on the screen using 3D libraries.",
+     "This separation allows gzclient and gzserver to run on separate machines if needed, providing better performance for actual simulations without being affected by 3D rendering.",
+     "When you run the gazebo command, it automatically starts both processes, ensuring the GUI is displayed alongside the simulation."
+    ],
+    "BA": [
+     "In passage\u202f[1] it is explained that Gazebo normally runs in a client and server process, with the server handling physics and the client rendering the GUI."
+    ]
+   },
+   "robotics/75_turn_1": {
+    "stratum": "all",
+    "B": [
+     "This installs all realsense2\u2011related ROS\u202f2 packages for the Humble distribution.",
+     "The option is only available for Humble (and Iron); it is not supported for the EOL Foxy distro."
+    ],
+    "BA": [
+     "The option mentions that the Foxy EOL distro is not supported by this apt installation method, but Humble is fully supported.",
+     "No additional steps like downloading SDK source or building are required for the official package installation via apt.",
+     "If you prefer to build from source instead of using the binary packages, follow the source\u2011install instructions provided separately."
+    ]
+   },
+   "robotics/78_turn_3": {
+    "stratum": "partial",
+    "B": [
+     "The passages also note that ideally one would like to pass `use_sim_time` as a launch argument at a higher level, but due to how launch files are processed, simply dropping a `LaunchConfiguration` variable like `use_sim_time` won\u2019t work in the current setup.",
+     "So the practical workaround remains editing `launches.py` to set `use_sim_time` to `True` when simulating."
+    ],
+    "BA": [
+     "The passages note that simply adding a launch argument for\u202f`use_sim_time`\u202fwon\u2019t work because launch files process\u202f`LaunchConfiguration`\u202fvariables in that way."
+    ]
+   },
+   "robotics/78_turn_4": {
+    "stratum": "none",
+    "B": [
+     "That change is what makes the simulation execute trajectories when `use_sim_time` is not passed directly from the higher\u2011level launch argument.",
+     "Additionally, before launching you need to export `RMW_IMPLEMENTATION=rmw_cyclonedds_cpp` so the DDS runtime works correctly."
+    ]
+   },
+   "robotics/9_turn_2": {
+    "stratum": "all",
+    "B": [
+     "It includes a serial_server.py node that publishes ROS\u202f2 topics and sends serial messages to the client, and a virtual_serial_client.py (or similar client script) that runs on the Arduino and reacts to received characters.",
+     "The repository\u2019s README and testing_instructions.md describe how to modify the scripts for your specific needs.",
+     "This approach works when ros2arduino is not available or supported."
+    ],
+    "BA": [
+     "Yes, the repository\u202fros2_serial_interface\u202fprovides exactly what you need.",
+     "It contains a serial\u202fserver\u202fnode (serial_server.py) that runs on the ROS\u202f2 side (e.g., on a Raspberry\u202fPi) and a serial\u202fclient\u202fprogram (virtual_serial_client.py) that runs on the Arduino\u202fMega.",
+     "The server publishes ROS\u202f2 topics that encode the data you want to send; the client reads those messages over a virtual serial port and executes the corresponding action on the MCU.",
+     "Launch files such as\u202fserial_server_launch.py\u202fand scripts like\u202fvirtual_serial_setup.py\u202fhelp set up the virtual serial port and start the nodes."
+    ]
+   },
+   "robotics/9_turn_3": {
+    "stratum": "all",
+    "B": [
+     "To get the Arduino\u202fMega talking to ROS\u202f2 when ros2arduino isn\u2019t supported, use the ros2_serial_interface bridge.",
+     "The Arduino firmware should listen for a specific character or packet from the serial server and perform the intended action (e.g., react to the character\u202f'w').",
+     "Start the server with `ros2 run ros2_serial_interface serial_server` or the launch command, then start the client on the Mega; the two communicate over a virtual serial link managed by ROS\u202f2.",
+     "This minimal setup lets the ROS\u202f2 node send commands to the Mega and receive any status the Mega emits."
+    ],
+    "BA": [
+     "To get the Arduino\u202fMega talking to ROS\u202f2 when ros2arduino isn\u2019t supported, you can use the ros2_serial_interface bridge.",
+     "The interface consists of a serial server (which runs on a ROS\u202f2 node such as a Raspberry\u202fPi) and a serial client (the Arduino\u202fMega).",
+     "The serial client is programmed to listen for specific characters or commands (for example, receiving the character\u202f'w' and performing a predefined action), while the serial server sends those characters through ROS\u202f2 topics/services.",
+     "You start the serial server with `ros2 run ros2_serial_interface serial_server` (or via `ros2 launch ros2_serial_interface serial_server_launch.py`), and run the Arduino sketch that implements the client logic to react to the incoming serial messages.",
+     "The passages describe this basic two\u2011part setup but do not detail wiring, pin selection, or the exact Arduino sketch code needed, so you would need to write the client routine that interprets the serial commands."
+    ]
+   },
+   "robotics/9_turn_4": {
+    "stratum": "all",
+    "B": [
+     "Yes, there are a few practical limitations you should keep in mind when using the serial bridge setup between ROS\u202f2 and an Arduino\u202fMega (or any similar microcontroller).",
+     "The serial client\u2014your Arduino\u2014must be programmed to listen for a specific character or message (for example, the letter\u202f\u2018w\u2019) and perform a predefined action when it receives it; it cannot interpret arbitrary ROS topics or messages on its own.",
+     "On the ROS\u202f2 side, the serial server node (e.g., `serial_server.py` or `virtual_serial_server.py`) handles sending those characters over the serial link, but it relies on both ends agreeing on the exact format (such as a single character or a short fixed\u2011length string).",
+     "Because the Arduino has limited SRAM and processing power, it should avoid large payloads or many simultaneous publishers/subscribers\u2014messages should be kept short and simple.",
+     "In short, design the communication to exchange only the minimal, known command/response pattern that the Arduino can reliably handle."
+    ],
+    "BA": [
+     "Yes, there are some limitations you should watch out for with this serial setup.",
+     "According to the passages, the serial client (like your Arduino\u202fMega) must be programmed to listen for a specific input (e.g., a character such as\u202f'w') and perform a predefined action when it receives that input.",
+     "Likewise, the serial server (the ROS\u202f2 side) must know what the client will do in response.",
+     "The ROS\u202fserial implementation (rosserial) has a default maximum message size and limits on the number of publishers/subscribers (up to 25), and the buffer size is typically 512\u202fbytes.",
+     "Because an Arduino\u202fMega has limited SRAM, these defaults can become restrictive if you try to send or store large messages or many simultaneous topics.",
+     "In short, keep messages small, avoid exceeding the publisher/subscriber limits, and be mindful of the MCU\u2019s memory when designing your protocol.",
+     "The passages do not specify exact SRAM numbers for the Mega, so you should verify that your messages and buffer usage fit within the available memory on your particular board."
+    ]
+   },
+   "sustainable_living/13_turn_3": {
+    "stratum": "all",
+    "B": [
+     "Mixing patches of lawn with mulched spots can help save water and still look good because xeriscaping principles encourage using less water and reducing maintenance.",
+     "Under xeriscaping, the vegetation used is indigenous to the area, which requires less assistance with irrigation or fertilization compared to traditional lawns.",
+     "While occasional weeding and mulching are needed, xeriscaping overall requires far less time and effort to maintain.",
+     "This approach eliminates negative effects like lawn clippings contributing to landfill waste and reduces fertilizer use, which helps lower maintenance costs and pollution.",
+     "Thus, incorporating mulched spots alongside smaller lawn areas aligns with xeriscape goals of water conservation and aesthetic appeal."
+    ],
+    "BA": [
+     "Mixing patches of lawn with mulched spots can help save water and still look good, according to the passages.",
+     "Xeriscaping principles suggest using native plants that require less water and maintenance, and mulching helps retain moisture and reduce the need for frequent watering.",
+     "However, since mulching is encouraged in xeriscaping to remain on the greenspace and reduce fertilizer use, it is reasonable to infer that mulched spots could help save water when combined with lawn areas.",
+     "The passages also note that xeriscaping eliminates negative effects like lawn clippings contributing to landfill waste and urban runoff pollution, which supports the idea of a good appearance when using mulched spots alongside lawn patches."
+    ]
+   },
+   "sustainable_living/19_turn_2": {
+    "stratum": "all",
+    "B": [
+     "Yes, applying the rules only to 2021\u20132026 model years would result in a smaller overall emissions bump compared to applying them through later model years.",
+     "The tables show that total CO2 emissions attributable to the lifetime of the vehicle fleet increase gradually over time, reaching 867\u202fmillion metric tons by 2029 when the rules are applied through the full 1977\u20112029 range.",
+     "Thus, restricting the standards to a shorter horizon reduces the magnitude of the emissions bump."
+    ],
+    "BA": [
+     "Yes, applying the rules only to 2021\u20132026 model years would result in a smaller overall emissions bump compared to applying them through 2029.",
+     "The passages show that the total CO2 emissions change attributable to the lifetime of the vehicle fleet under the CO2 program is 867.2\u202fmillion metric tons over the full 1977\u20112029 period.",
+     "In the same table the cumulative CO2 change through earlier years (e.g., up to 2020) is much smaller (e.g., 108.7\u202fmmt by 2021 and 731.0\u202fmmt by 2026), indicating that extending the rules beyond 2026 adds substantially more CO2 over the fleet\u2019s lifetime.",
+     "Therefore, limiting the rules to 2021\u20112026 would produce a smaller emissions increase than letting them apply through 2029.",
+     "The passages do not provide a direct comparison of the bump for exactly 2021\u20112026 versus a longer horizon, but the cumulative totals clearly increase as more model years are included, supporting the conclusion that a shorter application period yields a smaller bump."
+    ]
+   },
+   "sustainable_living/19_turn_4": {
+    "stratum": "all",
+    "B": [
+     "The standards for model years\u202f2021\u20112026 are intended to apply only to those years; the agencies propose to keep the MY\u202f2020 fuel\u2011economy and CO\u2082 standards in place through MY\u202f2026.",
+     "After MY\u202f2026 the standards are expected to change again\u2014either become more stringent or be adjusted\u2014so the specific changes made for 2026 do not automatically carry forward unchanged into cars made after that year.",
+     "In other words, the 2026 rule set is not locked in permanently; the fleet\u2019s fuel\u2011economy and CO\u2082 profile is expected to shift again once the post\u20112026 standard schedule takes effect."
+    ],
+    "BA": [
+     "Under the final standards, more new vehicles are sold and used vehicles are scrapped faster, which shifts the distribution of miles driven away from older vehicles and toward newer ones.",
+     "By 2036, the fleet becomes saturated with new vehicles because of increased sales in earlier years, so even the newest vehicles in the fleet drive a smaller share of non\u2011rebound miles.",
+     "The agencies proposed to keep the MY\u202f2020 standards through MY\u202f2026, but the analysis shows that the effects of the standards\u2014such as faster scrappage and more new\u2011vehicle sales\u2014can persist beyond 2026 as the fleet composition continues to change.",
+     "However, the passages do not specify whether the exact regulatory stringency of the 2026 rule itself continues unchanged after 2026; they only describe how fleet turnover and vehicle ages respond under the final standards."
+    ]
+   },
+   "sustainable_living/19_turn_5": {
+    "stratum": "all",
+    "B": [
+     "Yes, the tables show how the extra CO\u2082 emissions build up year by year under the new rules.",
+     "For upstream emissions (fuel production and distribution), the cumulative change starts at \u201310.1\u202fmillion metric tons for the 1977\u20112016 fleet and then rises gradually, reaching 136.1\u202fmillion metric tons by MY\u202f2025 and continuing through MY\u202f2029.",
+     "Thus, the extra emissions increase gradually each model\u2011year cohort and reach the overall 867\u202fmillion\u2011metric\u2011ton total by the end of the 2029 fleet."
+    ],
+    "BA": [
+     "Yes, the table shows how the extra CO\u2082 emissions build up year by year under the new rules.",
+     "It lists the change in total CO\u2082 (in million metric tons) for each model year from 2017 through 2026, with the largest increase appearing in 2026 (about 18.9\u202fmillion metric tons), and the cumulative total through 2029 reaching roughly 867\u202fmillion metric tons.",
+     "The table separates upstream emissions (from fuel production and distribution) and tailpipe emissions, and adds them together to give the total change for each model year.",
+     "So you can see the yearly contribution and how it accumulates over the fleet\u2019s lifetime.",
+     "The table does not give a year\u2011by\u2011year breakdown for calendar years beyond the model\u2011year columns, so you cannot see exactly how the emissions add up each calendar year after 2026 from this information."
+    ]
+   },
+   "sustainable_living/3_turn_3": {
+    "stratum": "none",
+    "B": [
+     "Based on the information provided, lithium makes up about 0.002 percent of Earth's crust, which corresponds to roughly 20 to 70 parts per million by weight.",
+     "Most of the useful lithium comes from specific rocks like granites and pegmatites, where minerals such as spodumene, petalite, and lepidolite are found.",
+     "In 2019, world production of lithium from spodumene was around 80,000 tonnes per year, primarily from pegmatite sources like the Greenbushes pegmatite in Australia.",
+     "Lithium from brine sources, such as Chile's Salar de Atacama, can reach a concentration of up to 6% after solar evaporation.",
+     "Therefore, mining lithium from these concentrated sources means you don't need to dig up large chunks of the crust; instead, you focus on these specific rock types or brine deposits."
+    ],
+    "BA": [
+     "Based on the passages, we know lithium makes up about 0.002\u202fpercent of Earth\u2019s crust, which corresponds to roughly 20\u201370\u202fparts per million by weight.",
+     "Most useful lithium comes from granites and pegmatites that contain minerals such as spodumene, petalite and lepidolite, so mining targets those specific rock types rather than digging large chunks of the crust.",
+     "The passages give production figures (for example, about 80,000\u202ft of lithium from spodumene in 2019) and describe how brine from places like Chile\u2019s Salar de Atacama is processed to obtain lithium compounds.",
+     "However, the passages do not provide information on how much battery material would be needed to cover four months of use, nor do they give a specific amount of lithium required for that period.",
+     "Therefore, I do not have enough information from the passages to answer whether a massive amount of battery material would be needed to cover four months."
+    ]
+   },
+   "sustainable_living/3_turn_4": {
+    "stratum": "none",
+    "B": [
+     "Based on the passages, a typical lithium\u2011ion battery contains about 7\u202f% lithium (as lithium\u2011carbonate equivalent) and the rest of the battery weight is made up of cobalt, nickel, manganese, copper, aluminum and graphite.",
+     "Because lithium makes up only roughly 7\u202f% of the battery\u2019s weight, one kilogram of finished battery material would contain roughly 70\u202fgrams of lithium (plus the other 930\u202fg of cathode, anode, current collectors, etc.).",
+     "The passages do not give a direct energy\u2011density figure for the battery, but they do note that the battery\u2019s composition is dominated by these metal\u2011oxide cathode materials and graphite anode, which together store the electrical energy."
+    ],
+    "BA": [
+     "Based on the passages, we know that a typical lithium\u2011ion battery contains about 7\u202f% lithium (as lithium\u2011carbonate equivalent) and the remaining materials (copper, nickel, manganese, aluminum, graphite and others) make up the rest of the battery weight.",
+     "The passages do not give any figures for the energy density (e.g., watt\u2011hours per kilogram) of the battery or how much energy can be stored in one kilogram of battery material."
+    ]
+   },
+   "sustainable_living/3_turn_5": {
+    "stratum": "none",
+    "B": [
+     "Based on the information provided, lithium makes up about 0.002 percent of Earth's crust, which corresponds to roughly 20 to 70 parts per million by weight.",
+     "Lithium-ion batteries can store about 100 to 250 watt-hours of energy per kilogram.",
+     "While lithium is a small component of batteries\u2014about 7 percent of the battery's weight\u2014the batteries themselves contain many other materials.",
+     "To cover the world's needs for four winter months would require a large amount of battery material, not just lithium, because batteries store only a portion of their energy in lithium and need other components like cobalt, nickel, manganese, copper, aluminum, and graphite.",
+     "The exact amount needed depends on the total energy demand during those four months and the efficiency of the battery system."
+    ],
+    "BA": [
+     "Based on the passages, we know that a kilogram of lithium\u2011ion batteries can store roughly 100\u202f\u2013\u202f250\u202fW\u00b7h of energy.",
+     "The conversation also notes that lithium itself makes up only about 7\u202f% of a battery\u2019s weight, while the rest of the battery consists of other materials such as cobalt, nickel, manganese, copper, aluminum, graphite, etc.",
+     "The passages give the typical concentration of lithium in Earth\u2019s crust (about 20\u202f\u2013\u202f70\u202fppm by weight or roughly 0.002\u202f% of the crust) and mention that useful lithium is found mainly in granites and pegmatites, but they do not provide global lithium reserves, total lithium\u2011ion battery production, or the world\u2019s energy demand for winter months.",
+     "Because the passages lack information on how much lithium\u2011ion battery material would be needed to meet the planet\u2019s winter\u2011energy requirement, we cannot determine whether the stored energy in a kilogram of batteries would cover the whole world\u2019s needs for four winter months.",
+     "In short, the available passages do not contain enough data to answer that part of the question."
+    ]
+   },
+   "sustainable_living/62_turn_2": {
+    "stratum": "none",
+    "B": [
+     "Based on the passages, a healthy person can generate around 200\u202fwatts while biking for an hour, and top athletes can reach up to about 500\u202fwatts.",
+     "Typical residential electricity use for an apartment varies widely, but it generally amounts to several kilowatt\u2011hours per day."
+    ],
+    "BA": [
+     "The passages do not give a typical size or energy use for an apartment, so we cannot determine how many watt\u2011hours an average apartment needs.",
+     "Without information on the apartment\u2019s energy consumption, we cannot calculate exactly whether it would be possible, but the available data suggest that powering a whole apartment solely by pedaling would be far beyond what one person can generate."
+    ]
+   },
+   "sustainable_living/75_turn_1": {
+    "stratum": "none",
+    "B": [
+     "They only say to pour the grease into a container and refrigerate it, note that the flavor depends on the bacon, and suggest various cooking uses such as seasoning greens, beans, dressings, or replacing butter in baked goods.",
+     "No instructions for cleaning, filtering, or removing flavor before soap or candle making are provided."
+    ],
+    "BA": [
+     "They only explain how to save the grease, note that its flavor depends on the bacon, and suggest various cooking uses (roasted vegetables, grilled cheese, gravy, dressings, baking substitutions).",
+     "Because no instructions for cleaning, filtering, or removing flavor before soap or candle making are provided, I don\u2019t have enough information to answer that part of the question."
+    ]
+   },
+   "biology/13_turn_2": {
+    "stratum": "none",
+    "BA": [
+     "In roots, high concentrations of auxin move to the lower side, suppressing growth there and allowing the root to curve downward.",
+     "In shoots, auxin also accumulates on the lower side but promotes cell expansion there, causing the shoot to curve upward.",
+     "This differential auxin distribution helps maintain a balanced growth pattern around the tree."
+    ]
+   },
+   "biology/13_turn_5": {
+    "stratum": "none",
+    "BA": [
+     "The same principle applies to roots, where auxin moves to the lower side in response to gravity, causing roots to grow downward.",
+     "However, the passages do not specify how quickly or how much a tree shifts branch growth when sunlight changes suddenly on one side."
+    ]
+   },
+   "drones/ex_2782_turn_3": {
+    "stratum": "partial",
+    "BA": [
+     "FPV cameras are designed to minimize processing of the image sensor data in order to keep latency low."
+    ]
+   },
+   "medicalsciences/ex_32524_turn_1": {
+    "stratum": "all",
+    "BA": [
+     "Suboptimal catheter placements (grade\u202f3) occurred in 15\u202f% of procedures in group\u202f1 and 5.4\u202f% in group\u202f2, which could involve passing through eloquent brain tissue and might cause damage."
+    ]
+   },
+   "medicalsciences/ex_33847_turn_2": {
+    "stratum": "all",
+    "BA": [
+     "They also mention that hysteria, which included many varied symptoms, was used as a medical explanation for 'everything that men found mysterious or unmanageable in women.' This suggests that women's normal emotions or behaviors might have been pathologized under the umbrella of uterine disease.",
+     "However, the passages do not explicitly state the proportion or certainty of how many women were mislabeled this way."
+    ]
+   },
+   "politics/ex_91144_turn_3": {
+    "stratum": "partial",
+    "BA": [
+     "The available data show that protests have been persistent and expanding since 2017, with notable surges in 2018, 2020, and 2025, indicating ongoing growth rather than a lack of time to develop."
+    ]
+   },
+   "psychology/12_turn_1": {
+    "stratum": "all",
+    "BA": [
+     "The other passages talk about regret, negativity bias, moral reasoning, and the mere\u2011exposure effect but do not explain why people avoid extreme options and pick something in the middle."
+    ]
+   }
+  },
+  "note": "strata: how much of the turn's gold evidence is in the retrieved top 5; 'none' = no gold passage retrieved"
+ }
+}

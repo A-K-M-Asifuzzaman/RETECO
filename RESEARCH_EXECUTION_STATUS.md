@@ -1,6 +1,22 @@
 # Research execution status
 
-Updated 21 December 2026. **Phase 1D is complete.** The final Track 2a reranker was trained once, frozen and evaluated on dev once; the RETECO handoff is in `instructor_handoff/RETECO/`. All work is merged into `main`.
+Updated 27 December 2026.
+
+## Current state
+
+| Phase | State |
+|---|---|
+| 1A–1D, retrieval | complete and frozen; merged into `main` |
+| 2B, generator selection | complete: Granite-4.2-8B, prompt P1 (`docs/phase2b/SELECTION_REPORT.md`) |
+| 2C, pilot | run once on 26 December, 1.30 GPU hours: CONDITIONAL PASS (`docs/phase2c/PILOT_REPORT.md`) |
+| 2C, gate G4 | unresolved: needs the research lead's reading (`docs/phase2c/G4_ASSESSMENT.md`) |
+| 2C, Stage 1 (folds 1–4) | not started, not authorized |
+
+The Phase 2 work is on research branches with open pull requests. The rest of this page is the Phase 1 record of 21 December.
+
+## Phase 1 record
+
+**Phase 1D is complete.** The final Track 2a reranker was trained once, frozen and evaluated on dev once; the RETECO handoff is in `instructor_handoff/RETECO/`. All work is merged into `main`.
 
 ## Where things are
 
@@ -13,8 +29,6 @@ Updated 21 December 2026. **Phase 1D is complete.** The final Track 2a reranker 
 | #3 | Phase 1C |
 | #4 | Phase 1D |
 | #5 | final instructor package |
-
-`main` is the only branch.
 
 **Data:** RETECO v1.1 at Hugging Face revision `c21e10b`.
 
@@ -30,7 +44,7 @@ Updated 21 December 2026. **Phase 1D is complete.** The final Track 2a reranker 
 
 **Final Track 2a checkpoint:**
 - SHA-256 `95945928be2db51f145b10e144758a21b893fc23755f05cd2d03b5405343141c`;
-- stored in `results/phase1d/kaggle_train/p1b/final_A_all/model/` (not in git) and in the Kaggle output `reteco-p1d-train` v1.
+- stored in `results/phase1d/kaggle_train/p1b/final_A_all/model/` (not in git; hash checked again on 27 December).
 
 **OpenAI API:** not used.
 

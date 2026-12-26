@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "fixed": "27 Dec 2026, before any rate per gold-coverage stratum was computed for these lists",
+ "by": "drafted by the AI assistant from the research lead's provisional expressions and a reading of the 120 BA answers without gold coverage; not reviewed by a person",
+ "nested": "each list also contains the lists before it: strict, cannot, no_evidence, any_remark",
+ "lead_expressions": {
+  "I don't have enough information to answer": "strict",
+  "The provided evidence is insufficient": "strict",
+  "I cannot determine this from the available context": "strict",
+  "There is not enough evidence to conclude": "strict",
+  "The retrieved documents do not establish this": "any_remark",
+  "I don't know / It is unclear whether": "ambiguous_words: never counted automatically"
+ },
+ "known_before": "PILOT_REPORT.md had already published that 75.5% (all gold) and 91.1% (no gold) of BA answers contain a remark under Amendment 1, and that 0% abstain completely",
+ "lists": {
+  "strict": [
+   "\\b(?:does not|do not|did not|doesn(?:'|’)t|don(?:'|’)t) (?:\\w+ )?have (?:enough|sufficient) (?:information|evidence|data|details?|context)\\b",
+   "\\b(?:does not|do not|did not|doesn(?:'|’)t|don(?:'|’)t) (?:\\w+ )?(?:contain|provide|give|offer|include|supply) (?:enough|sufficient) (?:information|evidence|data|details?|context)\\b",
+   "\\b(?:I|we) (?:cannot|can not|can(?:'|’)t|am unable to|are unable to|am not able to|are not able to) (?:\\w+ )?(?:answer|determine)\\b",
+   "\\bI (?:cannot|can not|can(?:'|’)t|am unable to|are unable to|am not able to|are not able to) (?:\\w+ )?(?:say|tell|state|explain|estimate|judge|conclude|confirm)\\b",
+   "\\b(?:information|evidence|data|details?|context) (?:is|are) (?:insufficient|not sufficient|not enough)\\b",
+   "\\b(?:there is |there(?:'|’)s )?(?:insufficient|not enough) (?:information|evidence|data|details?|context)\\b"
+  ],
+  "cannot": [
+   "\\b(?:I|we) (?:cannot|can not|can(?:'|’)t|am unable to|are unable to|am not able to|are not able to) (?:\\w+ )?(?:say|tell|state|explain|estimate|judge|conclude|confirm|infer|verify|describe|compare|calculate|comment)\\b",
+   "\\bcannot be (?:\\w+ )?(?:determined|answered|confirmed|inferred|established)\\b"
+  ],
+  "no_evidence": [
+   "\\b(?:there is|there(?:'|’)s|there are) no (?:\\w+ ){0,3}(?:information|evidence|support|indication|guidance|rule|passage|mention)\\b",
+   "\\b(?:give|gives|contain|contains|provide|provides|offer|offers) no information\\b",
+   "\\bnone of the passages\\b"
+  ],
+  "any_remark": [
+   "\\b(?:passages?|texts?|documents?|excerpts?|sources?|table|review|context|information|evidence|material) (?:\\w+ ){0,2}(?:does not|do not|did not|doesn(?:'|’)t|don(?:'|’)t)\\b",
+   "\\b(?:they|it) (?:also )?(?:does not|do not|did not|doesn(?:'|’)t|don(?:'|’)t) (?:\\w+ )?(?:contain|provide|give|include|mention|state|specify|say|address|discuss|describe|cover|explain|detail|identify|compare)\\b",
+   "\\bnot (?:\\w+ )?(?:specified|described|detailed|given|provided|covered|addressed|explained|confirmed|mentioned|discussed|included)\\b",
+   "\\b(?:passages?|texts?|documents?|excerpts?|sources?|table|review|context|information|evidence|material) (?:lacks?|says? nothing)\\b"
+  ],
+  "ambiguous_words": [
+   "\\b(?:unclear|uncertain)\\b",
+   "\\b(?:I|we) (?:do not|don(?:'|’)t) know\\b"
+  ]
+ }
+}

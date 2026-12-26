@@ -7,13 +7,14 @@ and tested on made-up outputs only (tests/test_p2c_stage1_analyze.py). CPU, trai
 3. Error propagation (B - ORACLE), hallucination, abstention, answer length, and optionally retrieval (A).
 4. The registered BA rule: non-inferiority on J1 and J2 macro (0.02) and J1 completeness and correctness (0.05), and fewer
    unsupported sentences against the gold passages on the no-gold turns (one-sided p < 0.05). Otherwise B is kept.
+5. The same rule with the abstention-aware count (docs/phase2c/AMENDMENT_1_ABSTENTION.md), next to the registered one. BA
+   replaces B only if both say so; if they disagree the result is PROTOCOL-SENSITIVE and B is kept.
 Where the plan is silent (choices made here, before any output):
 - an invalid judge score is never imputed: the pair is left out and counted, and the rule must also hold with every such pair
   set to the worst value for BA. If it holds only without them, the result is NOT SETTLED and B is kept;
 - the plan's "non-gold passages at a fixed gold count" cannot vary: every turn has exactly five passages. The breakdown by the
-  number of gold passages in the top 5 is reported instead;
-- with --phrases, unsupported sentences are also counted without abstention sentences. Descriptive only: the rule uses the
-  registered count, in which "I do not have enough information" can itself count as an unsupported sentence.
+  number of gold passages in the top 5 is reported instead.
+ORACLE has no per-sentence flags from Phase 2B, so B - ORACLE uses the registered sentence count only.
 C2 is not covered; it needs its own approval. Without C2 the Holm family has one member.
 usage: p2c_stage1_analyze.py --out_dirs DIR [DIR ...] --commit SHA --oracle_judge DIR(with J1/, J2/) --out file.json
          [--systems B CL BA] [--oracle_rejudge DIR] [--phrases phrases.json]
@@ -23,8 +24,8 @@ from concurrent.futures import ProcessPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = f"{HERE}/.."; sys.path[:0] = [f"{HERE}/../src", HERE]
 from p2b_analyze import DIMS, conv, load, means, per_turn  # noqa: E402
-from p2b_metrics import SENT  # noqa: E402
 from p2c_build import CONDITIONS, JUDGES, generators  # noqa: E402
+from reteco import abstention as AB  # noqa: E402
 from reteco.stats import paired_test  # noqa: E402
 
 WINNER = "granite42_8b"
@@ -33,7 +34,7 @@ ORACLE, DRIFT = f"S_{WINNER}_P1", f"ORACLE_{WINNER}"
 JUDGED = {"J1": ("B", "CL", "BA"), "J2": ("B", "BA")}
 MARGIN = {("J1", "macro"): 0.02, ("J2", "macro"): 0.02, ("J1", "completeness"): 0.05, ("J1", "correctness"): 0.05}
 DRIFT_MACRO, DRIFT_DIM = 0.02, 0.05
-STRATA = ("none", "partial", "all")
+MIN_EVALUABLE, MAX_FALSE_ABSTENTION = 0.5, 0.15  # Amendment 1: share of no-gold turns with a claim from both; full abstention on all-gold turns (the G4 limit)
 
 
 def registered():
@@ -138,13 +139,33 @@ def ba_rule(q, turns, run):
         res = "PASS" if all(ok.values()) else "NOT SETTLED (missing values)" if ok["observed"] else "FAIL" if mar is None or o["ci95"][1] < -mar else "INCONCLUSIVE"
         tests[f"{src} {m}" + (" on no-gold turns" if mar is None else f", margin {mar}")] = {"result": res, "pairs_missing": gaps[src, m], **o}
     adopt = all(v["result"] == "PASS" for v in tests.values())
-    return {"decision": "BA replaces B" if adopt else "B is kept", "conditions": tests, "holm_family": 1}
+    amended = amended_condition(q, turns, run); shared = all(v["result"] == "PASS" for k, v in tests.items() if "margin" in k)
+    adopt2 = shared and amended["result"] == "PASS"; say = lambda x: "BA replaces B" if x else "B is kept"
+    return {"decision": say(adopt), "conditions": tests, "holm_family": 1,
+            "amended": {"decision": say(adopt2), "hallucination_condition": amended, "other_conditions": "the same four as above, unchanged"},
+            "final": say(adopt) if adopt == adopt2 else "PROTOCOL-SENSITIVE: the original and the amended definition disagree; B is kept"}
+
+
+def amended_condition(q, turns, run):
+    """Condition 4 with the abstention-aware count. A turn without a factual claim from both systems has no defined pair."""
+    none, full = ({k for k, v in turns.items() if v["stratum"] == s} for s in ("none", "all"))
+    x, y = q["aware", "unsupported_claims", "BA"], q["aware", "unsupported_claims", "B"]; k = none & x.keys() & y.keys()
+    false_abst = sum(q["aware", "abstained", "BA"][i] for i in full) / len(full)
+    out = {"no_gold_turns": len(none), "evaluable_pairs": len(k), "evaluable_share": len(k) / len(none), "minimum_share": MIN_EVALUABLE,
+           "BA_full_abstention_on_all_gold_turns": false_abst, "limit": MAX_FALSE_ABSTENTION}
+    if k:
+        t = run([("defined_pairs", {i: x[i] for i in k}, {i: y[i] for i in k}),  # and all turns, an undefined pair counting as no difference
+                 ("no_credit_for_abstaining", {i: x[i] if i in k else 0.0 for i in none}, {i: y[i] if i in k else 0.0 for i in none})])
+        out |= {n: {a: b for a, b in v.items() if n == "defined_pairs" or a not in ("a", "b")} for n, v in t.items()}
+    if len(k) < MIN_EVALUABLE * len(none): return {"result": "NOT EVALUABLE (too few turns with factual claims from both)"} | out
+    if false_abst > MAX_FALSE_ABSTENTION: return {"result": "FAIL (abstains too often where all gold was retrieved)"} | out
+    return {"result": "PASS" if all(v["delta"] < 0 and v["p_less"] < 0.05 for v in t.values()) else "FAIL"} | out
 
 
 def analyze(a, turns, workers):
     f = Files(a.out_dirs); where = lambda rel: os.path.dirname(f.one(rel)); q = {}
     phrases = [re.compile(p, re.I) for p in json.load(open(a.phrases))] if a.phrases else None
-    no_answer = lambda s: any(p.search(s) for p in phrases)
+    aware = {}
     for c in a.systems:
         s = SYS[c]
         for j in JUDGED:
@@ -153,13 +174,9 @@ def analyze(a, turns, workers):
         for m in ("nli_support", "nli_contradicted", "words"): q["vs_gold", m, c] = per_turn(False, m, s, None, gold)
         q["vs_gold", "unsupported", c] = {k: 1 - v for k, v in q["vs_gold", "nli_support", c].items()}
         if c != "CL": q["vs_top5", "unsupported", c] = {k: 1 - v for k, v in per_turn(False, "nli_support", s, None, where(f"metrics/{s}.metrics.jsonl")).items()}
-        if phrases:
-            ans = load(f.one(f"gen/{s}/answers.jsonl")); flags = load(f"{gold}/{s}.metrics.jsonl"); claims = {}
-            for k, r in ans.items():
-                sents = [x for x in SENT.split(r["answer"].strip()) if len(x.split()) >= 3]; assert len(sents) == len(flags[k]["supported"]), k
-                if sents: claims[k] = sum(not ok and not no_answer(x) for x, ok in zip(sents, flags[k]["supported"])) / len(sents)
-            q["abstention", "rate", c] = {k: float(no_answer(r["answer"])) for k, r in ans.items()}
-            q["vs_gold", "unsupported_not_abstaining", c] = claims
+        text = {k: r["answer"] for k, r in load(f.one(f"gen/{s}/answers.jsonl")).items()}
+        aware[c], v = AB.table(text, load(f"{gold}/{s}.metrics.jsonl")); q |= {("aware", m, c): x for m, x in v.items()}
+        if phrases: q["abstention", "rate", c] = {k: float(any(p.search(x) for p in phrases)) for k, x in text.items()}
     ok, d = drift(a, turns); judge = a.oracle_rejudge or a.oracle_judge
     for j in JUDGES: q |= {(j, m, "ORACLE"): per_turn(True, m, ORACLE, f"{judge}/{j}", None) for m in ("macro", *DIMS)}
     q |= {("vs_gold", m, "ORACLE"): per_turn(False, m, ORACLE, None, a.oracle_metrics) for m in ("nli_support", "nli_contradicted", "words")}
@@ -184,14 +201,25 @@ def analyze(a, turns, workers):
     nli = [("vs_gold", m) for m in ("unsupported", "nli_contradicted", "words")]
     blocked = not ok and not a.oracle_rejudge
     jobs = compare("B", "ORACLE", nli + ([] if blocked else [(j, m) for j in JUDGES for m in ("macro", *DIMS)]), list(by)) if "B" in a.systems else []
-    more = [("abstention", "rate"), ("vs_gold", "unsupported_not_abstaining")] if phrases else []
+    more = [("aware", m) for m in (*AB.PER_ANSWER, *AB.PER_TURN)] + ([("abstention", "rate")] if phrases else [])
     if "BA" in a.systems: jobs += compare("BA", "B", nli + more + [("vs_top5", "unsupported")] + [(j, m) for j in JUDGES for m in ("macro", *DIMS)], ["overall", "gold_coverage"])
     if "CL" in a.systems: jobs += compare("CL", "B", nli + more + [("J1", m) for m in ("macro", *DIMS)], ["overall", "gold_coverage"])
+    for c in a.systems:  # each system on its own: mean and interval over the turns where the measure is defined
+        for m in (*AB.PER_ANSWER, *AB.PER_TURN):
+            v = q["aware", m, c]
+            for g in ("overall", "gold_coverage"):
+                for b in sorted({by[g](k) for k in v}):
+                    x = {k: v[k] for k in sorted(v) if by[g](k) == b}; jobs.append(((c, m, g, b), x, dict.fromkeys(x, 0.0)))
     tables = collections.defaultdict(dict)
-    for (pair, m, g, b), r in run(jobs).items(): tables[pair].setdefault(m, {}).setdefault(g, {})[b] = r
+    for (pair, m, g, b), r in run(jobs).items():
+        if pair in SYS: r = {"n_defined": r["n"], "conversations": r["conversations"], "mean": r["delta"], "ci95": r["ci95"]}
+        tables[pair].setdefault(m, {}).setdefault(g, {})[b] = r
     return {"drift": {"within_limits": ok, "sessions": d, "judge_comparison_with_ORACLE": "BLOCKED: re-judge ORACLE with both judges" if blocked else "allowed"},
-            "BA_rule": ba_rule(q, turns, run) if "BA" in a.systems else "BA was not run: B is the 2c system", "comparisons": tables,
-            "note": "Proxy scores from open judge models, not official scores. Only BA_rule is a decision; every other interval is descriptive and unadjusted."}
+            "BA_rule": ba_rule(q, turns, run) if "BA" in a.systems else "BA was not run: B is the 2c system",
+            "comparisons": {k: v for k, v in tables.items() if k not in SYS},
+            "abstention_aware": {"rule_version": AB.VERSION, "per_system": {k: v for k, v in tables.items() if k in SYS},
+                                 "counts": {c: AB.totals(x, lambda k: turns[k]["stratum"]) for c, x in aware.items()}, "sentences_to_read": AB.to_read(aware)},
+            "note": "Proxy scores from open judge models, not official scores. Only BA_rule['final'] is a decision; every other interval is descriptive and unadjusted."}
 
 
 def retrieval(a, turns):
@@ -220,7 +248,7 @@ def main(argv=None):
         res |= analyze(a, turns, a.workers)
         if a.runs: res["retrieval_A"] = retrieval(a, turns)
     json.dump(res, open(a.out, "w"), indent=1)
-    print("INCOMPLETE, no results:\n  " + "\n  ".join(problems[:20]) if problems else json.dumps({"drift": res["drift"]["within_limits"], "BA_rule": res["BA_rule"]}, indent=1)[:3000])
+    print("INCOMPLETE, no results:\n  " + "\n  ".join(problems[:20]) if problems else json.dumps({"drift": res["drift"]["within_limits"], "BA_rule": res["BA_rule"]}, indent=1)[:4500])
     return res
 
 
