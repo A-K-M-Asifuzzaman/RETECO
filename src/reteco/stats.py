@@ -39,6 +39,7 @@ def paired_test(a: dict, b: dict, cluster_of=lambda d, t: t, macro: str = "domai
     return {"delta": obs, "ci95": (float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))),
             "lower95_one_sided": float(np.percentile(boots, 5)),  # non-inferiority bound (docs/phase2c/EXECUTION_PLAN.md)
             "p_randomization": float((np.sum(np.abs(flips) >= abs(obs)) + 1) / (n + 1)),
+            "p_less": float((np.sum(flips <= obs) + 1) / (n + 1)),  # one-sided sign-flip p for mean(a) < mean(b)
             "cohens_dz": float(all_d.mean() / all_d.std(ddof=1)) if all_d.std(ddof=1) > 0 else 0.0,
             "n_topics": int(all_d.size), "n_clusters": sum(len(cl) for cl in g.values()), "macro": macro}
 

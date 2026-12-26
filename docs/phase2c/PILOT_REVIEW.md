@@ -105,5 +105,7 @@ Assumptions:
 2. **The session layout does not allow the registered priority order.** The plan drops conditions from the bottom (B, then CL, then BA) and holds back the re-judge before BA. But one `gen` session generates all three, and `eval` judges BA together with the drift check. Sessions split by condition would fix this at the cost of extra model loads. B alone with metrics, both judges and the drift check is 6.7–9.7 wall hours, so it fits under 27 charged hours even at two per wall hour.
 3. **`gen` is close to the 9-hour limit of G5** (8.6 h at the slow end). The same split removes this.
 4. **Calendar.** The quota refreshes weekly: 26 Dec, 2 Jan, 9 Jan. The evaluation window opens on 10 Jan 2027, and test-time runs need the same quota. Stage 1 should therefore finish before 10 Jan, or be cut from the bottom of the priority list. Other work on the account draws on the same quota and cannot run at the same time as a measured session.
-5. **Available quota.** The account showed 45 GPU-hours on 23 Dec. The plan assumes about 30 per week, and that stays the planning figure until a later week shows more.
-6. **Before any Stage 1 output exists,** two things are still needed: the analysis script for section 5 of the plan (non-inferiority, strata, drift check), written and tested in advance; and the Phase 2B judge scores for ORACLE, which are on `research/reteco-full-task-generation` and not on this branch.
+5. **Available quota.** The account showed 45 GPU-hours on 23 Dec and again after the refresh of 26 Dec. The plan's ceiling of 27 does not change with it.
+6. **Before any Stage 1 output exists,** the Phase 2B judge scores for ORACLE are needed next to the outputs. They are on `research/reteco-full-task-generation`. The analysis script is written and tested (`scripts/p2c_stage1_analyze.py`).
+
+A session layout that settles points 2 and 3, and the decisions still open, are in [STAGE1_PROPOSAL.md](STAGE1_PROPOSAL.md).
