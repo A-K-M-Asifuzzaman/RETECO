@@ -12,7 +12,7 @@
 | Version | File | Commit | SHA-256 of the file |
 |---|---|---|---|
 | Original | `EXECUTION_PLAN.md`, sections 4 and 5 | `78f4077b8a535062a32cd07b2f8225730b7ba5ab` | `0a6874fdfc4da22fe9c1f9bad90089639fe162a4744ec75d99ca6beeeca8c141` |
-| Amendment 1 | this file, with `src/reteco/abstention.py` (rule version 1) | see the end of this file | — |
+| Amendment 1 | this file, with `src/reteco/abstention.py` (rule version 1) | `f56cfef9ba5c3a085c78d381766f4656226f6e2b` | — |
 
 ## 1. The original measure and its flaw
 
@@ -106,4 +106,4 @@ So the amendment alone can never make BA the submitted system. It shows whether 
 
 ## 5. Registration
 
-The commit that adds this file is the registration. Its hash is recorded here by the commit that follows it.
+Registered in commit `f56cfef9ba5c3a085c78d381766f4656226f6e2b`. Later commits may add only its hash or a dated revision note.
