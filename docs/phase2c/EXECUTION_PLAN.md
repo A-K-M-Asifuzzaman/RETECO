@@ -299,7 +299,7 @@ Everything the pilot needs from Phase 2B is done.
 - **Correction (23 Dec 2026).** Earlier versions of this plan described the Phase 2C execution account as a collaborator's. That description is withdrawn. No Phase 2C run took place under it, and no collaborator compute is credited.
 - **Account check.** `scripts/p2c_fetch.py` and `scripts/p2c_launch.py` verify the signed-in account before every Kaggle call and stop on any other. The repository and the notebooks contain no credentials.
 - **Launch conditions.** `scripts/p2c_launch.py` refuses unless all of these hold:
-  - Kaggle's account rule is recorded as met (`POLICY_CLEARED`). The [Terms of Use](https://www.kaggle.com/terms) (effective 22 June 2025) allow one active account per person. The account holder's dated confirmation of having exactly one is enough; no letter from Kaggle is needed;
+  - Kaggle's account rule is recorded as met (`POLICY_CLEARED`). The [Terms of Use](https://www.kaggle.com/terms) (effective 22 June 2025) allow one active account per person. The account holder's dated confirmation of having exactly one is enough; no letter from Kaggle is needed. **Met on 26 Dec 2026:** the account holder confirmed that day that the earlier account is permanently closed and that `asifxzaman` is the only active one. As supporting evidence, the earlier account's public page loaded at 10:45 UTC and returned "not found" at 10:46 and 10:47 UTC, while the page of `asifxzaman` loaded each time;
   - the date is 26 Dec 2026 00:00 UTC or later;
   - the notebook is the approved one, and the pilot has not been run before;
   - at least 3.5 GPU-hours remain, and the weekly refresh is more than 2 hours away;

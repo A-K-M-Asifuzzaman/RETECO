@@ -14,7 +14,8 @@ NEED_H, NEED_BEFORE_REFRESH_H = 3.5, 2
 NOT_BEFORE = dt.datetime(2026, 12, 26)  # UTC; earliest approved start
 # Kaggle's own rule, not ours: one active account per person (Terms of Use, effective 22 June 2025, kaggle.com/terms).
 # Set to True, in a commit, on the account holder's dated confirmation of having exactly one. No letter from Kaggle is needed.
-POLICY_CLEARED = False
+# Met on 26 Dec 2026; evidence in docs/phase2c/EXECUTION_PLAN.md, section 9.
+POLICY_CLEARED = True
 LOG = f"{ROOT}/results/phase2c/quota_log.jsonl"
 
 
