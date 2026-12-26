@@ -1,132 +1,114 @@
-# RETECO (SemEval-2027 Task 1): final progress report
+# RETECO (SemEval-2027 Task 1): progress report, 30 December 2026
 
-**Author:** A K M Asifuzzaman, East Delta University, Bangladesh. **Date:** 21 December 2026.
+**Author:** A K M Asifuzzaman, East Delta University, Bangladesh. **Team name:** `edu_retecode`.
 
-This report corrects the Phase 1D report of 21 December 2026:
-- the presentation has **14** slides, not 15;
-- the manuscript source is `instructor_handoff/RETECO/paper/reteco_system_paper.tex`.
+**In short:**
+- **Retrieval (1a, 1b, 2a) is finished and frozen.** It beats the official baseline on all three subtracks of the development set.
+- **Answer generation (2b, 2c) has first results on train folds.** The generator is chosen and a 120-turn pilot is done. The larger confirmation study has not started.
+- **Nothing has been submitted.** No hidden-test result exists. The evaluation opens on 10 January 2027.
 
-The paper has since been converted to the official ACL format. No experimental result has changed.
+This report replaces the one of 21 December. No result in that report has changed. Its compute total has been corrected (section 5).
 
-**Read every score with these caveats:**
-- Each is a development-set or train cross-validation result.
-- **No hidden-test result exists.**
-- The development set was looked at twice: once in Phase 1A for all subtracks, and once in Phase 1D for Track 2a.
+## 1. Completed experiments
 
-## 1. Code and review history
+### Retrieval, development set (nDCG@10, official scorer)
 
-Each phase was developed on its own research branch and reviewed as a GitHub pull request (#1–#5). All were merged into `main` on 21 December 2026.
-
-Key Phase 1D commits:
-
-| Commit | What it fixed |
-|---|---|
-| `cbd333c` | protocol frozen before any GPU work |
-| `a89ebe2` | model frozen before any dev scoring |
-| `70d107b` | the dev evaluation and handoff |
-
-## 2. Compute
-
-- **Where:** all GPU work ran on Kaggle (Tesla T4); none on the local machine's GPU.
-- **Total:** 5.48 GPU hours.
-
-| Phase | GPU hours |
-|---|---:|
-| 1A | 3.05 |
-| 1B | 0.56 |
-| 1C | 1.20 |
-| 1D | 0.67 (budget 1.5) |
-
-- **Paid API use:** none (OpenAI API spend $0).
-
-## 3. Final Track 2a model
-
-**Base model:** `BAAI/bge-reranker-base`, revision `2cfc18c`.
-
-**Training:**
-- one positive and 7 hard negatives per group, drawn from the first stage's top 30;
-- listwise cross-entropy, 2 epochs (1,074 steps), AdamW with learning rate 2e-5, fp16, seed 20270101;
-- all 2,113 train topics (4,296 groups);
-- 1,752 s on one T4, peak 7.8 GB.
-
-**Checkpoint:**
-- SHA-256 `95945928be2db51f145b10e144758a21b893fc23755f05cd2d03b5405343141c`;
-- stored outside git, on the local SSD and in the Kaggle output.
-
-## 4. Freezing before the dev evaluation
-
-At commit `a89ebe2`, before any dev scoring:
-- the model loaded independently on CPU;
-- unlabeled inference produced valid runs;
-- document-ID leak tests passed;
-- revisions were verified;
-- the dev candidates were identical to the frozen first stage.
-
-The Kaggle job checked the model hash before scoring. The evaluation script refuses a second run.
-
-## 5. Development results, Track 2a (nDCG@10, official scorer)
-
-| System | nDCG@10 | MRR | R@10 | R@100 |
-|---|---:|---:|---:|---:|
-| A: official BM25 + conversation history | 0.4379 | 0.4620 | 0.5631 | 0.8217 |
-| B: frozen first stage | 0.4228 | 0.4296 | 0.5834 | 0.9092 |
-| D: fine-tuned reranker alone (descriptive) | 0.4657 | 0.4755 | 0.6466 | 0.9092 |
-| **E: B + D, equal-weight RRF** | **0.5514** | **0.5610** | **0.7194** | 0.9092 |
-
-## 6. Gains with 95% confidence intervals
-
-| Comparison | Δ nDCG@10 [95% CI] | p | Relative |
-|---|---|---:|---:|
-| **E − A (primary)** | **+0.1135 [+0.0845, +0.1411]** | 0.0001 | +25.9% |
-| E − B (secondary) | +0.1286 [+0.1073, +0.1498] | 0.0001 | +30.4% |
-
-Method: paired bootstrap, 10,000 resamples, stratified by domain and clustered by conversation.
-
-## 7. Where the gain comes from (exploratory)
-
-- **By turn:** E beats A at every turn depth. The largest gain is at turn 1 (+0.205); the smallest at turn 2 (+0.056).
-- **By domain:** E beats A in 9 of 11 domains, most in politics (+0.279), medical sciences (+0.278) and drones (+0.228).
-- **Where E trails A:** psychology (−0.052) and earth_science (−0.013). Both are BRIGHT-derived domains, where E also trailed on train.
-- **Reranker alone:** on dev it beats both baselines, unlike in cross-validation. This is descriptive and was not tested.
-
-## 8. All subtracks (development set)
-
-| Subtrack | Official BM25 | Final | Gain [95% CI] |
+| Subtrack | Official BM25 | Our system | Gain [95% CI] |
 |---|---:|---:|---|
-| 1a | 0.1147 | 0.2937 | +0.179 [+0.143, +0.215] |
-| 1b | 0.1177 | 0.3067 | +0.189 [+0.151, +0.226] |
-| 2a | 0.4379 | 0.5514 | +0.114 [+0.085, +0.141] |
+| 1a | 0.1147 | **0.2937** | +0.179 [+0.143, +0.215] |
+| 1b | 0.1177 | **0.3067** | +0.189 [+0.151, +0.226] |
+| 2a | 0.4379 (with history) | **0.5514** | +0.114 [+0.085, +0.141] |
 
-- The Track 1 scores were re-scored from the stored runs with the official scorer and match exactly.
-- The Track 2a train cross-validation score is reported separately: 0.5708.
+- **2a system:** a history-aware hybrid of BM25 and bge-base, fused with a fine-tuned bge-reranker-base. On four confirmatory train folds it scores 0.5658.
+- **Main finding:** the reranker alone is weaker than the first stage on every train fold, but fusing the two is best on every fold.
+- The development set was scored twice in total: once for all subtracks and once for the final 2a system.
 
-## 9. Paper
+### Generator selection, 2b (train folds 1–4, 1,669 turns, gold passages)
 
-- **Files:** `RETECO_SemEval2027_Task1_Paper_InstructorReview.pdf`, built from `paper/reteco_system_paper.tex`.
-- **Length:** 6 pages. The body ends on page 4, within the SemEval limit of 5 body pages; references and appendices are not counted.
-- **Format:** official ACL style, non-anonymous.
-- **Type:** a system-description paper. It claims no new method, no test result, and nothing about typed negatives. TRACE appears only as a falsified idea.
+| Model | Judge J1 | Judge J2 | Sentences supported (NLI) |
+|---|---:|---:|---:|
+| **Granite-4.2-8B** | **0.905** | **0.846** | 0.684 |
+| Qwen3.5-9B | 0.871 | 0.816 | **0.720** |
+| Qwen3.5-4B | 0.866 | 0.815 | 0.669 |
 
-## 10. Reproducibility
+- Granite leads both rivals on both judges (+0.03 to +0.04, Holm-corrected p = 0.0003).
+- Three J2 scores are missing. Granite wins for every possible value of them (125 of 125).
 
-- **Instructions:** `REPRODUCIBILITY.md`, which pins every version and gives a command for every reported number. `DEMO_GUIDE.md` gives the exact inference chain for unseen Track 2a questions.
-- **Tests:** all pass, and secret scans were clean.
+### Pilot of the full pipeline, 2c (train fold 0, 120 turns, 40 judged)
 
-## 11. Presentation
+**What imperfect retrieval costs.** Share of answer sentences that the gold passages do not support; lower is better:
 
-`RETECO_Instructor_Presentation.pdf`, 14 slides. Each results slide names its source file.
+| Gold passages in our top five | Turns | Gold passages given | Our retrieved passages | Difference [95% CI] |
+|---|---:|---:|---:|---|
+| all | 53 | 0.303 | 0.447 | +0.144 [+0.062, +0.219] |
+| some | 22 | 0.161 | 0.324 | +0.163 [+0.013, +0.311] |
+| none | 45 | 0.397 | 0.737 | +0.340 [+0.237, +0.444] |
 
-## 12. External blockers
+On folds 1–4, the top five hold all gold passages for 49% of turns, some for 26% and none for 25%.
 
-- **Conversation history at test time:** the organizers must confirm that the test release provides each turn's `conversation_history`. System E depends on it.
-- **Test data:** not yet released.
-- **Team name:** `edu_retecode`, given by the instructor and used in the paper title; still to be registered with the organizers under that exact spelling.
-- **Task citation:** the task-paper citation is a placeholder.
+**Does an instruction to abstain help?** Difference from the standard prompt:
 
-## 13. Status
+| Measure | Difference [95% CI] |
+|---|---|
+| Judge J1, mean score | −0.081 [−0.141, −0.024] |
+| Judge J2, mean score | −0.100 [−0.140, −0.058] |
+| Unsupported sentences, no gold retrieved, original protocol | −0.103 [−0.178, −0.021] |
+| The same, amended protocol (abstention is not a claim) | −0.096 [−0.170, −0.017] |
+| The same, with every hedging remark left out (post hoc) | −0.043 [−0.131, +0.041] |
 
-**RETECO READY** for instructor review. Official submission needs the items in `REMAINING_WORK_BEFORE_SEMEVAL_SUBMISSION.md`.
+- Both protocols agree: less unsupported content where no gold passage was retrieved. Much of that comes from hedging.
+- The model says that something is missing in 76% of answers even when all gold passages are present. It never simply declines.
+- The pilot was too small to choose between the two prompts, and no choice was made.
 
-## 14. January steps
+## 2. Pending experiments
 
-See `REMAINING_WORK_BEFORE_SEMEVAL_SUBMISSION.md`.
+| Experiment | State | Needs |
+|---|---|---|
+| Gate G4 of the pilot (does the model abstain selectively?) | **unresolved** | the author reads 120 answers and fixes the phrase list |
+| 2c study on folds 1–4 | not started | G4, then approval; 24–25 GPU hours, or 9.0–9.3 for the standard system alone, before reserve |
+| Closed-book baseline (no passages) | not run, no result | part of the same study |
+| Prompt ablations for 2b | not run, no result | separate approval |
+| Official test runs | not possible yet | test data from 10 January 2027 |
+
+**Why G4 is not closed.** The rule asks for at most 15% abstention when all gold passages are present and a higher rate when none is. An automated check meets it with one phrase list out of five, at 7 of 53 answers, the most the limit allows. The rule also asks for a human reading, which an automated check cannot replace. Details: `docs/phase2c/G4_ASSESSMENT.md`.
+
+## 3. Claims that are not verified
+
+- **Answer quality in the official sense.** The official judge is GPT-4o. Our scores come from two open judge models and an NLI model.
+- **Factual correctness.** No person has checked the generated answers. The judges detect a single wrong fact in about 77–81% of test pairs.
+- **Granite's faithfulness.** One judge and the NLI check favour Qwen3.5-9B; the other judge favours Granite.
+- **Selective abstention.** Not shown; the difference between turns without and with gold passages is +9 points [−8, +25].
+- **The cost of retrieval errors** was compared after the pilot had been read. The registered test is the pending study.
+- **Novelty.** The paper claims no new method. The literature search was focused, not systematic.
+- **Test performance.** Development results do not predict the official ranking.
+
+## 4. Paper and slides
+
+- **Paper:** `RETECO_SemEval2027_Task1_Paper_InstructorReview.pdf`, 8 pages in the official ACL format. The body ends on page 5, the SemEval limit; references and appendices do not count.
+- **New since 21 December:** grounded generation (2b and 2c), an abstention analysis, three new appendix tables, seven references, and a statement that an AI assistant was used.
+- **Slides:** `RETECO_Instructor_Presentation.pdf`, 17 slides.
+- Experimental scores in the new sections are generated from result files, not typed by hand.
+
+## 5. Compute
+
+| Work | Kaggle GPU hours |
+|---|---:|
+| Full-corpus dense encoding (September) | about 25.4 |
+| Retrieval, Phases 1A–1D | 5.5 |
+| Generator selection, Phase 2B | 25.2 |
+| Pilot, Phase 2C | 1.3 |
+| **Total** | **about 57** |
+
+- **Correction:** the report and paper of 21 December gave 5.48 hours as the project total. That covered Phases 1A–1D only and left out the September encoding.
+- No paid language-model API was used.
+
+## 6. Reproducibility
+
+- `REPRODUCIBILITY.md` pins every model and gives a command for each number.
+- Raw outputs of the generator selection and the pilot are in `results/`, with SHA-256 lists.
+- The test suite covers data isolation, statistics, the selection rule and the pilot's gates.
+
+## 7. Questions for the instructor
+
+1. Is `edu_retecode` registered with the organizers under exactly this spelling?
+2. Should the paper cover all five subtracks, as it does now, or only retrieval, where the evidence is strongest?

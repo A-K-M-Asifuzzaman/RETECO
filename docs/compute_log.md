@@ -7,6 +7,15 @@
 | 2026-09-28 | reteco-stage-b-qwen3 v1 | Qwen3-0.6B remaining domains, resume from dense v1 | **resume failed** (source output not mounted; re-encoded 10 T1 domains); stopped by deadline guard | 10.97 |
 | | | | **Week total** | **~25.4** |
 
+The December phases are listed by phase. Hours are Kaggle session hours. Where a quota reading was taken before and after a session (Phases 1A, 1B and the 2C pilot), charged hours are given.
+
+| Date | Phase | Purpose | GPU-h |
+|---|---|---|---:|
+| December 2026 | 1A–1D | reranking, fold training, final model, dev scoring | 5.48 |
+| December 2026 | 2B | generator probes (0.89, 1.19), screening (4.48), failed judge session (0.34), load test (0.74), design-fold judging (4.94), generation on folds 1–4 (6.11), judging on folds 1–4 (6.53) | 25.22 |
+| 2026-12-26 | 2C | pilot, fold 0, B and BA | 1.30 |
+| | | **Project total, with September** | **~57.4** |
+
 ## Lessons (actions taken)
 1. The initial fp32 hypothesis was wrong. Measured T4 throughput is ~150–200 docs/s for bge-base and ~23–25 docs/s for Qwen3-0.6B regardless of dtype. Full-corpus encoding with ≥0.5B embedders is not affordable on the free tier. Larger embedders are used **only on candidate pools** (proposal §13).
 2. Resume across kernels is not reliable when the source kernel was cancelled. The generator now **asserts** that the resume source is found before spending GPU time.

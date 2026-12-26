@@ -2,11 +2,11 @@
 
 **A K M Asifuzzaman, East Delta University, Bangladesh**
 
-This repository holds our system for evidence retrieval on the [RETECO](https://datascienceuibk.github.io/RETECO/) benchmark (TEMPO + RECOR, data v1.1). The benchmark covers temporal questions (Track 1) and multi-turn conversations (Track 2a).
+This repository holds our system for evidence retrieval on the [RETECO](https://datascienceuibk.github.io/RETECO/) benchmark (TEMPO + RECOR, data v1.1). The benchmark covers temporal questions (Track 1), multi-turn conversations (Track 2a) and grounded answers (2b, 2c).
 
-> **Status (21 December 2026):** research phases complete; systems frozen; instructor-review package ready.
+> **Status (30 December 2026):** retrieval systems frozen; generator selected; a 120-turn pilot of the full pipeline is done, and the larger generation study has not started.
 > **Start here: [`instructor_handoff/RETECO/README.md`](instructor_handoff/RETECO/README.md).**
-> All scores below are development-set results. No hidden-test result exists yet.
+> The retrieval scores below are development-set results. Generation scores are proxy scores on train folds. No hidden-test result exists yet.
 
 ## Results (dev, nDCG@10, official scorer)
 
@@ -33,6 +33,8 @@ This is a system-description contribution built from standard components. It cla
 | 1B | Do constraint-typed hard negatives beat rank-matched ones? | Pre-registered precondition failed, so the comparison was not run; no claim either way | `docs/phase1b/` |
 | 1C | Does fusing a fine-tuned reranker with the first stage help? | Confirmed on four held-out folds: +0.055 [0.036, 0.074] | `docs/phase1c/` |
 | 1D | Final training and one frozen dev evaluation | E 0.5514 vs BM25 + history 0.4379 | `docs/phase1d/` |
+| 2B | Which open model answers best from the gold passages? | Granite-4.2-8B leads on both proxy judges (+0.03 to +0.04); its faithfulness is disputed | `docs/phase2b/` |
+| 2C, pilot | What do retrieval errors cost, and does an abstention instruction help? | Unsupported sentences rise from 31% to 53%; the instruction produces hedging and lower judge scores; one gate unresolved | `docs/phase2c/` |
 
 The project started from the TRACE proposal in `docs/research_proposal_v1.md`: typed-constraint reranking against near-miss evidence. That proposal is kept as a historical record. Its temporal half was falsified on train (temporally typed negatives could gain nothing even with perfect knowledge), and its typed-negative training was never run because a precondition failed. No submitted system uses TRACE.
 

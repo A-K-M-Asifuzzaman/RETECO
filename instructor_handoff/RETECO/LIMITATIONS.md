@@ -16,14 +16,25 @@
 
 ## System
 
-7. **Depends on conversation history.** Track 2a system E reads the official `conversation_history` field. Its test-time availability is not yet confirmed by the organizers, and no validated system exists without it.
+7. **Depends on conversation history.** Track 2a system E reads the official `conversation_history` field. The official task page lists the dialogue history as a Track 2 input, but the test file has not been released. No validated system exists without it.
 8. **A ranking gain, not a recall gain.** E re-orders the first stage's candidates, so its R@100 is the first stage's (about 0.91 on train). Gold passages outside the top 100 cannot be reached by the reranker.
 9. **A 512-token reranker.** On topics whose gold evidence was already used earlier in the conversation, the reranker alone is weaker than the first stage. It has to drop older history; the first stage reads all of it.
 10. **Weak domains.** In four BRIGHT-derived domains (earth_science, psychology, sustainable_living, robotics), E trailed domain-aware fusion on train, because BM25 + history is already strong there. Combining both was not tested: it would be a configuration chosen after seeing results.
 11. **No novel method.** Hybrid retrieval, cross-encoder reranking with retriever-mined negatives, and RRF fusion of a reranker with its first stage are all documented in prior work (`docs/phase1d/LITERATURE_COMPARISON.md`).
 
+## Generation (2b, 2c)
+
+12. **Proxy scores only.** The official judge is GPT-4o. We used two open judge models and an NLI model. No person has checked any answer.
+13. **The judges are weakest on factual errors.** On single injected factual errors they were right in 77–81% of pairs. J1 is a Qwen model, as are two of the three candidates.
+14. **Granite's faithfulness is disputed.** Against Qwen3.5-9B, J1 and the NLI check favour Qwen; J2 favours Granite.
+15. **Three J2 scores are missing.** Granite wins for all 125 possible values, but those scores were not observed.
+16. **The pilot is small.** 120 turns of the design fold, 40 of them judged. It cannot decide between the two prompts.
+17. **"Unsupported by the gold passages" is not "wrong".** A sentence may rest on a retrieved passage outside the gold set.
+18. **Gate G4 is unresolved.** The automated assessment passes only for one phrase list, exactly at the limit. The AI reading beside it is neither human nor independent.
+19. **Not run:** the study on folds 1–4, the closed-book baseline, and the prompt ablations. We cannot say how much the generator answers from its own knowledge.
+
 ## Process
 
-12. **The literature check was focused, not systematic** (`docs/phase1d/LITERATURE_COMPARISON.md`).
-13. **Dev query encoding device (Phase 1A).** Dense query embeddings for dev were computed on Apple MPS, before the Kaggle-only GPU rule was set. All model training and reranking ran on Kaggle.
-14. **The paper is an instructor-review version.** It lacks a registered team name and the official task-paper citation, and it has not been reconciled with the earlier manuscript in `paper/main.tex`.
+20. **The literature check was focused, not systematic** (`docs/phase1d/LITERATURE_COMPARISON.md`).
+21. **Dev query encoding device (Phase 1A).** Dense query embeddings for dev were computed on Apple MPS, before the Kaggle-only GPU rule was set. All model training and reranking ran on Kaggle.
+22. **The paper is an instructor-review version.** The team name is not yet registered, the official task-paper citation is a placeholder, and it has not been reconciled with the earlier manuscript in `paper/main.tex`.

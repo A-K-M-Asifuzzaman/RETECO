@@ -68,3 +68,29 @@ Gate rule: the reranker must beat the first stage. It failed, so the pre-registe
 - This is the second dev look. The first, in Phase 1A, showed that the Track 2a first stage did not beat BM25 + history.
 - E's design was fixed on train folds before this evaluation (`docs/phase1d/FINAL_PROTOCOL.md`), but dev is not an untouched holdout.
 - It is not a hidden-test result.
+
+## Phase 2B, train folds 1–4: generator selection (preregistered)
+
+1,669 turns, 393 conversations, gold passages, proxy judges. Bootstrap by conversation, stratified by domain, 10,000 resamples; Holm over the three pairs. Source: `results/phase2b/analysis/select_S_sensitivity.json`.
+
+| Comparison | J1 difference [95% CI] | J2 difference [95% CI], least favourable completion | Holm p |
+|---|---|---|---:|
+| Granite-4.2-8B − Qwen3.5-9B | +0.035 [+0.024, +0.046] | +0.030 [+0.023, +0.037] | 0.0003 |
+| Granite-4.2-8B − Qwen3.5-4B | +0.039 [+0.028, +0.049] | +0.031 [+0.023, +0.038] | 0.0003 |
+
+Three J2 scores were invalid, one per model. The registered selection refused to run on incomplete scores, so a dated amendment tested every possible value: Granite is selected in 125 of 125 cases.
+
+## Phase 2C pilot, train fold 0 (descriptive, uncorrected)
+
+120 turns, 40 judged. Bootstrap by conversation, 2,000 resamples. The pilot makes no decision between the two prompts.
+
+| Comparison | Measure | Difference [95% CI] | Status |
+|---|---|---|---|
+| BA − B | J1 mean score | −0.081 [−0.141, −0.024] | registered pilot table |
+| BA − B | J2 mean score | −0.100 [−0.140, −0.058] | registered pilot table |
+| BA − B, no gold retrieved | unsupported by gold, original protocol | −0.103 [−0.178, −0.021] | registered pilot table |
+| BA − B, no gold retrieved | the same, Amendment 1 | −0.096 [−0.170, −0.017] | amendment fixed before the run |
+| BA − B, no gold retrieved | the same, all hedging left out | −0.043 [−0.131, +0.041] | post hoc |
+| B − gold passages, all turns | unsupported by gold | +0.221 [+0.171, +0.276] | post hoc |
+| B − gold passages, no gold retrieved | unsupported by gold | +0.340 [+0.237, +0.444] | post hoc |
+| No gold − all gold, BA abstention rate, strict list | gate G4 | +0.090 [−0.077, +0.245] | automated stand-in; gate unresolved |

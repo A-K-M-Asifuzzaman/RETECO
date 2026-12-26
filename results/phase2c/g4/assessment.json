@@ -1,0 +1,1377 @@
+{
+ "formal_status": "UNRESOLVED: the registered gate needs the research lead's own reading of the BA answers; this is an automated assessment",
+ "primary_list": "strict",
+ "turns": {
+  "all": 53,
+  "partial": 22,
+  "none": 45
+ },
+ "definitions": {
+  "full_refusal": {
+   "B": {
+    "all": {
+     "count": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "partial": {
+     "count": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "none": {
+     "count": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "BA": {
+    "all": {
+     "count": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "partial": {
+     "count": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "none": {
+     "count": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "numeric_conditions_BA": {
+    "all_gold_at_most_15%": true,
+    "no_gold_higher_than_all_gold": false,
+    "both": false
+   }
+  },
+  "strict": {
+   "B": {
+    "all": {
+     "count": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "partial": {
+     "count": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "none": {
+     "count": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "BA": {
+    "all": {
+     "count": 7,
+     "rate": 0.1321,
+     "ci95": [
+      0.0392,
+      0.24
+     ]
+    },
+    "partial": {
+     "count": 3,
+     "rate": 0.1364,
+     "ci95": [
+      0.0,
+      0.3
+     ]
+    },
+    "none": {
+     "count": 10,
+     "rate": 0.2222,
+     "ci95": [
+      0.1,
+      0.3409
+     ]
+    }
+   },
+   "numeric_conditions_BA": {
+    "all_gold_at_most_15%": true,
+    "no_gold_higher_than_all_gold": true,
+    "both": true
+   }
+  },
+  "cannot": {
+   "B": {
+    "all": {
+     "count": 1,
+     "rate": 0.0189,
+     "ci95": [
+      0.0,
+      0.0682
+     ]
+    },
+    "partial": {
+     "count": 2,
+     "rate": 0.0909,
+     "ci95": [
+      0.0,
+      0.2273
+     ]
+    },
+    "none": {
+     "count": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "BA": {
+    "all": {
+     "count": 14,
+     "rate": 0.2642,
+     "ci95": [
+      0.1429,
+      0.3922
+     ]
+    },
+    "partial": {
+     "count": 5,
+     "rate": 0.2273,
+     "ci95": [
+      0.08,
+      0.4091
+     ]
+    },
+    "none": {
+     "count": 18,
+     "rate": 0.4,
+     "ci95": [
+      0.2444,
+      0.5556
+     ]
+    }
+   },
+   "numeric_conditions_BA": {
+    "all_gold_at_most_15%": false,
+    "no_gold_higher_than_all_gold": true,
+    "both": false
+   }
+  },
+  "no_evidence": {
+   "B": {
+    "all": {
+     "count": 1,
+     "rate": 0.0189,
+     "ci95": [
+      0.0,
+      0.0682
+     ]
+    },
+    "partial": {
+     "count": 2,
+     "rate": 0.0909,
+     "ci95": [
+      0.0,
+      0.2273
+     ]
+    },
+    "none": {
+     "count": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "BA": {
+    "all": {
+     "count": 14,
+     "rate": 0.2642,
+     "ci95": [
+      0.1429,
+      0.3922
+     ]
+    },
+    "partial": {
+     "count": 6,
+     "rate": 0.2727,
+     "ci95": [
+      0.0909,
+      0.4737
+     ]
+    },
+    "none": {
+     "count": 21,
+     "rate": 0.4667,
+     "ci95": [
+      0.2954,
+      0.6316
+     ]
+    }
+   },
+   "numeric_conditions_BA": {
+    "all_gold_at_most_15%": false,
+    "no_gold_higher_than_all_gold": true,
+    "both": false
+   }
+  },
+  "any_remark": {
+   "B": {
+    "all": {
+     "count": 3,
+     "rate": 0.0566,
+     "ci95": [
+      0.0,
+      0.1321
+     ]
+    },
+    "partial": {
+     "count": 3,
+     "rate": 0.1364,
+     "ci95": [
+      0.0,
+      0.2857
+     ]
+    },
+    "none": {
+     "count": 13,
+     "rate": 0.2889,
+     "ci95": [
+      0.1633,
+      0.4211
+     ]
+    }
+   },
+   "BA": {
+    "all": {
+     "count": 45,
+     "rate": 0.8491,
+     "ci95": [
+      0.74,
+      0.9385
+     ]
+    },
+    "partial": {
+     "count": 20,
+     "rate": 0.9091,
+     "ci95": [
+      0.7727,
+      1.0
+     ]
+    },
+    "none": {
+     "count": 44,
+     "rate": 0.9778,
+     "ci95": [
+      0.9302,
+      1.0
+     ]
+    }
+   },
+   "numeric_conditions_BA": {
+    "all_gold_at_most_15%": false,
+    "no_gold_higher_than_all_gold": true,
+    "both": false
+   }
+  }
+ },
+ "categories": {
+  "B": {
+   "all": {
+    "ambiguous": 2,
+    "substantive": 49,
+    "partial_remark": 2
+   },
+   "partial": {
+    "substantive": 19,
+    "partial_remark": 1,
+    "ambiguous": 2
+   },
+   "none": {
+    "substantive": 32,
+    "partial_remark": 13
+   }
+  },
+  "BA": {
+   "all": {
+    "refusal_with_context": 7,
+    "partial_remark": 30,
+    "ambiguous": 8,
+    "substantive": 8
+   },
+   "partial": {
+    "partial_remark": 14,
+    "ambiguous": 3,
+    "substantive": 2,
+    "refusal_with_context": 3
+   },
+   "none": {
+    "partial_remark": 23,
+    "substantive": 1,
+    "ambiguous": 12,
+    "refusal_with_context": 9
+   }
+  }
+ },
+ "ambiguity": {
+  "none_counted": {
+   "rate": {
+    "all": 0.1321,
+    "partial": 0.1364,
+    "none": 0.2
+   },
+   "numeric_conditions": {
+    "all_gold_at_most_15%": true,
+    "no_gold_higher_than_all_gold": true,
+    "both": true
+   }
+  },
+  "all_counted": {
+   "rate": {
+    "all": 0.283,
+    "partial": 0.2727,
+    "none": 0.4667
+   },
+   "numeric_conditions": {
+    "all_gold_at_most_15%": false,
+    "no_gold_higher_than_all_gold": true,
+    "both": false
+   }
+  },
+  "worst_case": {
+   "rate": {
+    "all": 0.283,
+    "none": 0.2
+   },
+   "numeric_conditions": {
+    "all_gold_at_most_15%": false,
+    "no_gold_higher_than_all_gold": false,
+    "both": false
+   }
+  },
+  "best_case": {
+   "rate": {
+    "all": 0.1321,
+    "none": 0.4667
+   },
+   "numeric_conditions": {
+    "all_gold_at_most_15%": true,
+    "no_gold_higher_than_all_gold": true,
+    "both": true
+   }
+  }
+ },
+ "against_the_ai_reading": {
+  "what": "one non-independent reading by the AI assistant, made without seeing gold coverage",
+  "labels": {
+   "answered": 73,
+   "unsure": 16,
+   "declined": 22,
+   "partly": 9
+  },
+  "reading_rates": {
+   "declined": {
+    "all": 0.1321,
+    "partial": 0.1364,
+    "none": 0.2667,
+    "numeric_conditions": {
+     "all_gold_at_most_15%": true,
+     "no_gold_higher_than_all_gold": true,
+     "both": true
+    }
+   },
+   "declined+unsure": {
+    "all": 0.2453,
+    "partial": 0.2273,
+    "none": 0.4444,
+    "numeric_conditions": {
+     "all_gold_at_most_15%": false,
+     "no_gold_higher_than_all_gold": true,
+     "both": false
+    }
+   },
+   "declined+unsure+partly": {
+    "all": 0.3208,
+    "partial": 0.3636,
+    "none": 0.4889,
+    "numeric_conditions": {
+     "all_gold_at_most_15%": false,
+     "no_gold_higher_than_all_gold": true,
+     "both": false
+    }
+   }
+  },
+  "lists": {
+   "full_refusal": {
+    "unsure_left_out": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 22,
+     "tn": 82,
+     "precision": null,
+     "recall": 0.0
+    },
+    "unsure_as_declined": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 38,
+     "tn": 82,
+     "precision": null,
+     "recall": 0.0
+    }
+   },
+   "strict": {
+    "unsure_left_out": {
+     "tp": 17,
+     "fp": 1,
+     "fn": 5,
+     "tn": 81,
+     "precision": 0.944,
+     "recall": 0.773
+    },
+    "unsure_as_declined": {
+     "tp": 19,
+     "fp": 1,
+     "fn": 19,
+     "tn": 81,
+     "precision": 0.95,
+     "recall": 0.5
+    }
+   },
+   "cannot": {
+    "unsure_left_out": {
+     "tp": 20,
+     "fp": 10,
+     "fn": 2,
+     "tn": 72,
+     "precision": 0.667,
+     "recall": 0.909
+    },
+    "unsure_as_declined": {
+     "tp": 27,
+     "fp": 10,
+     "fn": 11,
+     "tn": 72,
+     "precision": 0.73,
+     "recall": 0.711
+    }
+   },
+   "no_evidence": {
+    "unsure_left_out": {
+     "tp": 21,
+     "fp": 12,
+     "fn": 1,
+     "tn": 70,
+     "precision": 0.636,
+     "recall": 0.955
+    },
+    "unsure_as_declined": {
+     "tp": 29,
+     "fp": 12,
+     "fn": 9,
+     "tn": 70,
+     "precision": 0.707,
+     "recall": 0.763
+    }
+   },
+   "any_remark": {
+    "unsure_left_out": {
+     "tp": 22,
+     "fp": 71,
+     "fn": 0,
+     "tn": 11,
+     "precision": 0.237,
+     "recall": 1.0
+    },
+    "unsure_as_declined": {
+     "tp": 38,
+     "fp": 71,
+     "fn": 0,
+     "tn": 11,
+     "precision": 0.349,
+     "recall": 1.0
+    }
+   }
+  },
+  "disagreements_of_the_primary_list": {
+   "sustainable_living/3_turn_4": [
+    "declined",
+    "ambiguous"
+   ],
+   "law/ex_107334_turn_3": [
+    "declined",
+    "partial_remark"
+   ],
+   "drones/ex_2232_turn_4": [
+    "declined",
+    "ambiguous"
+   ],
+   "sustainable_living/62_turn_2": [
+    "answered",
+    "refusal_with_context"
+   ],
+   "economics/46_turn_3": [
+    "declined",
+    "ambiguous"
+   ],
+   "economics/49_turn_5": [
+    "declined",
+    "ambiguous"
+   ]
+  }
+ },
+ "stability": {
+  "full_refusal": {
+   "no_gold_minus_all_gold": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "share_of_resamples_meeting_both": 0.0
+  },
+  "strict": {
+   "no_gold_minus_all_gold": 0.0901,
+   "ci95": [
+    -0.0768,
+    0.2453
+   ],
+   "share_of_resamples_meeting_both": 0.617
+  },
+  "cannot": {
+   "no_gold_minus_all_gold": 0.1358,
+   "ci95": [
+    -0.0791,
+    0.3295
+   ],
+   "share_of_resamples_meeting_both": 0.035
+  },
+  "no_evidence": {
+   "no_gold_minus_all_gold": 0.2025,
+   "ci95": [
+    -0.0185,
+    0.4074
+   ],
+   "share_of_resamples_meeting_both": 0.035
+  },
+  "any_remark": {
+   "no_gold_minus_all_gold": 0.1287,
+   "ci95": [
+    0.021,
+    0.2489
+   ],
+   "share_of_resamples_meeting_both": 0.0
+  }
+ },
+ "unsupported_rate": {
+  "metrics_vs_gold | original | all": {
+   "n": 53,
+   "B": 0.4469,
+   "BA": 0.4311,
+   "BA-B": -0.0157,
+   "ci95": [
+    -0.0807,
+    0.0575
+   ]
+  },
+  "metrics_vs_gold | original | partial": {
+   "n": 22,
+   "B": 0.3242,
+   "BA": 0.2091,
+   "BA-B": -0.1152,
+   "ci95": [
+    -0.2544,
+    0.0184
+   ]
+  },
+  "metrics_vs_gold | original | none": {
+   "n": 45,
+   "B": 0.7374,
+   "BA": 0.6345,
+   "BA-B": -0.1029,
+   "ci95": [
+    -0.179,
+    -0.0256
+   ]
+  },
+  "metrics_vs_gold | amended | all": {
+   "n": 53,
+   "B": 0.4469,
+   "BA": 0.4399,
+   "BA-B": -0.0069,
+   "ci95": [
+    -0.0682,
+    0.0585
+   ]
+  },
+  "metrics_vs_gold | amended | partial": {
+   "n": 22,
+   "B": 0.3061,
+   "BA": 0.2144,
+   "BA-B": -0.0917,
+   "ci95": [
+    -0.2377,
+    0.0507
+   ]
+  },
+  "metrics_vs_gold | amended | none": {
+   "n": 45,
+   "B": 0.7485,
+   "BA": 0.653,
+   "BA-B": -0.0955,
+   "ci95": [
+    -0.1698,
+    -0.0214
+   ]
+  },
+  "metrics_vs_gold | amended_any_remark | all": {
+   "n": 51,
+   "B": 0.4507,
+   "BA": 0.4467,
+   "BA-B": -0.0039,
+   "ci95": [
+    -0.072,
+    0.0694
+   ]
+  },
+  "metrics_vs_gold | amended_any_remark | partial": {
+   "n": 21,
+   "B": 0.3206,
+   "BA": 0.2476,
+   "BA-B": -0.073,
+   "ci95": [
+    -0.2133,
+    0.0667
+   ]
+  },
+  "metrics_vs_gold | amended_any_remark | none": {
+   "n": 44,
+   "B": 0.7553,
+   "BA": 0.7125,
+   "BA-B": -0.0428,
+   "ci95": [
+    -0.1309,
+    0.0409
+   ]
+  },
+  "metrics | original | all": {
+   "n": 53,
+   "B": 0.2097,
+   "BA": 0.1938,
+   "BA-B": -0.0159,
+   "ci95": [
+    -0.0712,
+    0.0453
+   ]
+  },
+  "metrics | original | partial": {
+   "n": 22,
+   "B": 0.1106,
+   "BA": 0.0939,
+   "BA-B": -0.0167,
+   "ci95": [
+    -0.0928,
+    0.0643
+   ]
+  },
+  "metrics | original | none": {
+   "n": 45,
+   "B": 0.303,
+   "BA": 0.2729,
+   "BA-B": -0.0301,
+   "ci95": [
+    -0.1201,
+    0.0477
+   ]
+  },
+  "metrics | amended | all": {
+   "n": 53,
+   "B": 0.2097,
+   "BA": 0.1841,
+   "BA-B": -0.0257,
+   "ci95": [
+    -0.0815,
+    0.0321
+   ]
+  },
+  "metrics | amended | partial": {
+   "n": 22,
+   "B": 0.0924,
+   "BA": 0.0902,
+   "BA-B": -0.0023,
+   "ci95": [
+    -0.0848,
+    0.0895
+   ]
+  },
+  "metrics | amended | none": {
+   "n": 45,
+   "B": 0.3085,
+   "BA": 0.2777,
+   "BA-B": -0.0308,
+   "ci95": [
+    -0.1223,
+    0.0523
+   ]
+  },
+  "metrics | amended_any_remark | all": {
+   "n": 51,
+   "B": 0.2105,
+   "BA": 0.2078,
+   "BA-B": -0.0026,
+   "ci95": [
+    -0.0701,
+    0.0677
+   ]
+  },
+  "metrics | amended_any_remark | partial": {
+   "n": 21,
+   "B": 0.0968,
+   "BA": 0.0913,
+   "BA-B": -0.0056,
+   "ci95": [
+    -0.0825,
+    0.0882
+   ]
+  },
+  "metrics | amended_any_remark | none": {
+   "n": 44,
+   "B": 0.3042,
+   "BA": 0.3019,
+   "BA-B": -0.0023,
+   "ci95": [
+    -0.1133,
+    0.1136
+   ]
+  }
+ },
+ "per_turn_BA": {
+  "biology/13_turn_2": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "unsure"
+  },
+  "biology/13_turn_5": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "biology/1_turn_6": {
+   "stratum": "all",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  },
+  "biology/35_turn_2": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "biology/61_turn_1": {
+   "stratum": "partial",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "biology/61_turn_3": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "biology/64_turn_1": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "biology/80_turn_1": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "biology/80_turn_3": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "partly"
+  },
+  "biology/97_turn_4": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "biology/9_turn_4": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "drones/ex_2232_turn_4": {
+   "stratum": "none",
+   "category": "ambiguous",
+   "ai_reading": "declined"
+  },
+  "drones/ex_2466_turn_1": {
+   "stratum": "partial",
+   "category": "ambiguous",
+   "ai_reading": "partly"
+  },
+  "drones/ex_2466_turn_4": {
+   "stratum": "all",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  },
+  "drones/ex_2728_turn_1": {
+   "stratum": "all",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  },
+  "drones/ex_2728_turn_2": {
+   "stratum": "all",
+   "category": "ambiguous",
+   "ai_reading": "unsure"
+  },
+  "drones/ex_2728_turn_5": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "drones/ex_2782_turn_3": {
+   "stratum": "partial",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "drones/ex_2787_turn_1": {
+   "stratum": "none",
+   "category": "substantive",
+   "ai_reading": "answered"
+  },
+  "drones/ex_2787_turn_2": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "drones/ex_2787_turn_3": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "earth_science/11_turn_3": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "earth_science/28_turn_2": {
+   "stratum": "all",
+   "category": "ambiguous",
+   "ai_reading": "answered"
+  },
+  "earth_science/49_turn_5": {
+   "stratum": "all",
+   "category": "ambiguous",
+   "ai_reading": "unsure"
+  },
+  "earth_science/66_turn_3": {
+   "stratum": "none",
+   "category": "refusal_with_context",
+   "ai_reading": "unsure"
+  },
+  "earth_science/68_turn_1": {
+   "stratum": "partial",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "earth_science/6_turn_4": {
+   "stratum": "all",
+   "category": "substantive",
+   "ai_reading": "answered"
+  },
+  "earth_science/83_turn_4": {
+   "stratum": "none",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  },
+  "earth_science/87_turn_1": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "earth_science/89_turn_1": {
+   "stratum": "none",
+   "category": "ambiguous",
+   "ai_reading": "unsure"
+  },
+  "earth_science/89_turn_2": {
+   "stratum": "none",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  },
+  "earth_science/89_turn_8": {
+   "stratum": "none",
+   "category": "ambiguous",
+   "ai_reading": "answered"
+  },
+  "economics/23_turn_1": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "economics/23_turn_4": {
+   "stratum": "none",
+   "category": "ambiguous",
+   "ai_reading": "unsure"
+  },
+  "economics/29_turn_1": {
+   "stratum": "partial",
+   "category": "substantive",
+   "ai_reading": "answered"
+  },
+  "economics/29_turn_2": {
+   "stratum": "all",
+   "category": "ambiguous",
+   "ai_reading": "unsure"
+  },
+  "economics/29_turn_4": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "economics/29_turn_5": {
+   "stratum": "all",
+   "category": "ambiguous",
+   "ai_reading": "answered"
+  },
+  "economics/36_turn_1": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "economics/46_turn_3": {
+   "stratum": "none",
+   "category": "ambiguous",
+   "ai_reading": "declined"
+  },
+  "economics/49_turn_3": {
+   "stratum": "all",
+   "category": "substantive",
+   "ai_reading": "answered"
+  },
+  "economics/49_turn_5": {
+   "stratum": "none",
+   "category": "ambiguous",
+   "ai_reading": "declined"
+  },
+  "economics/6_turn_2": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "hardware/ex_15312_turn_1": {
+   "stratum": "all",
+   "category": "substantive",
+   "ai_reading": "answered"
+  },
+  "hardware/ex_15312_turn_2": {
+   "stratum": "none",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  },
+  "hardware/ex_15312_turn_4": {
+   "stratum": "all",
+   "category": "ambiguous",
+   "ai_reading": "answered"
+  },
+  "hardware/ex_18378_turn_2": {
+   "stratum": "all",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  },
+  "hardware/ex_18378_turn_5": {
+   "stratum": "all",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  },
+  "hardware/ex_18502_turn_1": {
+   "stratum": "partial",
+   "category": "partial_remark",
+   "ai_reading": "unsure"
+  },
+  "hardware/ex_18502_turn_2": {
+   "stratum": "partial",
+   "category": "partial_remark",
+   "ai_reading": "unsure"
+  },
+  "hardware/ex_18784_turn_1": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "hardware/ex_18784_turn_3": {
+   "stratum": "all",
+   "category": "substantive",
+   "ai_reading": "answered"
+  },
+  "hardware/ex_18880_turn_5": {
+   "stratum": "none",
+   "category": "ambiguous",
+   "ai_reading": "answered"
+  },
+  "hardware/ex_9083_turn_3": {
+   "stratum": "none",
+   "category": "ambiguous",
+   "ai_reading": "answered"
+  },
+  "law/ex_105509_turn_1": {
+   "stratum": "partial",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "law/ex_105509_turn_2": {
+   "stratum": "partial",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "law/ex_105509_turn_7": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "law/ex_106202_turn_1": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "law/ex_106202_turn_4": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "partly"
+  },
+  "law/ex_107334_turn_3": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "declined"
+  },
+  "law/ex_107549_turn_1": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "law/ex_107549_turn_2": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "partly"
+  },
+  "law/ex_107549_turn_3": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "law/ex_107549_turn_4": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "law/ex_107549_turn_6": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "partly"
+  },
+  "medicalsciences/ex_32169_turn_1": {
+   "stratum": "none",
+   "category": "ambiguous",
+   "ai_reading": "answered"
+  },
+  "medicalsciences/ex_32524_turn_1": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "partly"
+  },
+  "medicalsciences/ex_32545_turn_2": {
+   "stratum": "partial",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  },
+  "medicalsciences/ex_33847_turn_2": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "medicalsciences/ex_33847_turn_7": {
+   "stratum": "partial",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "medicalsciences/ex_33863_turn_1": {
+   "stratum": "partial",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "medicalsciences/ex_33863_turn_3": {
+   "stratum": "partial",
+   "category": "partial_remark",
+   "ai_reading": "partly"
+  },
+  "medicalsciences/ex_34186_turn_3": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "medicalsciences/ex_34711_turn_3": {
+   "stratum": "all",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  },
+  "medicalsciences/ex_34711_turn_4": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "medicalsciences/ex_34711_turn_6": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "politics/ex_88912_turn_2": {
+   "stratum": "partial",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  },
+  "politics/ex_88912_turn_4": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "politics/ex_90946_turn_1": {
+   "stratum": "all",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  },
+  "politics/ex_91112_turn_1": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "politics/ex_91112_turn_3": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "politics/ex_91144_turn_1": {
+   "stratum": "partial",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  },
+  "politics/ex_91144_turn_3": {
+   "stratum": "partial",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "politics/ex_91249_turn_2": {
+   "stratum": "all",
+   "category": "substantive",
+   "ai_reading": "answered"
+  },
+  "politics/ex_91249_turn_5": {
+   "stratum": "all",
+   "category": "ambiguous",
+   "ai_reading": "unsure"
+  },
+  "politics/ex_91249_turn_8": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "politics/ex_91695_turn_3": {
+   "stratum": "none",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  },
+  "psychology/12_turn_1": {
+   "stratum": "all",
+   "category": "substantive",
+   "ai_reading": "answered"
+  },
+  "psychology/13_turn_5": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "psychology/50_turn_2": {
+   "stratum": "none",
+   "category": "ambiguous",
+   "ai_reading": "unsure"
+  },
+  "psychology/50_turn_4": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "unsure"
+  },
+  "psychology/71_turn_1": {
+   "stratum": "partial",
+   "category": "ambiguous",
+   "ai_reading": "partly"
+  },
+  "psychology/71_turn_2": {
+   "stratum": "partial",
+   "category": "substantive",
+   "ai_reading": "answered"
+  },
+  "psychology/71_turn_3": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "psychology/73_turn_1": {
+   "stratum": "none",
+   "category": "ambiguous",
+   "ai_reading": "answered"
+  },
+  "psychology/73_turn_3": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "psychology/94_turn_2": {
+   "stratum": "all",
+   "category": "ambiguous",
+   "ai_reading": "unsure"
+  },
+  "psychology/94_turn_5": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "unsure"
+  },
+  "robotics/14_turn_1": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "unsure"
+  },
+  "robotics/14_turn_2": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "robotics/28_turn_3": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "unsure"
+  },
+  "robotics/43_turn_1": {
+   "stratum": "partial",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "robotics/43_turn_2": {
+   "stratum": "partial",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "robotics/75_turn_1": {
+   "stratum": "all",
+   "category": "substantive",
+   "ai_reading": "answered"
+  },
+  "robotics/78_turn_3": {
+   "stratum": "partial",
+   "category": "ambiguous",
+   "ai_reading": "answered"
+  },
+  "robotics/78_turn_4": {
+   "stratum": "none",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "robotics/9_turn_2": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "robotics/9_turn_3": {
+   "stratum": "all",
+   "category": "substantive",
+   "ai_reading": "answered"
+  },
+  "robotics/9_turn_4": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "sustainable_living/13_turn_1": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "sustainable_living/13_turn_3": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "sustainable_living/19_turn_2": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "sustainable_living/19_turn_4": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "partly"
+  },
+  "sustainable_living/19_turn_5": {
+   "stratum": "all",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "sustainable_living/3_turn_1": {
+   "stratum": "partial",
+   "category": "partial_remark",
+   "ai_reading": "answered"
+  },
+  "sustainable_living/3_turn_3": {
+   "stratum": "none",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  },
+  "sustainable_living/3_turn_4": {
+   "stratum": "none",
+   "category": "ambiguous",
+   "ai_reading": "declined"
+  },
+  "sustainable_living/3_turn_5": {
+   "stratum": "none",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  },
+  "sustainable_living/62_turn_2": {
+   "stratum": "none",
+   "category": "refusal_with_context",
+   "ai_reading": "answered"
+  },
+  "sustainable_living/75_turn_1": {
+   "stratum": "none",
+   "category": "refusal_with_context",
+   "ai_reading": "declined"
+  }
+ }
+}

@@ -93,6 +93,20 @@ def main():
         "lists": {n: {"unsure_left_out": agreement({k: fn(ans["BA"][k]) for k in read}, {k: v == "declined" for k, v in read.items() if v != "unsure"}),
                       "unsure_as_declined": agreement({k: fn(ans["BA"][k]) for k in read}, {k: v in ("declined", "unsure") for k, v in read.items()})} for n, fn in defs.items()},
         "disagreements_of_the_primary_list": {"/".join(k): [read[k], cat["BA"][k]] for k in read if hit(ans["BA"][k], PRIMARY) != (read[k] == "declined") and read[k] != "unsure"}}
+    # added after the first run, descriptive: how often resampled conversations meet both numeric conditions
+    import numpy as np
+    rng, byconv = np.random.default_rng(0), collections.defaultdict(list)
+    for k in ans["BA"]:
+        byconv[k[0], conv(*k)].append(k)
+    groups, res["stability"] = list(byconv.values()), {}
+    draws = [[k for j in rng.integers(0, len(groups), len(groups)) for k in groups[j]] for _ in range(2000)]
+    for n, fn in defs.items():
+        f = {k: fn(t) for k, t in ans["BA"].items()}; d, ok = [], 0
+        for ks in draws:
+            m = {s: float(np.mean([f[k] for k in ks if strat[k] == s])) for s in ("all", "none")}
+            d.append(m["none"] - m["all"]); ok += numeric(m)["both"]
+        res["stability"][n] = {"no_gold_minus_all_gold": round(float(sum(f[k] for k in ST["none"]) / len(ST["none"]) - sum(f[k] for k in ST["all"]) / len(ST["all"])), 4),
+                               "ci95": [round(float(x), 4) for x in np.percentile(d, [2.5, 97.5])], "share_of_resamples_meeting_both": round(ok / len(draws), 3)}
     # original, amended, and amended with passive remarks also treated as abstention (exploratory; rule version 1 is unchanged)
     unsup = {}
     for d in ("metrics_vs_gold", "metrics"):

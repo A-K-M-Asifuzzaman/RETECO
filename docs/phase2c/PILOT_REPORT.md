@@ -122,3 +122,23 @@ Wall hours at the pilot's own speed. At the measured rate they equal charged hou
 - All returned files: `results/phase2c/pilot_run/`, with `SHA256SUMS` made before the analysis, and `report.json` with every table.
 - Notebook SHA-256 `1ff4bd2f57743346683c633d46d2e72c9e358571f64a8691576c02f2c8daa28f`; the code that ran was compared with it and is identical. Running code: commit `39601fda60abbb0c0b4fcc5f0292da0261b780ca`.
 - Quota readings: `results/phase2c/quota_log.jsonl`.
+
+## 9. Addendum, 27 December 2026 (sections 1–8 unchanged)
+
+**G4.** An [automated assessment](G4_ASSESSMENT.md) was made. The gate stays open because it needs the research lead's own reading, so the verdict is still CONDITIONAL PASS and Stage 1 is still NO-GO. No GPU session was started.
+
+**What imperfect retrieval costs (exploratory).** The same generator, prompt and decoding were run on the same 120 turns in Phase 2B with the gold passages (ORACLE). This comparison was made after the pilot was read. The registered B-against-ORACLE test belongs to Stage 1.
+
+| Gold passages in the top 5 | n | ORACLE | B | B − ORACLE [95% CI] |
+|---|---|---|---|---|
+| all | 53 | 0.303 | 0.447 | +0.144 [+0.062, +0.219] |
+| some | 22 | 0.161 | 0.324 | +0.163 [+0.013, +0.311] |
+| none | 45 | 0.397 | 0.737 | +0.340 [+0.237, +0.444] |
+| all turns | 120 | 0.312 | 0.533 | +0.221 [+0.171, +0.276] |
+
+- The measure is the share of sentences that the gold passages do not support. It also counts sentences that rest on retrieved passages outside the gold set, so not every one is an error.
+- J1 mean score on the 40 judged turns: ORACLE 0.931, B 0.904, difference −0.028 [−0.085, +0.028]. The judge saw different passages in two separate sessions.
+
+**Coverage of System E's top 5 on folds 1–4 (1,669 turns, out of fold):** all gold passages 48.8%, some 26.4%, none 24.8%. "None" falls from 39.4% at turn 1 to 16.4% from turn 5 on.
+
+Source: `results/phase2c/exploratory.json`, made by `scripts/p2c_exploratory.py`.
