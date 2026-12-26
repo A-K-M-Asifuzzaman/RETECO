@@ -1,6 +1,6 @@
 # Stage 1 proposal: one condition per session
 
-**Status (26 Dec 2026): proposal, not approved.** The hours below were estimated from Phase 2B logs before the pilot. The [pilot report](PILOT_REPORT.md), section 6, has the hours recalculated from the pilot: 24.3–25.2, or 28.6–29.5 with the reserve. The conditions, turns, prompts, judges and decision rules in [EXECUTION_PLAN.md](EXECUTION_PLAN.md) stay as registered. Stage 1 also needs a pilot verdict of PASS, its own approval and its own budget.
+**Status (27 Dec 2026): approved, with the settings in [Amendment 2](AMENDMENT_2_STAGE1.md). The text below is the proposal of 26 Dec.** The hours below were estimated from Phase 2B logs before the pilot. The [pilot report](PILOT_REPORT.md), section 6, has the hours recalculated from the pilot: 24.3–25.2, or 28.6–29.5 with the reserve. The conditions, turns, prompts, judges and decision rules in [EXECUTION_PLAN.md](EXECUTION_PLAN.md) stay as registered. Stage 1 also needs a pilot verdict of PASS, its own approval and its own budget.
 
 ## 1. Why split
 
